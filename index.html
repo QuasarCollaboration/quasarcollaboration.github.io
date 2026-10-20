@@ -140,10 +140,9 @@
 
     <layout-header base-path="./" active-page="home"></layout-header>
 
-    <main class="relative z-10 flex-grow container mx-auto px-4 py-12">
-        <!-- Hero Section -->
-        <section id="hero"
-            class="group relative rounded-3xl overflow-hidden mb-16 shadow-2xl isolate bg-gradient-to-br from-[#0f172a] via-[#020617] to-[#1e1b4b]">
+    <main id="main-content" class="relative z-10 flex-grow">
+        <!-- Cosmic banner. Spark stars still live in #hero-cosmos. -->
+        <section id="hero" class="home-stage group">
 
             <!-- Use a background image for the hero section -->
             <!-- <div class="absolute inset-0 z-0">
@@ -184,25 +183,15 @@
                 -->
             </div>
 
-            <!-- Hero Content: pointer-events-none so spark stars in the sky remain clickable;
-                 re-enable on interactive controls only. -->
-            <div class="relative z-10 px-6 py-16 md:py-24 text-center max-w-5xl mx-auto pointer-events-none">
-                <h2
-                    class="text-5xl md:text-7xl font-display font-bold text-white mb-8 tracking-tight leading-tight drop-shadow-lg">
-                    QUASAR <span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 animate-gradient bg-[length:300%_auto]">Collaboration</span>
+            <div class="home-stage-copy">
+                <h2 class="home-stage-title">
+                    QUASAR <span>Collaboration</span>
                 </h2>
-
-                <p class="text-lg md:text-xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
-                    A union of research excellence from <strong class="text-white font-semibold">UQ</strong>, <strong
-                        class="text-white font-semibold">QUT</strong>, and <strong
-                        class="text-white font-semibold">UniSQ</strong>. From the mysteries of the Dark Universe to the
-                    search for habitable worlds.
+                <p class="home-stage-lede">
+                    A union of research excellence from <strong>UQ</strong>, <strong>QUT</strong>, and
+                    <strong>UniSQ</strong>. From the mysteries of the Dark Universe to the search for habitable worlds.
                 </p>
-
-                <!-- Link tiles live on the banner. (Interactive constellation + schedule feed are parked
-                     in assets/js/home.js and assets/css/home.css.) -->
-<nav id="key-links" aria-label="Explore QUASAR" class="hero-orbs">
+                <nav id="key-links" class="hero-orbs" aria-label="Explore QUASAR">
                     <a href="pages/research.html" class="hero-orb">Research<br>Themes</a>
                     <a href="pages/schedule.html" class="hero-orb">Meeting<br>Schedule</a>
                     <a href="pages/resources.html" class="hero-orb">Resources</a>
@@ -211,52 +200,29 @@
             </div>
         </section>
 
-        <!-- Member Institutions Section -->
-        <section class="mb-16">
-            <h3 class="text-3xl font-display font-bold text-slate-800 text-center mb-8">Member Institutions</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-                <div
-                    class="glass-panel rounded-2xl p-8 shadow-2xl text-center group hover:scale-105 transition-transform">
-                    <div class="w-full h-32 mx-auto mb-6 flex items-center justify-center">
-                        <a href="https://smp.uq.edu.au/research/astrophysics">
-                            <img src="assets/img/Logo_of_the_University_of_Queensland.png"
-                                alt="University of Queensland" loading="lazy"
-                                class="h-24 w-auto filter group-hover:scale-110 transition-transform dark:brightness-0 dark:invert">
-                        </a>
-                    </div>
-
-                    <p class="text-slate-600">UQ Astrophysics Research Group</p>
-                </div>
-
-                <div
-                    class="glass-panel rounded-2xl p-8 shadow-2xl text-center group hover:scale-105 transition-transform">
-                    <div class="w-full h-32 mx-auto mb-6 flex items-center justify-center">
-                        <a href="https://research.qut.edu.au/qutastrophysics/">
-                            <img src="assets/img/Queensland_University_of_Technology_logo.png"
-                                alt="Queensland University of Technology" loading="lazy"
-                                class="h-20 w-auto filter group-hover:scale-110 transition-transform dark:brightness-0 dark:invert">
-                        </a>
-                    </div>
-
-                    <p class="text-slate-600">QUT Astrophysics Research Group</p>
-                </div>
-
-                <div
-                    class="glass-panel rounded-2xl p-8 shadow-2xl text-center group hover:scale-105 transition-transform">
-                    <div class="w-full h-32 mx-auto mb-6 flex items-center justify-center">
-                        <a
-                            href="https://www.unisq.edu.au/research/institutes-centres/institute-for-space-defence-and-advanced-technologies/centre-for-astrophysics">
-                            <img src="assets/img/University_of_Southern_Queensland_Logo.png"
-                                alt="University of Southern Queensland" loading="lazy"
-                                class="h-20 w-auto filter group-hover:scale-110 transition-transform dark:brightness-0 dark:invert">
-                        </a>
-                    </div>
-
-                    <p class="text-slate-600">UniSQ Centre for Astrophysics</p>
-                </div>
-            </div>
+        <section class="member-band" aria-labelledby="member-institutions-heading">
+            <h3 id="member-institutions-heading" class="member-band-label">Member institutions</h3>
+            <ul class="member-band-list">
+                <li>
+                    <a class="member-band-link" href="https://smp.uq.edu.au/research/astrophysics">
+                        <img src="assets/img/Logo_of_the_University_of_Queensland.png" alt="University of Queensland" loading="lazy">
+                        <span>UQ Astrophysics Research Group</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="member-band-link" href="https://research.qut.edu.au/qutastrophysics/">
+                        <img src="assets/img/Queensland_University_of_Technology_logo.png" alt="Queensland University of Technology" loading="lazy">
+                        <span>QUT Astrophysics Research Group</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="member-band-link" href="https://www.unisq.edu.au/research/institutes-centres/institute-for-space-defence-and-advanced-technologies/centre-for-astrophysics">
+                        <img src="assets/img/University_of_Southern_Queensland_Logo.png" alt="University of Southern Queensland" loading="lazy">
+                        <span>UniSQ Centre for Astrophysics</span>
+                    </a>
+                </li>
+            </ul>
         </section>
-
     </main>
 
     <layout-footer custom-classes="mt-auto"></layout-footer>
