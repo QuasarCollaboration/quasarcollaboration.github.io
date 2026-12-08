@@ -16,41 +16,9 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://quasarcollaboration.github.io/pages/schedule.html">
     <meta property="og:site_name" content="QUASAR Collaboration">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
         rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: ['class', '.dark-mode'],
-            theme: {
-                extend: {
-                    colors: {
-                        slate: {
-                            800: 'var(--text-primary)',
-                            700: 'var(--text-secondary)',
-                            600: 'var(--text-secondary)',
-                            500: 'var(--text-muted)',
-                            400: 'var(--text-muted)',
-                            900: 'var(--bg-gradient-end)',
-                            200: 'var(--glass-border)',
-                            50: 'var(--glass-bg)',
-                        },
-                        indigo: {
-                            600: 'var(--accent-primary)',
-                            100: 'var(--glass-border)',
-                            50: 'var(--glass-border)',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-        window.tailwindCSS = { ...window.tailwindCSS, suppressWarnings: true };
-    </script>
     <script>
         // Anti-Flicker & Default Dark Mode
         (function () {
@@ -64,7 +32,9 @@
     </script>
     <script src="../assets/js/components.js" defer></script>
     <script src="../assets/js/theme-toggle.js" defer></script>
+    <script src="../assets/js/motion.js" defer></script>
     <script src="../assets/js/schedule-tabs.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/tailwind.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
@@ -152,7 +122,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">How to Give a Great Journal Club Presentation</h3>
-                    <p class="schedule-speaker">Dr Rebecca McElroy</p>
+                    <p class="schedule-speaker">Dr Rebecca McElroy (UniSQ)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -189,7 +159,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">How to Create a Website for Astrophysicists</h3>
-                    <p class="schedule-speaker">Mitchell Hooymans</p>
+                    <p class="schedule-speaker">Mitchell Hooymans (UQ)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -259,7 +229,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">Binary black-hole mergers: from individual observations to populations</h3>
-                    <p class="schedule-speaker">Lachlan Passenger</p>
+                    <p class="schedule-speaker">Lachlan Passenger (Monash)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -297,7 +267,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">The Bayes-Sics: A Workshop on Bayesian Stats + Methods for Astrophysics</h3>
-                    <p class="schedule-speaker">Hugh McDougall</p>
+                    <p class="schedule-speaker">Hugh McDougall (UQ)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -334,7 +304,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">SpecML: A Foundational Transformer-Based Model for Interpreting Galaxy Spectra and Predicting Source Classification and Galaxy Property Estimations</h3>
-                    <p class="schedule-speaker">Carmen Martinez Harris</p>
+                    <p class="schedule-speaker">Carmen Martinez Harris (QUT)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -367,7 +337,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">In person at UQ</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">Supernova Unite!</h3>
-                    <p class="schedule-speaker">Professor Tamara Davis and Ryan Camilleri</p>
+                    <p class="schedule-speaker">Professor Tamara Davis and Ryan Camilleri (UQ)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -410,7 +380,7 @@
                         <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
                     <h3 class="text-xl font-bold text-slate-800 mb-1">Project Swift: A Commercially Derived Small-Satellite Platform for Precision Space-Based Astronomy</h3>
-                    <p class="schedule-speaker">David C. Petit</p>
+                    <p class="schedule-speaker">David C. Petit (UniSQ)</p>
                     <details class="schedule-abstract">
                         <summary class="schedule-abstract-summary">
                             <span class="schedule-abstract-show">Show abstract</span>
@@ -428,51 +398,69 @@
                 </div>
             </div>
 
-            <!-- Available Slot 9 -->
+            <!-- Slot 9 -->
             <div
-                class="glass-panel p-6 rounded-2xl shadow-md hover:shadow-lg transition-all border border-indigo-50 flex flex-col md:flex-row gap-6 items-start opacity-75">
+                class="glass-panel p-6 rounded-2xl shadow-md hover:shadow-lg transition-all border border-indigo-50 flex flex-col md:flex-row gap-6 items-start">
                 <div
-                    class="flex-shrink-0 w-full md:w-20 bg-slate-50 rounded-xl flex flex-col items-center justify-center p-3 text-slate-500 border border-slate-200">
+                    class="flex-shrink-0 w-full md:w-20 bg-indigo-50 rounded-xl flex flex-col items-center justify-center p-3 text-white-700 border border-indigo-100">
                     <span class="text-2xl font-bold font-display leading-none">9</span>
                     <span class="text-xs font-bold uppercase tracking-wider mt-1">Nov</span>
-                    <span class="text-xs text-slate-400 mt-1">2026</span>
+                    <span class="text-xs text-indigo-400 mt-1">2026</span>
                 </div>
                 <div class="flex-grow">
                     <div class="flex flex-wrap gap-2 mb-2">
-                        <span class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-xs font-bold">Available</span>
+                        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-bold">Seminar</span>
+                        <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-600 mb-1">Slot Available</h3>
-                    <p class="text-sm font-medium text-slate-400 mb-3">Speaker TBD</p>
-                    <p class="text-slate-500 text-sm leading-relaxed mb-4">
-                        This seminar slot is currently open. If you would like to present, use the
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeEJXPgikL15o_YAoaPhXqzRMKQ04eZj83PcLeAuMh8Is8pYA/viewform"
-                            class="font-semibold text-indigo-600 hover:text-indigo-800 underline-offset-2 hover:underline"
-                            target="_blank" rel="noopener noreferrer">talk proposal form</a>.
-                    </p>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">Working in Astronomical Collaborations and Leading Observing Proposals: Not All That Glitters Is a Kilonova</h3>
+                    <p class="schedule-speaker">Dr Liana Rauf (ANU)</p>
+                    <details class="schedule-abstract">
+                        <summary class="schedule-abstract-summary">
+                            <span class="schedule-abstract-show">Show abstract</span>
+                            <span class="schedule-abstract-hide">Hide abstract</span>
+                            <svg class="schedule-abstract-chevron w-4 h-4" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <p class="schedule-abstract-body text-slate-600 text-sm leading-relaxed">
+                            In this seminar, Dr Liana Rauf combines practical insights on working within large astronomical collaborations and leading competitive observing proposals with her research on time-domain transients. The upcoming Legacy Survey of Space and Time (LSST) will revolutionise time-domain astronomy, discovering millions of transients each night and enabling the discovery of electromagnetic counterparts to gravitational wave sources in conjunction with future LIGO-Virgo-KAGRA observing runs. A key challenge of the LSST era&mdash;and a major driver for coordinated follow-up proposals&mdash;will be distinguishing genuine kilonovae from astrophysical impostors that can mimic their observed properties. Understanding how these transients differ through their spectroscopic signatures, host-galaxy environments, and progenitor populations will be critical for the reliable classification of the next kilonova.
+                        </p>
+                    </details>
                 </div>
             </div>
 
-            <!-- Available Slot 10 -->
+            <!-- Slot 10 -->
             <div
-                class="glass-panel p-6 rounded-2xl shadow-md hover:shadow-lg transition-all border border-indigo-50 flex flex-col md:flex-row gap-6 items-start opacity-75">
+                class="glass-panel p-6 rounded-2xl shadow-md hover:shadow-lg transition-all border border-indigo-50 flex flex-col md:flex-row gap-6 items-start">
                 <div
-                    class="flex-shrink-0 w-full md:w-20 bg-slate-50 rounded-xl flex flex-col items-center justify-center p-3 text-slate-500 border border-slate-200">
+                    class="flex-shrink-0 w-full md:w-20 bg-indigo-50 rounded-xl flex flex-col items-center justify-center p-3 text-white-700 border border-indigo-100">
                     <span class="text-2xl font-bold font-display leading-none">14</span>
                     <span class="text-xs font-bold uppercase tracking-wider mt-1">Dec</span>
-                    <span class="text-xs text-slate-400 mt-1">2026</span>
+                    <span class="text-xs text-indigo-400 mt-1">2026</span>
                 </div>
                 <div class="flex-grow">
                     <div class="flex flex-wrap gap-2 mb-2">
-                        <span class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-xs font-bold">Available</span>
+                        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-bold">Seminar</span>
+                        <span class="px-2 py-0.5 bg-slate-100 text-blue-600 rounded text-xs font-medium">Via Zoom</span>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-600 mb-1">Slot Available</h3>
-                    <p class="text-sm font-medium text-slate-400 mb-3">Speaker TBD</p>
-                    <p class="text-slate-500 text-sm leading-relaxed mb-4">
-                        This seminar slot is currently open. If you would like to present, use the
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeEJXPgikL15o_YAoaPhXqzRMKQ04eZj83PcLeAuMh8Is8pYA/viewform"
-                            class="font-semibold text-indigo-600 hover:text-indigo-800 underline-offset-2 hover:underline"
-                            target="_blank" rel="noopener noreferrer">talk proposal form</a>.
-                    </p>
+                    <h3 class="text-xl font-bold text-slate-800 mb-1">The Giant Magellan Telescope &ndash; An Update on Australia&rsquo;s ELT</h3>
+                    <p class="schedule-speaker">Emeritus Professor Chris Tinney (UNSW)</p>
+                    <details class="schedule-abstract">
+                        <summary class="schedule-abstract-summary">
+                            <span class="schedule-abstract-show">Show abstract</span>
+                            <span class="schedule-abstract-hide">Hide abstract</span>
+                            <svg class="schedule-abstract-chevron w-4 h-4" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <p class="schedule-abstract-body text-slate-600 text-sm leading-relaxed">
+                            The decision for Australia to not proceed with full ESO membership means that Australia&rsquo;s only funded next-generation optical/infrared facility is going to be the 25.4m Giant Magellan Telescope. GMT is rapidly heading towards its Final Design Review in the (northern) summer of 2027. Construction of the telescope has started already, and a suite of first-generation instruments is substantially underway. So it&rsquo;s time for Australian astronomers to get re-acquainted with the capabilities of GMT, and start thinking about the science they will be doing with Australia&rsquo;s ELT in the 2030s!
+                        </p>
+                    </details>
                 </div>
             </div>
 

@@ -91,10 +91,16 @@ select {
     background-color: var(--input-bg);
 }
 
+select.appearance-none {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
 /* Light Mode Input Override */
-:not(.dark-mode) input,
-:not(.dark-mode) textarea,
-:not(.dark-mode) select {
+html:not(.dark-mode) input,
+html:not(.dark-mode) textarea,
+html:not(.dark-mode) select {
     color: #1e293b;
     /* Slate 800 - Dark text for light mode */
     background-color: #ffffff;
@@ -121,15 +127,7 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-.site-header {
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-}
-
-.site-header.is-scrolled {
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
-    border-color: rgba(99, 102, 241, 0.16);
-}
+/* Outer floating header wrapper stays transparent; glass lives on .q-nav-shell */
 
 .skip-link {
     position: absolute;
@@ -967,4 +965,736 @@ body {
             0 0 18px 5px rgba(224, 231, 255, 0.85),
             0 0 28px 8px rgba(167, 139, 250, 0.55);
     }
+}
+
+
+/* ===================================================================
+   Dynamic Polish — Dimensional Glass, Ambient Depth, Micro-Tilt & Motion
+   =================================================================== */
+body {
+    background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(99, 102, 241, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(168, 85, 247, 0.10), transparent 55%),
+        linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    background-attachment: fixed;
+}
+
+.dark-mode body {
+    background:
+        radial-gradient(ellipse 75% 45% at 18% -5%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 15%, rgba(167, 139, 250, 0.16), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(56, 189, 248, 0.08), transparent 60%),
+        linear-gradient(145deg, #0b1120 0%, #111827 45%, #1a163b 100%);
+    background-attachment: fixed;
+}
+
+/* Layered dimensional glass surfaces (specular top highlight + depth shadow) */
+.glass-panel {
+    position: relative;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        0 10px 30px -10px rgba(31, 38, 135, 0.14),
+        0 2px 6px rgba(15, 23, 42, 0.06);
+    transition:
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.dark-mode .glass-panel {
+    background: linear-gradient(155deg, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.56) 100%);
+    border-color: rgba(199, 210, 254, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 18px 42px -14px rgba(0, 0, 0, 0.65),
+        0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card {
+    position: relative;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 8px 24px -10px rgba(31, 38, 135, 0.12);
+    transition:
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.dark-mode .glass-card {
+    background: linear-gradient(155deg, rgba(30, 41, 59, 0.52) 0%, rgba(15, 23, 42, 0.48) 100%);
+    border-color: rgba(167, 139, 250, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 14px 34px -12px rgba(0, 0, 0, 0.55);
+}
+
+main .glass-panel:hover,
+main .glass-card:hover {
+    border-color: rgba(129, 140, 248, 0.45);
+}
+
+.dark-mode main .glass-panel:hover,
+.dark-mode main .glass-card:hover {
+    border-color: rgba(167, 139, 250, 0.42);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 22px 48px -14px rgba(0, 0, 0, 0.72),
+        0 0 24px -8px rgba(139, 92, 246, 0.25);
+}
+
+/* Cursor-reactive luminous sheen across glass surfaces */
+main .glass-panel::before,
+main .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        480px circle at var(--hx, 50%) var(--hy, 50%),
+        rgba(167, 139, 250, 0.16),
+        rgba(99, 102, 241, 0.05) 40%,
+        transparent 68%
+    );
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+main .glass-panel:hover::before,
+main .glass-card:hover::before {
+    opacity: 1;
+}
+
+/* 3D micro-tilt hover for interactive cards */
+.q-tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Header scroll progress bar */
+.header-scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-primary), #c084fc, #38bdf8);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Scroll-reveal entrances */
+.q-reveal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.q-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Choreographed Hero Entrance & Orb Depth */
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#hero h2 {
+    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+#hero p {
+    animation: hero-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+#hero #key-links {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+@keyframes quasar-nebula-drift {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(20px, -16px, 0) scale(1.08);
+    }
+}
+
+#hero-cosmos > .blur-\[100px\] {
+    animation: quasar-nebula-drift 15s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes orb-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+#hero .hero-orb {
+    position: relative;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 12px 28px -10px rgba(0, 0, 0, 0.55);
+    animation: orb-float 6s ease-in-out infinite;
+    transition:
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#hero .hero-orb:nth-child(2) { animation-delay: 0.9s; }
+#hero .hero-orb:nth-child(3) { animation-delay: 1.8s; }
+#hero .hero-orb:nth-child(4) { animation-delay: 2.7s; }
+
+#hero .hero-orb:hover {
+    animation-play-state: paused;
+    transform: translateY(-6px) scale(1.05);
+    border-color: rgba(196, 181, 253, 0.65);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 18px 38px -8px rgba(129, 140, 248, 0.45),
+        0 0 24px -4px rgba(167, 139, 250, 0.35);
+}
+
+/* Updated Recessed Tab Tracks & Glowing Active Pills */
+.schedule-year-toc,
+.resources-toc {
+    box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.18),
+        0 8px 24px -8px var(--glass-shadow);
+}
+
+.schedule-year-toc-btn.is-active,
+.resources-toc-btn.is-active,
+.nav-btn.active {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 6px 18px -4px rgba(99, 102, 241, 0.48);
+}
+
+/* Dark-mode softened badge contrast (Schedule, Members, Research) */
+.dark-mode .bg-purple-100 {
+    background-color: rgba(167, 139, 250, 0.16) !important;
+    color: #ddd6fe !important;
+}
+
+.dark-mode .bg-slate-100 {
+    background-color: rgba(148, 163, 184, 0.14) !important;
+    color: #bae6fd !important;
+}
+
+.dark-mode .bg-indigo-50\/80 {
+    background-color: rgba(129, 140, 248, 0.14) !important;
+    color: #c7d2fe !important;
+    border-color: rgba(129, 140, 248, 0.25) !important;
+}
+
+/* Tactile Press Feedback on Buttons */
+.resource-btn:active,
+.schedule-abstract-summary:active,
+.nav-btn:active {
+    transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .q-reveal,
+    #hero h2,
+    #hero p,
+    #hero #key-links,
+    #hero .hero-orb,
+    #hero-cosmos > .blur-\[100px\] {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+    main .glass-panel::before,
+    main .glass-card::before {
+        display: none !important;
+    }
+}
+
+
+/* ===================================================================
+   Modern Floating Dock Navbar, Hero Command Tiles & Refined Footer
+   =================================================================== */
+body {
+    padding-top: var(--site-header-height, 5.75rem);
+}
+
+.q-floating-header {
+    position: fixed;
+    top: 0.85rem;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 0 1rem;
+    pointer-events: none;
+}
+
+.q-nav-shell {
+    position: relative;
+    max-width: 78rem;
+    margin: 0 auto;
+    pointer-events: auto;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 10px 32px -12px rgba(15, 23, 42, 0.14);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    overflow: visible;
+}
+
+.dark-mode .q-nav-shell {
+    background: rgba(11, 17, 32, 0.72);
+    border-color: rgba(199, 210, 254, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 16px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+.q-floating-header.is-scrolled .q-nav-shell {
+    border-color: rgba(129, 140, 248, 0.28);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 20px 48px -14px rgba(0, 0, 0, 0.55);
+}
+
+.q-nav-shell .header-scroll-progress {
+    top: 0;
+    bottom: auto;
+    border-radius: 1rem 1rem 0 0;
+}
+
+.q-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+}
+
+.q-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.q-brand-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.q-brand:hover .q-brand-logo {
+    transform: scale(1.06);
+}
+
+.q-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.q-brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+}
+
+.q-brand-tag {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+}
+
+.q-brand-hl {
+    transition: color 0.25s ease;
+}
+
+.q-brand:hover .q-brand-hl {
+    color: var(--accent-primary);
+}
+
+.q-nav-links {
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.q-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.q-nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(129, 140, 248, 0.1);
+}
+
+.q-nav-link.is-active {
+    color: var(--text-primary);
+    background: rgba(129, 140, 248, 0.16);
+    font-weight: 600;
+}
+
+.dark-mode .q-nav-link.is-active {
+    color: #fff;
+    background: rgba(167, 139, 250, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.q-chevron {
+    width: 0.9rem;
+    height: 0.9rem;
+    opacity: 0.7;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.q-dropdown {
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    .q-dropdown:hover .q-dropdown-menu,
+    .q-dropdown:focus-within .q-dropdown-menu {
+        display: block !important;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .q-dropdown:hover .q-chevron {
+        transform: rotate(180deg);
+    }
+}
+
+.q-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 14.5rem;
+    padding: 0.45rem;
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.2);
+    z-index: 70;
+}
+
+.dark-mode .q-dropdown-menu {
+    background: rgba(15, 23, 42, 0.94);
+    border-color: rgba(199, 210, 254, 0.16);
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75);
+}
+
+.q-dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.q-dropdown-item:hover,
+.q-dropdown-item.is-active {
+    background: rgba(167, 139, 250, 0.14);
+    color: var(--text-primary);
+}
+
+.q-dropdown-hint {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.q-dropdown-divider {
+    height: 1px;
+    margin: 0.35rem 0.4rem;
+    background: var(--glass-border);
+}
+
+.q-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.q-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.65rem;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.q-icon-btn:hover {
+    background: rgba(129, 140, 248, 0.12);
+    border-color: var(--glass-border);
+    color: var(--text-primary);
+}
+
+.q-icon-btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+/* Sun shown in dark mode (click to go light); Moon shown in light mode */
+.q-icon-sun { display: none; }
+.q-icon-moon { display: block; }
+.dark-mode .q-icon-sun { display: block; }
+.dark-mode .q-icon-moon { display: none; }
+
+@media (min-width: 768px) {
+    #mobile-menu-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .q-nav-inner {
+        flex-wrap: wrap;
+    }
+    .q-nav-links {
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.65rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid var(--glass-border);
+    }
+    .q-nav-links:not(.hidden) {
+        display: flex;
+    }
+    .q-dropdown-menu {
+        position: static;
+        box-shadow: none;
+        margin-top: 0.25rem;
+        background: rgba(129, 140, 248, 0.06);
+    }
+}
+
+/* Hero Modern Glass Action Tiles */
+.q-command-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.85rem;
+    max-width: 52rem;
+    margin: 0 auto;
+    pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+    .q-command-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .q-command-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.q-command-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.95rem;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.58) 0%, rgba(15, 23, 42, 0.52) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(199, 210, 254, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 24px -10px rgba(0, 0, 0, 0.45);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #f8fafc;
+    overflow: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.q-command-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        220px circle at var(--hx, 50%) var(--hy, 50%),
+        rgba(167, 139, 250, 0.22),
+        transparent 68%
+    );
+    transition: opacity 0.3s ease;
+}
+
+.q-command-tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 139, 250, 0.58);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        0 18px 34px -10px rgba(99, 102, 241, 0.45);
+}
+
+.q-command-tile:hover::before {
+    opacity: 1;
+}
+
+/* Modern Partner Institution Strip (less boxy, cleaner hierarchy) */
+.q-partner-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    text-align: left;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.q-partner-card::after {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.q-partner-card:hover::after {
+    opacity: 1;
+}
+
+.q-partner-logo-box {
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.q-partner-logo-box img {
+    max-height: 3.75rem;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.q-partner-card:hover .q-partner-logo-box img {
+    transform: scale(1.04);
+}
+
+.q-partner-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin-top: 0.25rem;
+}
+
+/* Consistent Floating Glass Footer (matches .q-nav-shell) */
+.q-footer {
+    position: relative;
+    z-index: 10;
+    padding: 0 1rem 1.25rem;
+}
+
+.q-footer-shell {
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 10px 32px -12px rgba(15, 23, 42, 0.14);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark-mode .q-footer-shell {
+    background: rgba(11, 17, 32, 0.72);
+    border-color: rgba(199, 210, 254, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 16px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+.q-footer-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.q-footer-sub {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
 }

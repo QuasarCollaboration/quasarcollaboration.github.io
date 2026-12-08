@@ -38,41 +38,9 @@
         content="https://quasarcollaboration.github.io/assets/img/news/QUASAR_Pint_of_Science_share.jpg?v=3">
     <meta name="twitter:image:alt"
         content="QUASAR researchers at Pint of Science Brisbane 2026.">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
         rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: ['class', '.dark-mode'],
-            theme: {
-                extend: {
-                    colors: {
-                        slate: {
-                            800: 'var(--text-primary)',
-                            700: 'var(--text-secondary)',
-                            600: 'var(--text-secondary)',
-                            500: 'var(--text-muted)',
-                            400: 'var(--text-muted)',
-                            900: 'var(--bg-gradient-end)',
-                            200: 'var(--glass-border)',
-                            50: 'var(--glass-bg)',
-                        },
-                        indigo: {
-                            600: 'var(--accent-primary)',
-                            100: 'var(--glass-border)',
-                            50: 'var(--glass-border)',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-        window.tailwindCSS = { ...window.tailwindCSS, suppressWarnings: true };
-    </script>
     <script>
         (function () {
             const savedTheme = localStorage.getItem('theme');
@@ -85,7 +53,9 @@
     </script>
     <script src="../../assets/js/components.js" defer></script>
     <script src="../../assets/js/theme-toggle.js" defer></script>
+    <script src="../../assets/js/motion.js" defer></script>
     <script src="../../assets/js/news-share.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/tailwind.min.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
