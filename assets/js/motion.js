@@ -73,7 +73,7 @@
         if (!window.matchMedia('(pointer: fine)').matches) return;
 
         document.addEventListener('pointermove', (event) => {
-            const card = event.target.closest ? event.target.closest('main .glass-panel, main .glass-card, .q-command-tile') : null;
+            const card = event.target.closest ? event.target.closest('main .glass-panel, main .glass-card, .q-group-card, .q-command-tile') : null;
             if (!card) return;
             const rect = card.getBoundingClientRect();
             const x = ((event.clientX - rect.left) / rect.width) * 100;

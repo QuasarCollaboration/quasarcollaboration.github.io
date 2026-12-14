@@ -966,9 +966,12 @@ body {
 /* ===================================================================
    Hero Cosmos — modern astrophysics-styled, mouse-reactive hero backdrop
    =================================================================== */
-.hero-cosmos {
+#hero {
     --mx: 0px;
     --my: 0px;
+}
+
+.hero-cosmos {
     overflow: hidden;
 }
 
@@ -1329,16 +1332,16 @@ main .glass-card:hover::before {
     }
 }
 
-#hero h2 {
-    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+#hero .hero-intro {
+    animation: hero-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
 }
 
-#hero p {
-    animation: hero-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+#hero .home-groups {
+    animation: hero-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
 }
 
 #hero #key-links {
-    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
 
 @keyframes quasar-nebula-drift {
@@ -1346,13 +1349,21 @@ main .glass-card:hover::before {
         transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-        transform: translate3d(20px, -16px, 0) scale(1.08);
+        transform: translate3d(18px, -14px, 0) scale(1.06);
     }
 }
 
-#hero-cosmos > .blur-\[100px\] {
-    animation: quasar-nebula-drift 15s ease-in-out infinite;
+#hero-cosmos > .hero-nebula {
+    animation: quasar-nebula-drift 16s ease-in-out infinite;
     will-change: transform;
+}
+
+#hero-cosmos > .hero-nebula--sapphire {
+    animation-delay: -5.5s;
+}
+
+#hero-cosmos > .hero-nebula--amber {
+    animation-delay: -11s;
 }
 
 @keyframes orb-float {
@@ -1429,11 +1440,12 @@ main .glass-card:hover::before {
 
 @media (prefers-reduced-motion: reduce) {
     .q-reveal,
-    #hero h2,
-    #hero p,
+    #hero .hero-intro,
+    #hero .home-groups,
     #hero #key-links,
     #hero .hero-orb,
-    #hero-cosmos > .blur-\[100px\],
+    #hero-cosmos > .hero-nebula,
+    .hero-title-accent,
     .research-theme-card img {
         opacity: 1 !important;
         transform: none !important;
@@ -1441,7 +1453,9 @@ main .glass-card:hover::before {
         transition: none !important;
     }
     main .glass-panel::before,
-    main .glass-card::before {
+    main .glass-card::before,
+    .q-group-card::before,
+    .q-command-tile::before {
         display: none !important;
     }
 }
@@ -1840,83 +1854,566 @@ body {
     }
 }
 
-/* Home column. The nav pill, banner, institution block, and footer all use
-   the same 78rem measure and the same side inset, so their edges line up. */
+/* ===================================================================
+   Homepage — Single-Screen Cosmic Showcase & Research Group Centerpiece
+   =================================================================== */
+body.home-page {
+    padding-top: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #040916;
+    background-attachment: scroll;
+}
+
 .home-main {
     width: 100%;
-    padding: 1.75rem 1rem 3rem;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
 }
 
-#hero,
-.home-partners {
-    width: min(78rem, 100%);
-    margin-left: auto;
-    margin-right: auto;
+#hero {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    flex: 1 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background:
+        radial-gradient(ellipse 85% 60% at 50% -10%, rgba(49, 46, 129, 0.42), transparent 65%),
+        linear-gradient(165deg, #060d1f 0%, #030712 52%, #0a1026 100%);
 }
 
-.home-partners {
-    margin-top: 4rem;
+#hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(2, 6, 23, 0.48), transparent 20%),
+        linear-gradient(to top, #040916 0%, rgba(4, 9, 22, 0.55) 8%, transparent 24%);
 }
 
-.home-partners > h3 {
-    margin-bottom: 1.75rem;
+/* Subtle astronomical coordinate grid inside the cosmic backdrop */
+.hero-grid {
+    inset: 0;
+    background-image:
+        linear-gradient(90deg, rgba(148, 163, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(148, 163, 255, 0.035) 1px, transparent 1px);
+    background-size: 4.75rem 4.75rem;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 28%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 28%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
 }
 
-.home-partners .grid {
+/* Layered ambient nebulae echoing UQ violet, QUT sapphire, UniSQ amber */
+.hero-nebula {
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.72;
+}
+
+.hero-nebula--violet {
+    top: -12%;
+    left: 6%;
+    width: 34rem;
+    height: 34rem;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, rgba(99, 102, 241, 0.06) 55%, transparent 72%);
+}
+
+.hero-nebula--sapphire {
+    top: 12%;
+    right: 4%;
+    width: 32rem;
+    height: 32rem;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.17) 0%, rgba(37, 99, 235, 0.05) 55%, transparent 72%);
+}
+
+.hero-nebula--amber {
+    bottom: -18%;
+    left: 52%;
+    width: 30rem;
+    height: 24rem;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, rgba(168, 85, 247, 0.06) 50%, transparent 72%);
+}
+
+/* Main hero layout column — aligns edge-to-edge with .q-nav-shell (78rem) */
+#hero .hero-copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1.35rem, 2.5vh, 2.15rem);
+    width: min(78rem, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: calc(var(--site-header-height, 5.75rem) + 1rem) 0 1.5rem;
+    text-align: left;
+}
+
+.hero-header {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    pointer-events: none;
 }
 
-@media (min-width: 700px) {
-    .home-partners .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 900px) {
+    .hero-header {
+        grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.85fr);
+        gap: 2rem;
     }
 }
 
-@media (min-width: 1100px) {
-    .home-partners .grid {
+.hero-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    max-width: 48rem;
+}
+
+/* Compact Southern Sky constellation beside the hero title */
+.hero-constellation {
+    position: relative;
+    pointer-events: auto;
+    width: 100%;
+    max-width: 23.5rem;
+    aspect-ratio: 12 / 5;
+    justify-self: end;
+    transform: translate3d(calc(var(--mx, 0px) * 0.28), calc(var(--my, 0px) * 0.28), 0);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: hero-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.hero-constellation::before {
+    content: "";
+    position: absolute;
+    inset: -14% -8%;
+    border-radius: 9999px;
+    background: radial-gradient(
+        ellipse 66% 58% at 48% 50%,
+        rgba(129, 140, 248, 0.14) 0%,
+        rgba(56, 189, 248, 0.06) 45%,
+        transparent 74%
+    );
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.hero-constellation.is-complete::before {
+    background: radial-gradient(
+        ellipse 70% 62% at 48% 50%,
+        rgba(167, 139, 250, 0.32) 0%,
+        rgba(125, 211, 252, 0.14) 50%,
+        transparent 76%
+    );
+}
+
+.hero-constellation-lines,
+.hero-constellation-stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero-constellation-line {
+    stroke: rgba(199, 210, 254, 0.24);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    transition: stroke 0.45s ease, stroke-width 0.45s ease, filter 0.45s ease;
+}
+
+.hero-constellation-line--guide {
+    stroke: rgba(199, 210, 254, 0.14);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+}
+
+.hero-constellation-line.is-lit {
+    stroke: rgba(224, 231, 255, 0.9);
+    stroke-width: 1.55;
+    stroke-dasharray: none;
+    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.8));
+}
+
+.hero-constellation.is-complete .hero-constellation-line {
+    stroke: rgba(255, 255, 255, 0.96);
+    stroke-width: 1.75;
+    stroke-dasharray: none;
+    filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.95));
+}
+
+@media (max-width: 899px) {
+    .hero-constellation {
+        max-width: 18rem;
+        justify-self: start;
+        margin-top: -0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-constellation {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+.hero-title {
+    margin: 0;
+    font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    text-shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
+    text-wrap: balance;
+}
+
+@keyframes quasar-title-shimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.hero-title-accent {
+    background: linear-gradient(100deg, #a5b4fc 0%, #c084fc 38%, #7dd3fc 72%, #c4b5fd 100%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    animation: quasar-title-shimmer 10s ease-in-out infinite;
+}
+
+.hero-subtitle {
+    margin: 0;
+    max-width: 44rem;
+    font-size: clamp(0.98rem, 1.3vw, 1.125rem);
+    line-height: 1.6;
+    font-weight: 300;
+    color: rgba(203, 213, 225, 0.9);
+}
+
+.hero-subtitle strong {
+    color: #ffffff;
+}
+
+/* ---------- Centerpiece: Partner Research Groups ---------- */
+.home-groups {
+    width: 100%;
+    pointer-events: none;
+}
+
+.home-groups-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    width: 100%;
+}
+
+@media (min-width: 900px) {
+    .home-groups-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-/* Title, introduction, and link bar share one column inside the banner. */
-#hero .hero-copy {
-    width: min(56rem, 100%);
-    margin-left: auto;
-    margin-right: auto;
-    padding: 2.75rem 1.25rem 2.35rem;
+.q-group-card {
+    --group-accent: #c084fc;
+    --group-accent-strong: #a855f7;
+    --group-glow: rgba(168, 85, 247, 0.22);
+    --group-sheen: rgba(192, 132, 252, 0.22);
+    --group-border-hover: rgba(192, 132, 252, 0.62);
+    --group-pill-bg: rgba(168, 85, 247, 0.14);
+    --group-pill-border: rgba(192, 132, 252, 0.34);
+    --group-pill-text: #e9d5ff;
+
+    position: relative;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-width: 0;
+    min-height: 14.5rem;
+    padding: 1.45rem 1.5rem 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(203, 213, 255, 0.16);
+    background:
+        radial-gradient(110% 90% at 8% 0%, var(--group-glow), transparent 62%),
+        linear-gradient(165deg, rgba(16, 25, 46, 0.78) 0%, rgba(7, 13, 27, 0.72) 100%);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 18px 40px -16px rgba(0, 0, 0, 0.65);
+    color: #f8fafc;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.32s ease;
 }
 
-#hero h2 {
-    font-size: clamp(2.6rem, 4.4vw, 3.75rem);
-    margin-bottom: 1rem;
-    text-wrap: balance;
+/* Top colored accent rim */
+.q-group-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 2px;
+    border-radius: 0 0 999px 999px;
+    background: linear-gradient(90deg, transparent, var(--group-accent), transparent);
+    opacity: 0.72;
+    transition: opacity 0.3s ease, left 0.35s ease, right 0.35s ease;
+    pointer-events: none;
 }
 
-#hero .hero-copy > p {
-    margin-bottom: 2rem;
+/* Cursor-reactive luminous spotlight */
+.q-group-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        320px circle at var(--hx, 50%) var(--hy, 50%),
+        var(--group-sheen),
+        transparent 68%
+    );
+    transition: opacity 0.32s ease;
 }
 
-@media (min-width: 768px) {
-    #hero .hero-copy {
-        padding: 3.5rem 0.5rem 3rem;
-    }
+/* Per-university institutional color palettes */
+.q-group-card--uq {
+    --group-accent: #c084fc;
+    --group-accent-strong: #9333ea;
+    --group-glow: rgba(168, 85, 247, 0.24);
+    --group-sheen: rgba(192, 132, 252, 0.24);
+    --group-border-hover: rgba(192, 132, 252, 0.68);
+    --group-pill-bg: rgba(168, 85, 247, 0.16);
+    --group-pill-border: rgba(192, 132, 252, 0.36);
+    --group-pill-text: #e9d5ff;
 }
 
-@media (max-width: 640px) {
-    .home-main {
-        padding-left: 0.65rem;
-        padding-right: 0.65rem;
-    }
+.q-group-card--qut {
+    --group-accent: #38bdf8;
+    --group-accent-strong: #0284c7;
+    --group-glow: rgba(56, 189, 248, 0.22);
+    --group-sheen: rgba(56, 189, 248, 0.22);
+    --group-border-hover: rgba(56, 189, 248, 0.68);
+    --group-pill-bg: rgba(14, 165, 233, 0.16);
+    --group-pill-border: rgba(56, 189, 248, 0.36);
+    --group-pill-text: #bae6fd;
 }
 
-/* Hero Modern Glass Action Tiles */
+.q-group-card--unisq {
+    --group-accent: #fbbf24;
+    --group-accent-strong: #d97706;
+    --group-glow: rgba(245, 158, 11, 0.20);
+    --group-sheen: rgba(251, 191, 36, 0.21);
+    --group-border-hover: rgba(251, 191, 36, 0.65);
+    --group-pill-bg: rgba(245, 158, 11, 0.15);
+    --group-pill-border: rgba(251, 191, 36, 0.36);
+    --group-pill-text: #fde68a;
+}
+
+.q-group-card:hover,
+.q-group-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: var(--group-border-hover);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 26px 52px -16px rgba(0, 0, 0, 0.75),
+        0 0 32px -8px var(--group-glow);
+    outline: none;
+}
+
+.q-group-card:focus-visible {
+    box-shadow:
+        0 0 0 2px #040916,
+        0 0 0 4px var(--group-accent),
+        0 22px 46px -14px rgba(0, 0, 0, 0.72);
+}
+
+.q-group-card:hover::before,
+.q-group-card:focus-visible::before {
+    opacity: 1;
+}
+
+.q-group-card:hover::after,
+.q-group-card:focus-visible::after {
+    opacity: 1;
+    left: 0;
+    right: 0;
+}
+
+.q-group-card:active {
+    transform: translateY(-2px) scale(0.992);
+}
+
+.q-group-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 0.85rem;
+}
+
+.q-group-logo-wrap {
+    display: flex;
+    align-items: center;
+    min-height: 3.1rem;
+    flex: 1 1 8.5rem;
+    min-width: 0;
+}
+
+.q-group-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 2.95rem;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.1));
+    opacity: 0.96;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.q-group-card:hover .q-group-logo {
+    opacity: 1;
+    transform: scale(1.025);
+}
+
+.q-group-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.62rem;
+    border-radius: 9999px;
+    background: var(--group-pill-bg);
+    border: 1px solid var(--group-pill-border);
+    color: var(--group-pill-text);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.q-group-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.q-group-name {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.q-group-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(203, 213, 225, 0.78);
+}
+
+.q-group-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    transition: border-color 0.25s ease;
+}
+
+.q-group-card:hover .q-group-footer {
+    border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.q-group-cta {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--group-accent);
+    transition: color 0.25s ease;
+}
+
+.q-group-card:hover .q-group-cta {
+    color: #ffffff;
+}
+
+.q-group-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--group-accent);
+    flex-shrink: 0;
+    transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        color 0.28s ease,
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.q-group-arrow svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.q-group-card:hover .q-group-arrow,
+.q-group-card:focus-visible .q-group-arrow {
+    background: var(--group-accent);
+    border-color: var(--group-accent);
+    color: #040916;
+    transform: translate(2px, -2px);
+}
+
+/* ---------- Secondary Quick-Links Dock ---------- */
 .q-command-grid {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 0.85rem;
-    max-width: none;
-    margin: 0 auto;
-    pointer-events: auto;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    pointer-events: none;
 }
 
 @media (min-width: 640px) {
@@ -1933,30 +2430,29 @@ body {
 
 .q-command-tile {
     position: relative;
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 1rem 1.15rem;
+    gap: 0.8rem;
+    text-align: left;
+    min-width: 0;
+    padding: 0.8rem 0.95rem;
     border-radius: 0.95rem;
-    background: linear-gradient(180deg, rgba(30, 41, 59, 0.58) 0%, rgba(15, 23, 42, 0.52) 100%);
+    background: rgba(15, 23, 42, 0.52);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(199, 210, 254, 0.18);
+    border: 1px solid rgba(199, 210, 254, 0.13);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 10px 24px -10px rgba(0, 0, 0, 0.45);
-    font-family: 'Outfit', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 8px 20px -10px rgba(0, 0, 0, 0.45);
     color: #f8fafc;
+    text-decoration: none;
     overflow: hidden;
     transition:
-        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.25s ease,
-        background-color 0.25s ease,
-        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.24s ease,
+        background-color 0.24s ease,
+        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .q-command-tile::before {
@@ -1966,79 +2462,504 @@ body {
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-        220px circle at var(--hx, 50%) var(--hy, 50%),
-        rgba(167, 139, 250, 0.22),
+        180px circle at var(--hx, 50%) var(--hy, 50%),
+        rgba(167, 139, 250, 0.2),
         transparent 68%
     );
-    transition: opacity 0.3s ease;
+    transition: opacity 0.28s ease;
 }
 
-.q-command-tile:hover {
-    transform: translateY(-3px);
-    border-color: rgba(167, 139, 250, 0.58);
+.q-command-tile:hover,
+.q-command-tile:focus-visible {
+    transform: translateY(-2px);
+    background: rgba(22, 33, 58, 0.72);
+    border-color: rgba(167, 139, 250, 0.48);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        0 18px 34px -10px rgba(99, 102, 241, 0.45);
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 14px 28px -10px rgba(79, 70, 229, 0.38);
+    outline: none;
+}
+
+.q-command-tile:focus-visible {
+    box-shadow:
+        0 0 0 2px #040916,
+        0 0 0 4px #a78bfa;
 }
 
 .q-command-tile:hover::before {
     opacity: 1;
 }
 
-/* Modern Partner Institution Strip (less boxy, cleaner hierarchy) */
-.q-partner-card {
+.q-command-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 0.65rem;
+    background: rgba(129, 140, 248, 0.13);
+    border: 1px solid rgba(199, 210, 254, 0.16);
+    color: #c4b5fd;
+    flex-shrink: 0;
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.q-command-icon svg {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.q-command-tile--event .q-command-icon {
+    background: rgba(56, 189, 248, 0.13);
+    border-color: rgba(125, 211, 252, 0.22);
+    color: #7dd3fc;
+}
+
+.q-command-tile:hover .q-command-icon {
+    background: rgba(167, 139, 250, 0.24);
+    border-color: rgba(196, 181, 253, 0.45);
+    color: #ffffff;
+}
+
+.q-command-tile--event:hover .q-command-icon {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(125, 211, 252, 0.5);
+    color: #ffffff;
+}
+
+.q-command-text {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: 1.75rem;
-    border-radius: 1.25rem;
-    text-align: left;
-    text-decoration: none;
+    gap: 0.1rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.q-command-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: #f8fafc;
+}
+
+.q-command-note {
+    font-size: 0.76rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: rgba(186, 200, 222, 0.72);
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.q-partner-card::after {
-    content: "";
-    position: absolute;
-    left: 1.5rem;
-    right: 1.5rem;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.6), transparent);
-    opacity: 0;
-    transition: opacity 0.35s ease;
+.q-command-chevron {
+    font-size: 0.95rem;
+    color: rgba(199, 210, 254, 0.5);
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 }
 
-.q-partner-card:hover::after {
+.q-command-tile:hover .q-command-chevron {
+    transform: translateX(3px);
+    color: #e0e7ff;
+}
+
+/* ---------- Homepage Seamless Footer ---------- */
+body.home-page .q-footer {
+    padding: 0 1rem 0.9rem;
+    background: #040916;
+}
+
+body.home-page .q-footer-shell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    padding: 0.8rem 1.25rem;
+    text-align: left;
+    border-radius: 0.9rem;
+    background: rgba(11, 18, 34, 0.65);
+    border: 1px solid rgba(199, 210, 254, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.home-page .q-footer-title {
+    font-size: 0.8rem;
+    color: rgba(203, 213, 225, 0.76);
+}
+
+body.home-page .q-footer-sub {
+    margin-top: 0;
+    font-size: 0.76rem;
+    color: rgba(148, 163, 184, 0.72);
+}
+
+/* Responsive polish */
+@media (max-width: 1199px) {
+    .q-group-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+    }
+
+    .q-group-logo-wrap {
+        flex: none;
+        width: 100%;
+        min-height: 2.75rem;
+    }
+
+    .q-group-logo {
+        height: 2.65rem;
+    }
+
+    .q-group-card {
+        min-height: 14rem;
+        padding: 1.25rem 1.25rem 1.1rem;
+    }
+}
+
+@media (max-width: 899px) {
+    #hero .hero-copy {
+        justify-content: flex-start;
+        padding-top: calc(var(--site-header-height, 5.75rem) + 1.15rem);
+        padding-bottom: 1.75rem;
+    }
+
+    .q-group-card {
+        min-height: 0;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    #hero .hero-copy {
+        gap: 1.15rem;
+        width: min(78rem, calc(100% - 1.3rem));
+        padding-bottom: 1.35rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.15rem, 11vw, 2.95rem);
+    }
+
+    .q-group-logo {
+        height: 2.45rem;
+    }
+
+    .q-command-grid {
+        gap: 0.6rem;
+    }
+
+    .q-command-tile {
+        padding: 0.75rem 0.85rem;
+    }
+
+    body.home-page .q-footer {
+        padding: 0 0.65rem 0.75rem;
+    }
+
+    body.home-page .q-footer-shell {
+        justify-content: center;
+        text-align: center;
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* ---------- Homepage Light Mode Theme ---------- */
+html:not(.dark-mode) body.home-page {
+    background: #e6ecfb;
+}
+
+html:not(.dark-mode) #hero {
+    background:
+        radial-gradient(ellipse 80% 55% at 14% -5%, rgba(129, 140, 248, 0.18), transparent 60%),
+        radial-gradient(ellipse 65% 48% at 88% 10%, rgba(56, 189, 248, 0.14), transparent 56%),
+        linear-gradient(160deg, #f5f8ff 0%, #eaf0fe 52%, #e6ecfb 100%);
+}
+
+html:not(.dark-mode) #hero::after {
+    background:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35), transparent 18%),
+        linear-gradient(to top, #e6ecfb 0%, rgba(230, 236, 251, 0.5) 8%, transparent 22%);
+}
+
+html:not(.dark-mode) .hero-grid {
+    background-image:
+        linear-gradient(90deg, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(79, 70, 229, 0.048) 1px, transparent 1px);
+}
+
+html:not(.dark-mode) .hero-nebula--violet {
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.14) 0%, rgba(99, 102, 241, 0.04) 55%, transparent 72%);
+}
+
+html:not(.dark-mode) .hero-nebula--sapphire {
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.13) 0%, rgba(59, 130, 246, 0.04) 55%, transparent 72%);
+}
+
+html:not(.dark-mode) .hero-nebula--amber {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.11) 0%, rgba(168, 85, 247, 0.04) 50%, transparent 72%);
+}
+
+html:not(.dark-mode) .hero-title {
+    color: #0f172a;
+    text-shadow: none;
+}
+
+html:not(.dark-mode) .hero-title-accent {
+    background: linear-gradient(100deg, #4338ca 0%, #7c3aed 40%, #0284c7 76%, #6d28d9 100%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+html:not(.dark-mode) .hero-subtitle {
+    color: #475569;
+    font-weight: 400;
+}
+
+html:not(.dark-mode) .hero-subtitle strong {
+    color: #0f172a;
+}
+
+/* Light-mode star-atlas aesthetic for ambient stars and Crux constellation */
+html:not(.dark-mode) .hero-star {
+    background: rgba(79, 70, 229, 0.5);
+}
+
+html:not(.dark-mode) .hero-star--spark {
+    background: #4f46e5;
+    filter: drop-shadow(0 0 4px rgba(79, 70, 229, 0.48));
+    box-shadow:
+        0 0 5px 1px rgba(79, 70, 229, 0.55),
+        0 0 12px 3px rgba(124, 58, 237, 0.25);
+}
+
+html:not(.dark-mode) .hero-star--spark.is-picked {
+    background: #4338ca;
+    box-shadow:
+        0 0 7px 2px rgba(79, 70, 229, 0.75),
+        0 0 16px 4px rgba(124, 58, 237, 0.42);
+}
+
+html:not(.dark-mode) .hero-constellation::before {
+    background: radial-gradient(
+        ellipse 66% 58% at 48% 50%,
+        rgba(99, 102, 241, 0.12) 0%,
+        rgba(14, 165, 233, 0.06) 45%,
+        transparent 74%
+    );
+}
+
+html:not(.dark-mode) .hero-constellation-line {
+    stroke: rgba(79, 70, 229, 0.34);
+}
+
+html:not(.dark-mode) .hero-constellation-line--guide {
+    stroke: rgba(79, 70, 229, 0.2);
+}
+
+html:not(.dark-mode) .hero-constellation-line.is-lit,
+html:not(.dark-mode) .hero-constellation.is-complete .hero-constellation-line {
+    stroke: #4f46e5;
+    filter: drop-shadow(0 0 6px rgba(79, 70, 229, 0.45));
+}
+
+/* Light-mode Research Group cards with full-color university logos */
+html:not(.dark-mode) .q-group-card {
+    border-color: rgba(15, 23, 42, 0.09);
+    background:
+        radial-gradient(110% 90% at 8% 0%, var(--group-glow), transparent 60%),
+        linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 255, 0.78) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 14px 34px -14px rgba(31, 38, 135, 0.14),
+        0 2px 6px rgba(15, 23, 42, 0.04);
+    color: #0f172a;
+}
+
+html:not(.dark-mode) .q-group-card--uq {
+    --group-accent: #7c3aed;
+    --group-accent-strong: #6d28d9;
+    --group-glow: rgba(124, 58, 237, 0.12);
+    --group-sheen: rgba(124, 58, 237, 0.11);
+    --group-border-hover: rgba(124, 58, 237, 0.48);
+    --group-pill-bg: rgba(124, 58, 237, 0.1);
+    --group-pill-border: rgba(124, 58, 237, 0.26);
+    --group-pill-text: #6d28d9;
+}
+
+html:not(.dark-mode) .q-group-card--qut {
+    --group-accent: #0284c7;
+    --group-accent-strong: #0369a1;
+    --group-glow: rgba(2, 132, 199, 0.12);
+    --group-sheen: rgba(14, 165, 233, 0.11);
+    --group-border-hover: rgba(2, 132, 199, 0.48);
+    --group-pill-bg: rgba(2, 132, 199, 0.1);
+    --group-pill-border: rgba(2, 132, 199, 0.26);
+    --group-pill-text: #0369a1;
+}
+
+html:not(.dark-mode) .q-group-card--unisq {
+    --group-accent: #d97706;
+    --group-accent-strong: #b45309;
+    --group-glow: rgba(245, 158, 11, 0.13);
+    --group-sheen: rgba(245, 158, 11, 0.11);
+    --group-border-hover: rgba(217, 119, 6, 0.48);
+    --group-pill-bg: rgba(217, 119, 6, 0.11);
+    --group-pill-border: rgba(217, 119, 6, 0.28);
+    --group-pill-text: #92400e;
+}
+
+html:not(.dark-mode) .q-group-card:hover,
+html:not(.dark-mode) .q-group-card:focus-visible {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 22px 44px -14px rgba(31, 38, 135, 0.2),
+        0 0 24px -6px var(--group-glow);
+}
+
+html:not(.dark-mode) .q-group-card:focus-visible {
+    box-shadow:
+        0 0 0 2px #eaf0fe,
+        0 0 0 4px var(--group-accent),
+        0 18px 36px -12px rgba(31, 38, 135, 0.18);
+}
+
+html:not(.dark-mode) .q-group-logo {
+    filter: none;
     opacity: 1;
 }
 
-.q-partner-logo-box {
-    height: 4.5rem;
-    display: flex;
-    align-items: center;
+html:not(.dark-mode) .q-group-name {
+    color: #0f172a;
 }
 
-.q-partner-logo-box img {
-    max-height: 3.75rem;
-    width: auto;
-    object-fit: contain;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+html:not(.dark-mode) .q-group-desc {
+    color: #475569;
 }
 
-.q-partner-card:hover .q-partner-logo-box img {
-    transform: scale(1.04);
+html:not(.dark-mode) .q-group-footer {
+    border-top-color: rgba(15, 23, 42, 0.08);
 }
 
-.q-partner-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--accent-primary);
-    margin-top: 0.25rem;
+html:not(.dark-mode) .q-group-card:hover .q-group-footer {
+    border-top-color: rgba(15, 23, 42, 0.14);
+}
+
+html:not(.dark-mode) .q-group-card:hover .q-group-cta {
+    color: #0f172a;
+}
+
+html:not(.dark-mode) .q-group-arrow {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: var(--group-accent);
+}
+
+html:not(.dark-mode) .q-group-card:hover .q-group-arrow,
+html:not(.dark-mode) .q-group-card:focus-visible .q-group-arrow {
+    background: var(--group-accent);
+    border-color: var(--group-accent);
+    color: #ffffff;
+}
+
+/* Light-mode secondary Quick-Links dock */
+html:not(.dark-mode) .q-command-tile {
+    background: rgba(255, 255, 255, 0.76);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 8px 20px -10px rgba(31, 38, 135, 0.12);
+    color: #0f172a;
+}
+
+html:not(.dark-mode) .q-command-tile::before {
+    background: radial-gradient(
+        180px circle at var(--hx, 50%) var(--hy, 50%),
+        rgba(99, 102, 241, 0.12),
+        transparent 68%
+    );
+}
+
+html:not(.dark-mode) .q-command-tile:hover,
+html:not(.dark-mode) .q-command-tile:focus-visible {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(79, 70, 229, 0.4);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 14px 28px -10px rgba(79, 70, 229, 0.18);
+}
+
+html:not(.dark-mode) .q-command-tile:focus-visible {
+    box-shadow:
+        0 0 0 2px #eaf0fe,
+        0 0 0 4px #4f46e5;
+}
+
+html:not(.dark-mode) .q-command-icon {
+    background: rgba(79, 70, 229, 0.1);
+    border-color: rgba(79, 70, 229, 0.18);
+    color: #4f46e5;
+}
+
+html:not(.dark-mode) .q-command-tile--event .q-command-icon {
+    background: rgba(2, 132, 199, 0.1);
+    border-color: rgba(2, 132, 199, 0.2);
+    color: #0284c7;
+}
+
+html:not(.dark-mode) .q-command-tile:hover .q-command-icon {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: #ffffff;
+}
+
+html:not(.dark-mode) .q-command-tile--event:hover .q-command-icon {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+
+html:not(.dark-mode) .q-command-label {
+    color: #0f172a;
+}
+
+html:not(.dark-mode) .q-command-note {
+    color: #64748b;
+}
+
+html:not(.dark-mode) .q-command-chevron {
+    color: #94a3b8;
+}
+
+html:not(.dark-mode) .q-command-tile:hover .q-command-chevron {
+    color: #4f46e5;
+}
+
+/* Light-mode homepage footer */
+html:not(.dark-mode) body.home-page .q-footer {
+    background: #e6ecfb;
+}
+
+html:not(.dark-mode) body.home-page .q-footer-shell {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 10px 28px -12px rgba(15, 23, 42, 0.12);
+}
+
+html:not(.dark-mode) body.home-page .q-footer-title {
+    color: var(--text-secondary);
+}
+
+html:not(.dark-mode) body.home-page .q-footer-sub {
+    color: var(--text-muted);
 }
 
 /* Consistent Floating Glass Footer (matches .q-nav-shell) */

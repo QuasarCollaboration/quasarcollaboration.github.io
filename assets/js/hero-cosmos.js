@@ -1,43 +1,67 @@
-// Hero Cosmos: builds a gently twinkling starfield for the homepage hero,
-// plus a curated set of "spark stars" that pulse in sync. Finding and
-// clicking every spark star opens a hidden page (first light).
-// No-ops safely if the hero markup isn't present (i.e. on any other page).
+// Hero Cosmos: builds a quiet twinkling background starfield plus a compact
+// Southern Sky constellation (Crux & the Pointers) beside the hero title.
+// Clicking all 6 pulsing spark stars illuminates the constellation and opens
+// a hidden page (first light). No-ops safely on pages without the hero markup.
 (function () {
     'use strict';
 
     const hero = document.getElementById('hero');
     const cosmos = document.getElementById('hero-cosmos');
     const starfield = document.getElementById('hero-starfield');
+    const constellation = document.getElementById('hero-constellation');
+    const constellationStars = document.getElementById('hero-constellation-stars');
+    const constellationSvg = constellation ? constellation.querySelector('.hero-constellation-lines') : null;
     if (!hero || !cosmos || !starfield) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Preset spark stars — slightly inset from the edges, uneven L/R placement,
-    // with the lower pair sitting farther down the panel (still above the CTA).
+    // 6 curated spark stars arranged as Crux (Southern Cross) + the two Pointers
+    // inside the compact constellation frame (viewBox 360 x 150).
+    const CONSTELLATION_W = 360;
+    const CONSTELLATION_H = 150;
     const SPARK_STARS = [
-        { x: 16, y: 15, size: 5.4 }, // upper-left
-        { x: 84, y: 20, size: 5.1 }, // upper-right (offset lower than left)
-        { x: 11, y: 36, size: 5.0 }, // mid-left
-        { x: 89, y: 31, size: 5.5 }, // mid-right (offset higher than left)
-        { x: 18, y: 64, size: 5.3 }, // lower-left
-        { x: 78, y: 68, size: 5.2 }  // lower-right (farther down, inset more)
+        { x: 108, y: 22, size: 5.4 },  // 0: Gacrux (top of Crux)
+        { x: 54, y: 62, size: 4.8 },   // 1: Imai (left arm)
+        { x: 152, y: 70, size: 5.5 },  // 2: Mimosa (right arm)
+        { x: 96, y: 128, size: 6.0 },  // 3: Acrux (foot of Crux)
+        { x: 234, y: 86, size: 5.4 },  // 4: Hadar (inner Pointer)
+        { x: 304, y: 52, size: 5.8 }   // 5: Alpha Centauri (outer Pointer)
+    ];
+
+    // Subtle constellation edges between spark star indices
+    const CONSTELLATION_EDGES = [
+        { a: 0, b: 3, kind: 'primary' }, // Crux vertical bar
+        { a: 1, b: 2, kind: 'primary' }, // Crux crossbar
+        { a: 4, b: 5, kind: 'primary' }, // The Pointers
+        { a: 2, b: 4, kind: 'guide' }    // Faint guide from Pointers to Crux
+    ];
+
+    // Quiet companion field stars inside the constellation cluster (incl. Ginan / ε Crucis)
+    const CLUSTER_STARS = [
+        { x: 78, y: 90, size: 2.8, baseOpacity: 0.45 },  // ε Crucis (Ginan)
+        { x: 30, y: 34, size: 1.7, baseOpacity: 0.22 },
+        { x: 138, y: 36, size: 1.8, baseOpacity: 0.25 },
+        { x: 184, y: 44, size: 1.6, baseOpacity: 0.2 },
+        { x: 196, y: 112, size: 1.8, baseOpacity: 0.22 },
+        { x: 266, y: 30, size: 1.7, baseOpacity: 0.24 },
+        { x: 274, y: 118, size: 1.9, baseOpacity: 0.22 },
+        { x: 332, y: 92, size: 1.6, baseOpacity: 0.2 },
+        { x: 44, y: 112, size: 1.5, baseOpacity: 0.18 },
+        { x: 144, y: 114, size: 1.7, baseOpacity: 0.22 },
+        { x: 214, y: 58, size: 1.5, baseOpacity: 0.2 },
+        { x: 338, y: 28, size: 1.6, baseOpacity: 0.2 }
     ];
 
     const HIDDEN_PAGE_URL = 'pages/first-light.html';
-    const BACKGROUND_STAR_COUNT = 140;
-    // Hit target = star radius + a few px of padding (not a large magnet).
-    const CLICK_PADDING_PX = 5;
+    const BACKGROUND_STAR_COUNT = 75;
+    // Hit target = star radius + a few px of padding.
+    const CLICK_PADDING_PX = 8;
 
     const sparkStars = [];
+    const edgeElements = [];
 
     function randomBetween(min, max) {
         return min + Math.random() * (max - min);
-    }
-
-    function tooCloseToSpark(x, y) {
-        return SPARK_STARS.some((spark) => {
-            return Math.hypot(x - spark.x, y - spark.y) < 4.5;
-        });
     }
 
     function createStar(options) {
@@ -54,8 +78,6 @@
         if (options.delay != null) {
             star.style.setProperty('--delay', options.delay.toFixed(2) + 's');
         }
-        star.dataset.x = String(options.x);
-        star.dataset.y = String(options.y);
         star.dataset.size = String(options.size);
         if (options.index != null) {
             star.dataset.sparkIndex = String(options.index);
@@ -63,50 +85,86 @@
         return star;
     }
 
-    const fragment = document.createDocumentFragment();
-
+    // 1. Quiet distant ambient starfield across the cosmic sky
+    const bgFragment = document.createDocumentFragment();
     for (let i = 0; i < BACKGROUND_STAR_COUNT; i++) {
-        let x;
-        let y;
-        let attempts = 0;
-        do {
-            x = randomBetween(0, 100);
-            y = randomBetween(0, 100);
-            attempts += 1;
-        } while (tooCloseToSpark(x, y) && attempts < 12);
-
-        const size = randomBetween(1.3, 3.0);
-        const baseOpacity = randomBetween(0.12, 0.4);
-        fragment.appendChild(createStar({
+        const size = randomBetween(1.1, 2.3);
+        const baseOpacity = randomBetween(0.08, 0.26);
+        bgFragment.appendChild(createStar({
             className: 'hero-star',
-            x: x,
-            y: y,
+            x: randomBetween(0, 100),
+            y: randomBetween(0, 100),
             size: size,
             baseOpacity: baseOpacity,
-            peakOpacity: Math.min(0.7, baseOpacity + randomBetween(0.15, 0.3)),
-            duration: randomBetween(4, 9),
-            delay: randomBetween(0, 8)
+            peakOpacity: Math.min(0.48, baseOpacity + randomBetween(0.1, 0.22)),
+            duration: randomBetween(5, 10),
+            delay: randomBetween(0, 9)
         }));
+    }
+    starfield.appendChild(bgFragment);
+
+    // 2. Compact interactive constellation next to the title
+    const interactiveLayer = constellationStars || starfield;
+    const useConstellation = Boolean(constellation && constellationStars);
+
+    if (useConstellation && constellationSvg) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        CONSTELLATION_EDGES.forEach((edge) => {
+            const p1 = SPARK_STARS[edge.a];
+            const p2 = SPARK_STARS[edge.b];
+            const line = document.createElementNS(svgNS, 'line');
+            line.setAttribute('x1', String(p1.x));
+            line.setAttribute('y1', String(p1.y));
+            line.setAttribute('x2', String(p2.x));
+            line.setAttribute('y2', String(p2.y));
+            line.setAttribute(
+                'class',
+                edge.kind === 'guide'
+                    ? 'hero-constellation-line hero-constellation-line--guide'
+                    : 'hero-constellation-line'
+            );
+            constellationSvg.appendChild(line);
+            edgeElements.push({ edge: edge, el: line });
+        });
+    }
+
+    const clusterFragment = document.createDocumentFragment();
+
+    if (useConstellation) {
+        CLUSTER_STARS.forEach((preset) => {
+            clusterFragment.appendChild(createStar({
+                className: 'hero-star',
+                x: (preset.x / CONSTELLATION_W) * 100,
+                y: (preset.y / CONSTELLATION_H) * 100,
+                size: preset.size,
+                baseOpacity: preset.baseOpacity,
+                peakOpacity: Math.min(0.75, preset.baseOpacity + 0.22),
+                duration: randomBetween(4, 8),
+                delay: randomBetween(0, 6)
+            }));
+        });
     }
 
     SPARK_STARS.forEach((preset, index) => {
+        const xPct = useConstellation ? (preset.x / CONSTELLATION_W) * 100 : (preset.x / CONSTELLATION_W) * 100;
+        const yPct = useConstellation ? (preset.y / CONSTELLATION_H) * 100 : (preset.y / CONSTELLATION_H) * 100;
         const star = createStar({
             className: 'hero-star hero-star--spark',
-            x: preset.x,
-            y: preset.y,
+            x: xPct,
+            y: yPct,
             size: preset.size,
-            baseOpacity: 0.88,
+            baseOpacity: 0.9,
             peakOpacity: 1,
             index: index
         });
-        fragment.appendChild(star);
+        clusterFragment.appendChild(star);
         sparkStars.push(star);
     });
 
-    starfield.appendChild(fragment);
+    interactiveLayer.appendChild(clusterFragment);
 
-    // ---- Easter egg: click every spark star → open the hidden page ----
-    const foundSet = new Set();
+    // ---- Easter egg: click every spark star → illuminate constellation & open first light ----
+    const foundIndices = new Set();
     let eggActive = false;
 
     function starClientPosition(star) {
@@ -118,7 +176,7 @@
     }
 
     function clickRadiusFor(star) {
-        const size = parseFloat(star.dataset.size) || 4;
+        const size = parseFloat(star.dataset.size) || 5;
         return size / 2 + CLICK_PADDING_PX;
     }
 
@@ -138,46 +196,63 @@
         return best;
     }
 
+    function updateConstellationEdges() {
+        edgeElements.forEach((item) => {
+            if (foundIndices.has(item.edge.a) && foundIndices.has(item.edge.b)) {
+                item.el.classList.add('is-lit');
+            }
+        });
+    }
+
     function updateSparkCursor(clientX, clientY) {
-        starfield.style.cursor = findNearestSparkStar(clientX, clientY) ? 'pointer' : 'default';
+        const target = constellation || starfield;
+        target.style.cursor = findNearestSparkStar(clientX, clientY) ? 'pointer' : 'default';
     }
 
     function triggerEasterEgg() {
         if (eggActive) return;
         eggActive = true;
-        // Brief beat so the last picked star can light before navigation.
-        const delayMs = prefersReducedMotion ? 120 : 420;
+        if (constellation) {
+            constellation.classList.add('is-complete');
+        }
+        const delayMs = prefersReducedMotion ? 160 : 520;
         setTimeout(function () {
             window.location.href = HIDDEN_PAGE_URL;
         }, delayMs);
     }
 
-    starfield.addEventListener('mousemove', function (event) {
+    const pointerSurface = constellation || starfield;
+
+    pointerSurface.addEventListener('mousemove', function (event) {
         updateSparkCursor(event.clientX, event.clientY);
     });
 
-    starfield.addEventListener('mouseleave', function () {
-        starfield.style.cursor = 'default';
+    pointerSurface.addEventListener('mouseleave', function () {
+        pointerSurface.style.cursor = 'default';
     });
 
-    starfield.addEventListener('click', function (event) {
+    pointerSurface.addEventListener('click', function (event) {
         if (eggActive) return;
 
         const star = findNearestSparkStar(event.clientX, event.clientY);
-        if (!star || foundSet.has(star)) return;
+        if (!star) return;
 
-        foundSet.add(star);
+        const idx = Number(star.dataset.sparkIndex);
+        if (foundIndices.has(idx)) return;
+
+        foundIndices.add(idx);
         star.classList.add('is-picked');
+        updateConstellationEdges();
 
-        if (foundSet.size >= sparkStars.length) {
+        if (foundIndices.size >= sparkStars.length) {
             triggerEasterEgg();
         }
     });
 
     if (prefersReducedMotion) return;
 
-    // Subtle cursor parallax for the whole starfield.
-    const MAX_OFFSET = 16;
+    // Subtle cursor parallax for the starfield and constellation.
+    const MAX_OFFSET = 14;
     let rafId = null;
     let pendingMx = 0;
     let pendingMy = 0;
