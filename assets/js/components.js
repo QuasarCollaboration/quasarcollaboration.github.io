@@ -5,6 +5,9 @@ class LayoutHeader extends HTMLElement {
     connectedCallback() {
         const basePath = this.getAttribute('base-path') || './';
         const activePage = this.getAttribute('active-page') || 'home';
+        // Full link row (brand + 6 links + theme) only fits from about 1120px.
+        // Below that, keep the hamburger so News and Contact are not clipped.
+        const NAV_DESKTOP_MIN = 1120;
 
         const getNavClass = (pageName) => {
             return activePage === pageName ? 'q-nav-link is-active' : 'q-nav-link';
@@ -137,7 +140,7 @@ class LayoutHeader extends HTMLElement {
 
             nav.querySelectorAll('a').forEach((link) => {
                 link.addEventListener('click', () => {
-                    if (window.innerWidth < 768) {
+                    if (window.innerWidth < NAV_DESKTOP_MIN) {
                         closeMenu(nav, mobileMenuBtn);
                     }
                 });
@@ -169,7 +172,7 @@ class LayoutHeader extends HTMLElement {
             document.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape') {
                     closeMenu(menu, collaborationBtn);
-                    if (window.innerWidth < 768) {
+                    if (window.innerWidth < NAV_DESKTOP_MIN) {
                         closeMenu(nav, mobileMenuBtn);
                     }
                 }
@@ -177,8 +180,9 @@ class LayoutHeader extends HTMLElement {
         }
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth >= 768) {
+            if (window.innerWidth >= NAV_DESKTOP_MIN) {
                 closeMenu(menu, collaborationBtn);
+                closeMenu(nav, mobileMenuBtn);
             }
         });
 

@@ -183,12 +183,225 @@ body {
     border-color: var(--accent-primary);
 }
 
-/* Research theme cards are informational, not interactive. */
-.research-theme-card:hover {
-    background: var(--card-bg);
-    transform: none;
-    box-shadow: none;
-    border-color: var(--card-border);
+.research-theme-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.research-theme-card figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 7;
+    max-height: 11.5rem;
+    overflow: hidden;
+    background: #020617;
+}
+
+.research-theme-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.research-theme-card figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.25rem 0.75rem 0.4rem;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.82), transparent);
+    color: rgba(248, 250, 252, 0.86);
+    font-size: 0.68rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+}
+
+.research-theme-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.25rem 1.35rem 1.45rem;
+}
+
+.research-theme-card:hover img {
+    transform: scale(1.045);
+}
+
+.research-image-credits {
+    max-width: 46rem;
+    margin: 2.5rem auto 0;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.research-image-credits a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.research-theme-hero {
+    position: relative;
+    margin: 0 0 1.35rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 7;
+    max-height: 18rem;
+    background: #020617;
+}
+
+.research-theme-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.research-theme-hero figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.6rem 1rem 0.55rem;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.82), transparent);
+    color: rgba(248, 250, 252, 0.88);
+    font-size: 0.75rem;
+    line-height: 1.35;
+}
+
+.research-theme-hero figcaption a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.research-theme-detail .research-theme-lead {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--text-secondary, #475569);
+    margin-bottom: 0;
+}
+
+.dark-mode .research-theme-detail .research-theme-lead {
+    color: var(--text-muted);
+}
+
+.research-theme-detail.glass-panel {
+    padding: 1.5rem 1.35rem 1.75rem;
+}
+
+.research-theme-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.6rem;
+    align-items: start;
+}
+
+.research-theme-layout h2 {
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary, #0f172a);
+    margin: 0 0 0.75rem;
+}
+
+.dark-mode .research-theme-layout h2 {
+    color: var(--text-primary);
+}
+
+.research-theme-summary p,
+.research-theme-people-panel > p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--text-secondary, #475569);
+}
+
+.research-theme-summary p + p {
+    margin-top: 0.9rem;
+}
+
+.dark-mode .research-theme-summary p,
+.dark-mode .research-theme-people-panel > p {
+    color: var(--text-muted);
+}
+
+.research-theme-people-panel {
+    padding: 1rem 1.05rem 1.1rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(99, 102, 241, 0.07);
+}
+
+.research-theme-people-panel > p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.research-theme-people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.research-theme-people li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+}
+
+.research-theme-people .research-person-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary, #0f172a);
+}
+
+.dark-mode .research-theme-people .research-person-name {
+    color: var(--text-primary);
+}
+
+.research-theme-people .research-person-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.research-theme-members-link {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .research-theme-detail.glass-panel {
+        padding: 2rem 2.15rem 2.25rem;
+    }
+
+    .research-theme-layout {
+        grid-template-columns: minmax(0, 1.7fr) minmax(13.5rem, 0.85fr);
+        gap: 1.75rem 2rem;
+    }
+}
+
+.research-theme-members-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .glass-input {
@@ -1220,7 +1433,8 @@ main .glass-card:hover::before {
     #hero p,
     #hero #key-links,
     #hero .hero-orb,
-    #hero-cosmos > .blur-\[100px\] {
+    #hero-cosmos > .blur-\[100px\],
+    .research-theme-card img {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
@@ -1293,7 +1507,8 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.6rem 1rem;
+    min-height: 4.5rem;
+    padding: 0.9rem 1rem;
 }
 
 .q-brand {
@@ -1395,7 +1610,29 @@ body {
     position: relative;
 }
 
-@media (min-width: 768px) {
+.q-dropdown-trigger[aria-expanded="true"] .q-chevron {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 1120px) {
+    .q-dropdown {
+        display: flex;
+        align-items: center;
+        align-self: stretch;
+    }
+
+    /* Invisible bridge across the bar's bottom padding, so the pointer
+       can travel from Collaboration down to Schedule without the menu closing. */
+    .q-dropdown::before {
+        content: "";
+        position: absolute;
+        z-index: 60;
+        left: 0;
+        width: 14.5rem;
+        top: 100%;
+        height: 1.15rem;
+    }
+
     .q-dropdown:hover .q-dropdown-menu,
     .q-dropdown:focus-within .q-dropdown-menu {
         display: block !important;
@@ -1409,7 +1646,7 @@ body {
 
 .q-dropdown-menu {
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + 0.2rem);
     left: 0;
     min-width: 14.5rem;
     padding: 0.45rem;
@@ -1461,6 +1698,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    flex-shrink: 0;
 }
 
 .q-icon-btn {
@@ -1494,33 +1732,180 @@ body {
 .dark-mode .q-icon-sun { display: block; }
 .dark-mode .q-icon-moon { display: none; }
 
-@media (min-width: 768px) {
-    #mobile-menu-btn {
-        display: none;
-    }
-}
-
-@media (max-width: 767px) {
+/* Desktop link row needs ~1120px. Below that, Tailwind's md:flex (768px)
+   would show the links before they fit, so these ID rules keep the hamburger. */
+@media (max-width: 1119px) {
     .q-nav-inner {
         flex-wrap: wrap;
     }
+
+    .q-brand {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .q-brand-text {
+        min-width: 0;
+    }
+
+    .q-brand-name,
+    .q-brand-tag {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    #main-nav.q-nav-links.hidden {
+        display: none;
+    }
+
+    #main-nav.q-nav-links:not(.hidden) {
+        display: flex;
+    }
+
     .q-nav-links {
         order: 3;
         width: 100%;
         flex-direction: column;
         align-items: stretch;
-        padding-top: 0.65rem;
+        padding-top: 0.35rem;
         margin-top: 0.5rem;
         border-top: 1px solid var(--glass-border);
     }
-    .q-nav-links:not(.hidden) {
-        display: flex;
+
+    .q-nav-links .q-nav-link {
+        padding: 0.7rem 0.85rem;
     }
+
     .q-dropdown-menu {
         position: static;
         box-shadow: none;
+        min-width: 0;
         margin-top: 0.25rem;
         background: rgba(129, 140, 248, 0.06);
+    }
+}
+
+/* On a phone the tagline is wider than the bar. Let it wrap instead of clipping. */
+@media (max-width: 640px) {
+    .q-floating-header {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+
+    .q-nav-inner {
+        gap: 0.5rem;
+        padding-left: 0.75rem;
+        padding-right: 0.65rem;
+    }
+
+    .q-brand-name,
+    .q-brand-tag {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+    }
+
+    .q-brand-tag {
+        line-height: 1.35;
+        letter-spacing: 0.05em;
+    }
+}
+
+/* Very narrow phones: keep the bar the same thickness as the desktop pill. */
+@media (max-width: 380px) {
+    .q-brand-name {
+        white-space: nowrap;
+        font-size: 0.66rem;
+    }
+
+    .q-brand-tag {
+        font-size: 0.54rem;
+        line-height: 1.25;
+        letter-spacing: 0.02em;
+    }
+}
+
+@media (min-width: 1120px) {
+    #mobile-menu-btn {
+        display: none;
+    }
+
+    #main-nav.q-nav-links {
+        display: flex;
+    }
+}
+
+/* Home column. The nav pill, banner, institution block, and footer all use
+   the same 78rem measure and the same side inset, so their edges line up. */
+.home-main {
+    width: 100%;
+    padding: 1.75rem 1rem 3rem;
+}
+
+#hero,
+.home-partners {
+    width: min(78rem, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.home-partners {
+    margin-top: 4rem;
+}
+
+.home-partners > h3 {
+    margin-bottom: 1.75rem;
+}
+
+.home-partners .grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 700px) {
+    .home-partners .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1100px) {
+    .home-partners .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Title, introduction, and link bar share one column inside the banner. */
+#hero .hero-copy {
+    width: min(56rem, 100%);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2.75rem 1.25rem 2.35rem;
+}
+
+#hero h2 {
+    font-size: clamp(2.6rem, 4.4vw, 3.75rem);
+    margin-bottom: 1rem;
+    text-wrap: balance;
+}
+
+#hero .hero-copy > p {
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    #hero .hero-copy {
+        padding: 3.5rem 0.5rem 3rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-main {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
     }
 }
 
@@ -1529,7 +1914,7 @@ body {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: 0.85rem;
-    max-width: 52rem;
+    max-width: none;
     margin: 0 auto;
     pointer-events: auto;
 }
@@ -1552,7 +1937,7 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 1.1rem 1.25rem;
+    padding: 1rem 1.15rem;
     border-radius: 0.95rem;
     background: linear-gradient(180deg, rgba(30, 41, 59, 0.58) 0%, rgba(15, 23, 42, 0.52) 100%);
     backdrop-filter: blur(14px);
