@@ -60,15 +60,12 @@
 <body class="min-h-screen flex flex-col relative overflow-x-hidden text-slate-800">
     <layout-header base-path="../../" active-page="news"></layout-header>
 
-    <main id="main-content" class="relative z-10 flex-grow container mx-auto px-4 py-12">
-        <div class="max-w-4xl mx-auto mb-8">
-            <a href="../news.html"
-                class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors inline-flex items-center gap-1">
-                <span aria-hidden="true">&larr;</span> Latest news
-            </a>
+    <main id="main-content" class="q-page-main q-page-main--narrow">
+        <div class="q-back-wrap">
+            <a href="../news.html" class="q-back-link"><span aria-hidden="true">&larr;</span> Latest news</a>
         </div>
 
-        <article class="glass-panel p-8 md:p-12 rounded-3xl shadow-2xl border border-indigo-50 max-w-4xl mx-auto">
+        <article class="glass-panel p-8 md:p-12 rounded-3xl">
             <img src="../../assets/img/news/Brisbane_Sunrise.jpg"
                 alt="QUASAR Collaboration Launch (Image by Mitchell Hooymans)"
                 class="w-full h-64 md:h-80 object-cover rounded-xl mb-8 shadow-sm" />

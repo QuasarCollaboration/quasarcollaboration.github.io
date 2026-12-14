@@ -40,64 +40,105 @@
     <!-- Background handled by CSS body gradient -->
     <layout-header base-path="../" active-page="contact"></layout-header>
 
-    <main class="relative z-10 flex-grow container mx-auto px-4 py-12">
-        <div class="glass-panel rounded-3xl p-12 max-w-4xl mx-auto shadow-2xl">
-            <h2 class="text-4xl font-display font-bold text-slate-800 mb-6 text-center">Get in Touch</h2>
-            <p class="text-lg text-slate-600 mb-12 text-center">
-                Interested in learning more about Astrophysics in Queensland? Reach out to any of our
-                partner institutions.
+    <main id="main-content" class="q-page-main">
+        <header class="q-page-header q-page-header--contact">
+            <h1 class="q-page-title">Get in Touch</h1>
+            <p class="q-page-lead">
+                Interested in astrophysics and space research in Queensland? Connect directly with any of our partner
+                university groups or reach out to the collaboration.
             </p>
+        </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                <div class="text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-purple-100 rounded-full flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="#51247a"
-                            class="w-8 h-8 text-purple-600">
-                            <path fill-rule="evenodd"
-                                d="M10 1.154 2.5 5.21v1.644h15V5.21L10 1.154ZM2.5 9.103v7.397h1.5V9.103h-1.5Zm4.5 0v7.397h1.5V9.103H7Zm4.5 0v7.397h1.5V9.103h-1.5Zm4.5 0v7.397h1.5V9.103h-1.5ZM2.5 18v1.154h15V18h-15Z"
-                                clip-rule="evenodd" />
-                        </svg>
+        <section aria-label="Partner institution contacts">
+            <div class="home-groups-grid">
+                <a href="https://smp.uq.edu.au/research/astrophysics" target="_blank" rel="noopener noreferrer"
+                    class="q-group-card q-group-card--uq">
+                    <div class="q-group-top">
+                        <div class="q-group-logo-wrap">
+                            <img src="../assets/img/Logo_of_the_University_of_Queensland.png"
+                                alt="The University of Queensland" class="q-group-logo" width="2560" height="900">
+                        </div>
+                        <span class="q-group-pill">St Lucia, QLD 4072</span>
                     </div>
-                    <h3 class="font-bold text-slate-800 mb-2">University of Queensland</h3>
-                    <p class="text-sm text-slate-600">Faculty of Science<br />St Lucia, QLD 4072</p>
-                </div>
+                    <div class="q-group-body">
+                        <h2 class="q-group-name">UQ Astrophysics</h2>
+                        <p class="q-group-desc">Faculty of Science &middot; School of Mathematics &amp; Physics</p>
+                    </div>
+                    <div class="q-group-footer">
+                        <span class="q-group-cta">Visit research group</span>
+                        <span class="q-group-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 14L14 6M8 6h6v6" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="#00407a"
-                            class="w-8 h-8 text-purple-600">
-                            <path fill-rule="evenodd"
-                                d="M10 1.154 2.5 5.21v1.644h15V5.21L10 1.154ZM2.5 9.103v7.397h1.5V9.103h-1.5Zm4.5 0v7.397h1.5V9.103H7Zm4.5 0v7.397h1.5V9.103h-1.5Zm4.5 0v7.397h1.5V9.103h-1.5ZM2.5 18v1.154h15V18h-15Z"
-                                clip-rule="evenodd" />
-                        </svg>
+                <a href="https://research.qut.edu.au/qutastrophysics/" target="_blank" rel="noopener noreferrer"
+                    class="q-group-card q-group-card--qut">
+                    <div class="q-group-top">
+                        <div class="q-group-logo-wrap">
+                            <img src="../assets/img/Queensland_University_of_Technology_logo.png"
+                                alt="Queensland University of Technology" class="q-group-logo" width="2560" height="900">
+                        </div>
+                        <span class="q-group-pill">Gardens Point, QLD 4000</span>
                     </div>
-                    <h3 class="font-bold text-slate-800 mb-2">Queensland University of Technology</h3>
-                    <p class="text-sm text-slate-600">Faculty of Science<br />Gardens Point, QLD 4000</p>
-                </div>
+                    <div class="q-group-body">
+                        <h2 class="q-group-name">QUT Astrophysics</h2>
+                        <p class="q-group-desc">Faculty of Science &middot; Astrophysics Research Group</p>
+                    </div>
+                    <div class="q-group-footer">
+                        <span class="q-group-cta">Visit research group</span>
+                        <span class="q-group-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 14L14 6M8 6h6v6" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
 
-                <div class="text-center">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-yellow-100 rounded-full flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="#e5a800"
-                            class="w-8 h-8 text-purple-600">
-                            <path fill-rule="evenodd"
-                                d="M10 1.154 2.5 5.21v1.644h15V5.21L10 1.154ZM2.5 9.103v7.397h1.5V9.103h-1.5Zm4.5 0v7.397h1.5V9.103H7Zm4.5 0v7.397h1.5V9.103h-1.5Zm4.5 0v7.397h1.5V9.103h-1.5ZM2.5 18v1.154h15V18h-15Z"
-                                clip-rule="evenodd" />
-                        </svg>
+                <a href="https://www.unisq.edu.au/research/institutes-centres/institute-for-space-defence-and-advanced-technologies/centre-for-astrophysics"
+                    target="_blank" rel="noopener noreferrer"
+                    class="q-group-card q-group-card--unisq">
+                    <div class="q-group-top">
+                        <div class="q-group-logo-wrap">
+                            <img src="../assets/img/University_of_Southern_Queensland_Logo.png"
+                                alt="University of Southern Queensland" class="q-group-logo" width="2560" height="918">
+                        </div>
+                        <span class="q-group-pill">Springfield &amp; Toowoomba</span>
                     </div>
-                    <h3 class="font-bold text-slate-800 mb-2">University of Southern Queensland</h3>
-                    <p class="text-sm text-slate-600">Centre for Astrophysics<br />Springfield & Toowoomba</p>
-                </div>
+                    <div class="q-group-body">
+                        <h2 class="q-group-name">Centre for Astrophysics</h2>
+                        <p class="q-group-desc">Space, Defence &amp; Advanced Technologies</p>
+                    </div>
+                    <div class="q-group-footer">
+                        <span class="q-group-cta">Visit research group</span>
+                        <span class="q-group-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 14L14 6M8 6h6v6" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
             </div>
+        </section>
 
-            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 text-center">
-                <h4 class="font-bold text-white-900 mb-2">General Inquiries</h4>
-                <p class="text-sm text-white-700 mb-3">
-                    For general questions about the QUASAR Collaboration, please email:
-                    <a href="mailto:quasarcollaboration@gmail.com"
-                        class="font-mono underline">quasarcollaboration@gmail.com</a>
+        <section class="glass-panel q-contact-inquiries" aria-labelledby="inquiries-heading">
+            <div>
+                <h2 id="inquiries-heading">General Inquiries</h2>
+                <p>
+                    For general questions about the QUASAR Collaboration, seminars, or student opportunities across
+                    Queensland, drop us an email.
                 </p>
             </div>
-        </div>
+            <a href="mailto:quasarcollaboration@gmail.com" class="q-contact-email-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline stroke-linecap="round" stroke-linejoin="round" points="22,6 12,13 2,6" />
+                </svg>
+                quasarcollaboration@gmail.com
+            </a>
+        </section>
     </main>
 
     <layout-footer custom-classes="mt-auto"></layout-footer>

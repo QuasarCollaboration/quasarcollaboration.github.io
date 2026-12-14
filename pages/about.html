@@ -37,39 +37,65 @@
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body class="flex flex-col">
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
     <!-- Navigation Header -->
     <layout-header base-path="../" active-page="about"></layout-header>
 
-    <main class="relative z-10 flex-grow container mx-auto px-4 py-12">
-        <div class="glass-panel rounded-3xl p-12 max-w-4xl mx-auto shadow-2xl">
-            <h2 class="text-4xl font-display font-bold text-slate-800 mb-6">About QUASAR</h2>
-            <div class="prose prose-lg max-w-none text-slate-700 space-y-6">
-                <p class="text-xl leading-relaxed">
-                    The QUASAR Collaboration represents an exciting partnership between Queensland's leading
-                    universities—bringing together expertise in astronomy, astrophysics, and space science to advance
-                    research, education, and outreach across the region.
-                </p>
-                <h3 class="text-2xl font-bold text-slate-800 mt-8 mb-4">Our Mission</h3>
-                <p>
-                    To foster collaborative excellence in astronomical research and education by leveraging the combined
-                    strengths of University of Queensland, Queensland University of Technology, and University of
-                    Southern Queensland.
-                </p>
-                <h3 class="text-2xl font-bold text-slate-800 mt-8 mb-4">Our Vision</h3>
-                <p>
-                    Positioning Queensland as a premier destination for astronomical research and public engagement with
-                    the cosmos, while nurturing the next generation of astronomers and space scientists.
-                </p>
-                <h3 class="text-2xl font-bold text-slate-800 mt-8 mb-4">Key Objectives</h3>
-                <ul class="list-disc list-inside space-y-2">
-                    <li>Facilitate joint research programs and grant applications</li>
-                    <li>Coordinate graduate student training and exchanges</li>
-                    <li>Organize collaborative workshops and seminars</li>
-                    <li>Engage the public through outreach activities</li>
-                    <li>Host major astronomical conferences and meetings</li>
-                </ul>
+    <main id="main-content" class="q-page-main q-page-main--narrow">
+        <header class="q-page-header q-page-header--about">
+            <h1 class="q-page-title">About QUASAR</h1>
+            <p class="q-page-lead">
+                A strategic partnership between Queensland&rsquo;s leading universities&mdash;bringing together
+                expertise in astronomy, astrophysics, and space science to advance research, education, and outreach
+                across the region.
+            </p>
+        </header>
+
+        <div class="q-about-stack">
+            <div class="q-about-pillars">
+                <section class="glass-panel q-pillar-card q-pillar-card--mission" aria-labelledby="mission-heading">
+                    <h2 id="mission-heading">Our Mission</h2>
+                    <p>
+                        To foster collaborative excellence in astronomical research and education by leveraging the
+                        combined strengths of the University of Queensland, Queensland University of Technology, and
+                        the University of Southern Queensland.
+                    </p>
+                </section>
+
+                <section class="glass-panel q-pillar-card q-pillar-card--vision" aria-labelledby="vision-heading">
+                    <h2 id="vision-heading">Our Vision</h2>
+                    <p>
+                        Positioning Queensland as a premier destination for astronomical research and public engagement
+                        with the cosmos, while nurturing the next generation of astronomers and space scientists.
+                    </p>
+                </section>
             </div>
+
+            <section class="glass-panel q-objectives-panel" aria-labelledby="objectives-heading">
+                <h2 id="objectives-heading">Key Objectives</h2>
+                <ul class="q-objectives-grid">
+                    <li class="q-objective-item">
+                        <span class="q-objective-dot" aria-hidden="true"></span>
+                        <span>Facilitate joint research programs and grant applications</span>
+                    </li>
+                    <li class="q-objective-item">
+                        <span class="q-objective-dot" aria-hidden="true"></span>
+                        <span>Coordinate graduate student training and exchanges</span>
+                    </li>
+                    <li class="q-objective-item">
+                        <span class="q-objective-dot" aria-hidden="true"></span>
+                        <span>Organize collaborative workshops and seminars</span>
+                    </li>
+                    <li class="q-objective-item">
+                        <span class="q-objective-dot" aria-hidden="true"></span>
+                        <span>Engage the public through outreach activities</span>
+                    </li>
+                    <li class="q-objective-item">
+                        <span class="q-objective-dot" aria-hidden="true"></span>
+                        <span>Host major astronomical conferences and meetings</span>
+                    </li>
+                </ul>
+            </section>
         </div>
     </main>
 

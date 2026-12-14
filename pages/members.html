@@ -43,59 +43,51 @@
 
     <layout-header base-path="../" active-page="members"></layout-header>
 
-    <main class="relative z-10 flex-grow container mx-auto px-4 py-12">
-        <!-- Partner Universities Section -->
-        <!-- Partner Universities Section Removed -->
-
-        <div class="text-center mb-12">
-            <h2 class="text-4xl font-display font-bold text-slate-800 mb-4">Our Members</h2>
-            <p class="text-lg text-slate-600 max-w-2xl mx-auto">Meet the researchers and students collaborating on
-                cutting-edge astronomy and space science projects.</p>
-        </div>
+    <main id="main-content" class="q-page-main">
+        <header class="q-page-header q-page-header--members">
+            <h1 class="q-page-title">Our Members</h1>
+            <p class="q-page-lead">
+                Meet the researchers, fellows, and students collaborating across UQ, QUT, and UniSQ on astronomy and
+                space science.
+            </p>
+        </header>
 
         <!-- Filters -->
-        <div class="max-w-7xl mx-auto mb-8 px-4">
-            <div class="flex flex-wrap justify-center gap-4">
-                <div class="relative">
-                    <input type="text" id="member-search" placeholder="Search members..."
-                        class="appearance-none bg-white dark:bg-gray-900 border border-indigo-100 dark:border-gray-700 text-slate-700 dark:text-gray-200 py-2 px-4 pr-10 rounded-lg leading-tight focus:outline-none focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500 shadow-sm min-w-[200px] transition-colors">
-                    <div class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="relative">
-                    <select id="filter-discipline"
-                        class="appearance-none bg-white dark:bg-gray-900 border border-indigo-100 dark:border-gray-700 text-slate-700 dark:text-gray-200 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500 shadow-sm cursor-pointer min-w-[200px] transition-colors">
-                        <option value="">All Disciplines</option>
-                    </select>
-                    <div
-                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700 dark:text-slate-400">
-                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="relative">
-                    <select id="filter-university"
-                        class="appearance-none bg-white dark:bg-gray-900 border border-indigo-100 dark:border-gray-700 text-slate-700 dark:text-gray-200 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:bg-white dark:focus:bg-gray-800 focus:border-indigo-500 shadow-sm cursor-pointer min-w-[200px] transition-colors">
-                        <option value="">All Universities</option>
-                    </select>
-                    <div
-                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700 dark:text-slate-400">
-                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                    </div>
-                </div>
+        <div class="glass-panel q-members-toolbar">
+            <div class="q-filter-field">
+                <label for="member-search" class="sr-only">Search members</label>
+                <input type="text" id="member-search" placeholder="Search members, topics..." class="q-filter-input">
+                <svg class="q-filter-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
             </div>
+
+            <div class="q-filter-field">
+                <label for="filter-discipline" class="sr-only">Filter by discipline</label>
+                <select id="filter-discipline" class="q-filter-select">
+                    <option value="">All Disciplines</option>
+                </select>
+                <svg class="q-filter-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" />
+                </svg>
+            </div>
+
+            <div class="q-filter-field">
+                <label for="filter-university" class="sr-only">Filter by university</label>
+                <select id="filter-university" class="q-filter-select">
+                    <option value="">All Universities</option>
+                </select>
+                <svg class="q-filter-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" />
+                </svg>
+            </div>
+
+            <p id="members-count" class="q-members-count" aria-live="polite"></p>
         </div>
 
         <!-- Member Cards Grid -->
-        <div id="members-grid"
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto min-h-[400px]">
+        <div id="members-grid" class="q-members-grid">
             <!-- Loading State -->
             <div class="col-span-full flex flex-col items-center justify-center text-slate-400 py-12">
                 <svg class="animate-spin h-10 w-10 text-indigo-500 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -111,14 +103,13 @@
 
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                // Use data directly from the loaded script
                 const allMembers = window.membersData || [];
                 const grid = document.getElementById('members-grid');
                 const filterDiscipline = document.getElementById('filter-discipline');
                 const filterUniversity = document.getElementById('filter-university');
                 const searchInput = document.getElementById('member-search');
+                const countEl = document.getElementById('members-count');
 
-                // Populate Filters
                 const disciplines = [...new Set(allMembers.map(m => m.primary_field).filter(Boolean))].sort();
                 const universities = [...new Set(allMembers.map(m => m.affiliation).filter(Boolean))].sort();
 
@@ -136,7 +127,14 @@
                     filterUniversity.appendChild(option);
                 });
 
-                // Filter Logic
+                function getUniKey(affiliation) {
+                    const a = (affiliation || '').toLowerCase();
+                    if (a.includes('unisq') || a.includes('southern queensland')) return 'unisq';
+                    if (a.includes('qut') || a.includes('technology')) return 'qut';
+                    if (a === 'uq' || a.includes('university of queensland') || a.startsWith('uq ')) return 'uq';
+                    return 'other';
+                }
+
                 function filterMembers() {
                     const discipline = filterDiscipline.value;
                     const university = filterUniversity.value;
@@ -167,103 +165,94 @@
                 filterUniversity.addEventListener('change', filterMembers);
                 searchInput.addEventListener('input', filterMembers);
 
-                // Initial Render
                 renderMembers(allMembers);
 
                 function renderMembers(data) {
-                    grid.innerHTML = ''; // Clear grid
+                    grid.innerHTML = '';
+
+                    if (countEl) {
+                        countEl.textContent = data.length === allMembers.length
+                            ? `${allMembers.length} members across Queensland`
+                            : `Showing ${data.length} of ${allMembers.length} members`;
+                    }
 
                     if (data.length === 0) {
-                        grid.innerHTML = '<div class="col-span-full text-center text-slate-500">No members found matching criteria.</div>';
+                        grid.innerHTML = '<div class="col-span-full text-center text-slate-500 py-10">No members found matching your filters.</div>';
                         return;
                     }
 
                     data.forEach(member => {
-                        // Normalize data
                         const name = member.name || 'Unknown Member';
-                        // const role = member.role || 'Member'; // Role removed from display
                         const affiliation = member.affiliation || '';
+                        const uniKey = getUniKey(affiliation);
                         const interests = member.interests ? member.interests.split(',').filter(i => i.trim()) : [];
                         const primaryField = member.primary_field || '';
                         const careerStage = member.career_stage || '';
                         const email = member.email || '';
 
-                        // Handle photo path adjustment
                         let photoPath = member.photo;
                         if (photoPath && !photoPath.startsWith('http') && !photoPath.startsWith('../') && !photoPath.startsWith('data:')) {
                             photoPath = '../' + photoPath;
                         }
 
-                        // Photo HTML - only create if photo exists
                         let photoHtml = '';
                         if (photoPath && member.photo !== 'assets/img/default-avatar.png') {
                             photoHtml = `
-                            <div class="w-24 h-24 mb-4 rounded-full overflow-hidden border-[3px] border-white shadow-md bg-slate-200 relative group-hover:border-indigo-100 transition-colors">
-                                <img src="${photoPath}" alt="${name}" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'">
+                            <div class="q-member-avatar">
+                                <img src="${photoPath}" alt="${name}" onerror="this.parentElement.style.display='none'">
                             </div>`;
                         }
 
-                        const website = member.website || '#';
-
                         const card = document.createElement('div');
-                        card.className = 'glass-panel rounded-2xl p-6 shadow-xl flex flex-col items-center text-center h-full transition-all hover:scale-[1.02] hover:shadow-2xl border border-white/50';
+                        card.className = `glass-panel q-member-card q-member-card--${uniKey}`;
+
+                        const badgeHtml = affiliation
+                            ? `<span class="q-uni-badge q-uni-badge--${uniKey}">${affiliation}</span>`
+                            : '';
 
                         let tagsHtml = '';
                         if (interests.length > 0) {
-                            tagsHtml = `<div class="flex flex-wrap justify-center gap-1.5 mt-3 w-full">
-                                ${interests.slice(0, 5).map(tag => `<span class="px-2 py-0.5 bg-indigo-50/80 text-indigo-700 text-[10px] font-bold uppercase tracking-wider rounded-sm border border-indigo-100">${tag.trim()}</span>`).join('')}
-                                ${interests.length > 5 ? `<span class="px-2 py-0.5 text-slate-400 text-[10px]">+${interests.length - 5} more</span>` : ''}
+                            tagsHtml = `<div class="q-member-tags">
+                                ${interests.slice(0, 5).map(tag => `<span class="q-member-tag">${tag.trim()}</span>`).join('')}
+                                ${interests.length > 5 ? `<span class="q-member-tag">+${interests.length - 5} more</span>` : ''}
                             </div>`;
                         }
 
-                        // Action buttons (Website, Email)
-                        let actionsHtml = '<div class="mt-auto pt-4 w-full flex justify-center gap-2">';
-
-                        if (member.website) {
-                            actionsHtml += `
-                                <a href="${member.website}" target="_blank" class="p-2 text-slate-400 hover:text-indigo-600 transition-colors rounded-full hover:bg-indigo-50" aria-label="Website">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
-                                </a>`;
+                        let actionsHtml = '';
+                        if (member.website || email) {
+                            actionsHtml = '<div class="q-member-actions">';
+                            if (member.website) {
+                                actionsHtml += `
+                                    <a href="${member.website}" target="_blank" rel="noopener noreferrer" class="q-member-action" aria-label="${name} website" title="Website">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+                                    </a>`;
+                            }
+                            if (email) {
+                                actionsHtml += `
+                                    <a href="mailto:${email}" class="q-member-action" aria-label="Email ${name}" title="Email">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    </a>`;
+                            }
+                            actionsHtml += '</div>';
                         }
-
-                        if (email) {
-                            actionsHtml += `
-                                <a href="mailto:${email}" class="p-2 text-slate-400 hover:text-indigo-600 transition-colors rounded-full hover:bg-indigo-50" aria-label="Email">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                                </a>`;
-                        }
-
-                        actionsHtml += '</div>';
-                        if (!member.website && !email) actionsHtml = '<div class="h-8 mt-auto"></div>';
-
 
                         card.innerHTML = `
-                ${photoHtml}
-                <h3 class="text-lg font-bold text-slate-800 leading-tight mb-1">${name}</h3>
-                ${careerStage ? `<p class="text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-1">${careerStage}</p>` : ''}
-                ${primaryField ? `<p class="text-sm font-semibold text-slate-700 mb-1">${primaryField}</p>` : ''}
-                <p class="text-sm text-slate-500 mb-4 italic leading-snug flex items-center justify-center">${affiliation}</p>
-
-                <div class="w-16 h-px bg-slate-200 my-2"></div>
-
-                ${tagsHtml}
-
-                ${actionsHtml}
-                `;
+                            ${photoHtml}
+                            <h2 class="q-member-name">${name}</h2>
+                            ${careerStage ? `<p class="q-member-stage">${careerStage}</p>` : ''}
+                            ${primaryField ? `<p class="q-member-field">${primaryField}</p>` : ''}
+                            ${badgeHtml}
+                            ${tagsHtml ? '<div class="q-member-divider"></div>' + tagsHtml : ''}
+                            ${actionsHtml}
+                        `;
                         grid.appendChild(card);
                     });
                 }
             });
-
-            // Fallback avatar generator
-            function generateAvatar(name) {
-                const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                return `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="%23e0e7ff" /><text x="50" y="50" font-family="Arial" font-size="40" fill="%236366f1" text-anchor="middle" dy=".3em" font-weight="bold">${initials}</text></svg>`;
-            }
         </script>
     </main>
 
-    <layout-footer custom-classes="mt-16"></layout-footer>
+    <layout-footer custom-classes="mt-auto"></layout-footer>
 </body>
 
 </html>

@@ -58,15 +58,12 @@
 <body class="min-h-screen flex flex-col relative overflow-x-hidden text-slate-800">
     <layout-header base-path="../../" active-page="news"></layout-header>
 
-    <main id="main-content" class="relative z-10 flex-grow container mx-auto px-4 py-12">
-        <div class="max-w-4xl mx-auto mb-8">
-            <a href="../news.html"
-                class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors inline-flex items-center gap-1">
-                <span aria-hidden="true">&larr;</span> Latest news
-            </a>
+    <main id="main-content" class="q-page-main q-page-main--narrow">
+        <div class="q-back-wrap">
+            <a href="../news.html" class="q-back-link"><span aria-hidden="true">&larr;</span> Latest news</a>
         </div>
 
-        <article class="glass-panel p-8 md:p-12 rounded-3xl shadow-2xl border border-indigo-50 max-w-4xl mx-auto">
+        <article class="glass-panel p-8 md:p-12 rounded-3xl">
             <img src="../../assets/img/news/ASAASM2027/ASAASM2027.png"
                 alt="ASA ASM 2027 Brisbane, hosted by the QUASAR Collaboration, 5 to 9 July 2027"
                 class="w-full h-auto rounded-xl mb-8 shadow-sm" width="2754" height="1536" />
@@ -150,11 +147,11 @@
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 pt-2">
                         <a href="../../events/2027/asm.html"
-                            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-500 transition-colors">
+                            class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-500 transition-colors">
                             Visit the ASM 2027 website
                         </a>
                         <a href="../../events/2027/hwsa.html"
-                            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-indigo-500/30 text-indigo-600 font-semibold hover:bg-indigo-500/10 transition-colors">
+                            class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-indigo-500/30 text-indigo-600 font-semibold hover:bg-indigo-500/10 transition-colors">
                             Explore HWSA 2027
                         </a>
                     </div>
