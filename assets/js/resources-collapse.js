@@ -1,23 +1,30 @@
 (function () {
+    'use strict';
+
     function openFromHash() {
         var hash = window.location.hash.slice(1);
         if (!hash) {
             return;
         }
         var target = document.getElementById(hash);
-        if (target && target.tagName === 'DETAILS') {
-            target.open = true;
-            var section = target.closest('.js-resource-section');
-            if (section && window.resourcesSetCategory) {
-                var category = section.getAttribute('data-resource-category');
-                if (category) {
-                    window.resourcesSetCategory(category);
-                }
-            }
-            window.requestAnimationFrame(function () {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
+        if (!target) {
+            return;
         }
+
+        if (window.resourcesSetCategory) {
+            window.resourcesSetCategory('all');
+        }
+
+        if (target.tagName === 'DETAILS') {
+            target.open = true;
+        }
+
+        window.requestAnimationFrame(function () {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (target.classList.contains('js-resource-entry') && window.openResourceModal) {
+                window.openResourceModal(target, target.querySelector('.js-open-resource'));
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

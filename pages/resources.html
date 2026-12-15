@@ -41,386 +41,349 @@
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
     <layout-header base-path="../" active-page="resources"></layout-header>
 
-    <main id="main-content" class="q-page-main q-page-main--narrow">
+    <main id="main-content" class="q-page-main q-page-main--resources">
         <header class="q-page-header q-page-header--resources">
             <h1 class="q-page-title">Resources</h1>
-            <p class="q-page-lead">Slides, recordings, and workshop materials from across the collaboration.</p>
+            <p class="q-page-lead">Talk recordings, slides, and workshop materials from across the collaboration.</p>
             <p class="q-page-sub">Looking for upcoming dates? <a href="schedule.html">View the schedule</a>.</p>
         </header>
 
-        <div class="resources-toolbar max-w-3xl mx-auto">
-            <div class="resources-search" role="search">
-                <label for="resource-search" class="sr-only">Search resources</label>
-                <svg class="resources-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input type="search" id="resource-search" class="resources-search-input"
-                    placeholder="Search by title, speaker, or topic…" autocomplete="off"
-                    enterkeyhint="search" />
-                <button type="button" id="resource-search-clear" class="resources-search-clear"
-                    aria-label="Clear search" title="Clear search">&times;</button>
-            </div>
-            <p id="resource-search-status" class="resources-search-status" aria-live="polite"></p>
+        <!-- Unified Filter & Search Toolbar -->
+        <div class="res-toolbar">
             <div class="resources-toc" role="tablist" aria-label="Resource categories">
                 <button type="button" class="resources-toc-btn is-active" role="tab" aria-selected="true"
-                    data-category="all">All</button>
+                    data-category="all">All <span class="res-tab-count" data-count-for="all">5</span></button>
                 <button type="button" class="resources-toc-btn" role="tab" aria-selected="false"
-                    data-category="seminars">Seminars</button>
+                    data-category="seminars">Seminars <span class="res-tab-count" data-count-for="seminars">3</span></button>
                 <button type="button" class="resources-toc-btn" role="tab" aria-selected="false"
-                    data-category="workshops">Workshops</button>
+                    data-category="workshops">Workshops <span class="res-tab-count" data-count-for="workshops">2</span></button>
+            </div>
+
+            <div class="res-toolbar-right">
+                <div class="resources-search" role="search">
+                    <label for="resource-search" class="sr-only">Search resources</label>
+                    <svg class="resources-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="search" id="resource-search" class="resources-search-input"
+                        placeholder="Search by title, speaker, or topic…" autocomplete="off"
+                        enterkeyhint="search" />
+                    <button type="button" id="resource-search-clear" class="resources-search-clear"
+                        aria-label="Clear search" title="Clear search">&times;</button>
+                </div>
+                <p id="resource-search-status" class="res-search-status" aria-live="polite"></p>
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto space-y-14">
+        <!-- Compact Media-Card Library Grid -->
+        <section class="res-grid" id="resources-grid" aria-label="Resource library">
 
-            <!-- Seminars -->
-            <section id="seminars" data-resource-category="seminars"
-                class="resource-section js-resource-section scroll-mt-28 space-y-4" aria-labelledby="seminars-heading">
-                <div>
-                    <h2 id="seminars-heading" class="text-2xl font-display font-bold text-slate-800">Seminars</h2>
-                    <p class="text-sm text-slate-600 mt-1">Talks and presentations from QUASAR meetings.</p>
+            <!-- 1. Supernova Unite! -->
+            <article id="2026-09-14-supernova-unite"
+                class="res-card js-resource-entry glass-panel"
+                data-resource-category="seminars"
+                data-video-id="dyYTrgKtJxk"
+                data-video-query="?si=J3__PpbKSOyq81vf"
+                data-video-title="Supernova Unite! — QUASAR seminar recording">
+                <button type="button" class="res-thumb js-open-resource"
+                    aria-label="Watch Supernova Unite! recording">
+                    <img src="https://i.ytimg.com/vi/dyYTrgKtJxk/hqdefault.jpg"
+                        alt="Supernova Unite! seminar video thumbnail" loading="eager">
+                    <span class="res-thumb-scrim" aria-hidden="true"></span>
+                    <span class="res-play-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                    </span>
+                </button>
+
+                <div class="res-body">
+                    <div class="res-kicker">
+                        <span class="res-badge res-badge--seminar">Seminar</span>
+                        <time class="res-date-pill" datetime="2026-09-14">Sep 14, 2026</time>
+                        <span class="res-dot" aria-hidden="true">&middot;</span>
+                        <span class="res-venue">In person at UQ</span>
+                    </div>
+
+                    <h2 class="res-title">
+                        <button type="button" class="res-title-btn js-open-resource">Supernova Unite!</button>
+                    </h2>
+
+                    <p class="res-speaker">Professor Tamara Davis &amp; Ryan Camilleri</p>
+
+                    <p class="res-excerpt" hidden>
+                        The last two years have revealed interesting hints into the nature of dark energy. Both supernova and baryon acoustic oscillation data suggest that the equation of state of dark energy might be time varying, in contrast to the standard cosmological model in which it would be a cosmological constant. A new paper led by UQ&rsquo;s Ryan Camilleri unites the major supernova data sets and combines them with other probes to put the tightest constraints yet on dynamical dark energy. In this talk, Tamara Davis reviews the evidence for time-varying dark energy and other results from the Dark Energy Survey (DES) and the Dark Energy Spectroscopic Instrument (DESI), and Ryan Camilleri discusses these latest results and their implications.
+                    </p>
+
+                    <div class="res-actions">
+                        <a href="../assets/Slides/Unite_DavisCamilleri_Sep2026.pdf" target="_blank"
+                            rel="noopener noreferrer" class="res-action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg>
+                            Slides
+                        </a>
+                        <button type="button" class="res-details-link js-open-resource">Abstract &amp; video</button>
+                    </div>
                 </div>
+            </article>
 
-                <details id="2026-09-14-supernova-unite"
-                    class="resource-card resource-collapse js-resource-entry glass-panel rounded-2xl shadow-md">
-                    <summary class="resource-collapse-summary">
-                        <div class="resource-collapse-heading">
-                            <div class="min-w-0">
-                                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-2">Supernova Unite!</h3>
-                                <div
-                                    class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs resource-meta-muted">
-                                    <span class="resource-chip">Seminar</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>In person at UQ</span>
-                                    <span aria-hidden="true">·</span>
-                                    <time datetime="2026-09-14">September 14, 2026</time>
-                                </div>
-                            </div>
-                            <svg class="resource-collapse-chevron w-5 h-5" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9" />
-                            </svg>
-                        </div>
-                    </summary>
+            <!-- 2. SpecML Seminar -->
+            <article id="2026-08-10-specml-seminar"
+                class="res-card js-resource-entry glass-panel"
+                data-resource-category="seminars"
+                data-video-id="Zx2PmBUcTqE"
+                data-video-query="?si=r56CDaKXMaR1dV47"
+                data-video-title="SpecML: A Foundational Transformer-Based Model for Interpreting Galaxy Spectra — QUASAR seminar recording">
+                <button type="button" class="res-thumb js-open-resource"
+                    aria-label="Watch SpecML seminar recording">
+                    <img src="https://i.ytimg.com/vi/Zx2PmBUcTqE/hqdefault.jpg"
+                        alt="SpecML seminar video thumbnail" loading="lazy">
+                    <span class="res-thumb-scrim" aria-hidden="true"></span>
+                    <span class="res-play-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                    </span>
+                </button>
 
-                    <div class="resource-collapse-body space-y-4 pt-4">
-                        <p class="text-sm font-medium text-indigo-600">Professor Tamara Davis and Ryan Camilleri</p>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            The last two years have revealed interesting hints into the nature of dark energy. Both supernova and baryon acoustic oscillation data suggest that the equation of state of dark energy might be time varying, in contrast to the standard cosmological model in which it would be a cosmological constant. A new paper led by UQ&rsquo;s Ryan Camilleri unites the major supernova data sets and combines them with other probes to put the tightest constraints yet on dynamical dark energy. In this talk, Tamara Davis reviews the evidence for time-varying dark energy and other results from the Dark Energy Survey (DES) and the Dark Energy Spectroscopic Instrument (DESI), and Ryan Camilleri discusses these latest results and their implications.
-                        </p>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Materials</p>
-                            <div class="resource-materials-grid is-wide">
-                                <a href="../assets/Slides/Unite_DavisCamilleri_Sep2026.pdf" target="_blank"
-                                    rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path
-                                            d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                    </svg>
-                                    Slides (PDF)
-                                </a>
-                            </div>
-                        </div>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Recording</p>
-                            <div class="resource-recording">
-                                <iframe src="https://www.youtube.com/embed/dyYTrgKtJxk?si=J3__PpbKSOyq81vf"
-                                    title="Supernova Unite! — QUASAR seminar recording"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-                                    loading="lazy"></iframe>
-                            </div>
-                        </div>
+                <div class="res-body">
+                    <div class="res-kicker">
+                        <span class="res-badge res-badge--seminar">Seminar</span>
+                        <time class="res-date-pill" datetime="2026-08-10">Aug 10, 2026</time>
+                        <span class="res-dot" aria-hidden="true">&middot;</span>
+                        <span class="res-venue">Via Zoom</span>
                     </div>
-                </details>
 
-                <details id="2026-08-10-specml-seminar"
-                    class="resource-card resource-collapse js-resource-entry glass-panel rounded-2xl shadow-md">
-                    <summary class="resource-collapse-summary">
-                        <div class="resource-collapse-heading">
-                            <div class="min-w-0">
-                                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-2">SpecML: A Foundational
-                                    Transformer-Based Model for Interpreting Galaxy Spectra and Predicting Source
-                                    Classification and Galaxy Property Estimations</h3>
-                                <div
-                                    class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs resource-meta-muted">
-                                    <span class="resource-chip">Seminar</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>Via Zoom</span>
-                                    <span aria-hidden="true">·</span>
-                                    <time datetime="2026-08-10">August 10, 2026</time>
-                                </div>
-                            </div>
-                            <svg class="resource-collapse-chevron w-5 h-5" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9" />
-                            </svg>
-                        </div>
-                    </summary>
+                    <h2 class="res-title">
+                        <button type="button" class="res-title-btn js-open-resource">SpecML: A Foundational Transformer-Based Model for Interpreting Galaxy Spectra and Predicting Source Classification and Galaxy Property Estimations</button>
+                    </h2>
 
-                    <div class="resource-collapse-body space-y-4 pt-4">
-                        <p class="text-sm font-medium text-indigo-600">Carmen Martinez Harris</p>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            In this talk, Carmen Martinez Harris presents SpecML, a self-supervised foundation model that learns general representations of galaxy spectra from unlabelled data and transfers them to tasks where labels are scarce. The model adapts the OmniSpectra architecture for use with JWST NIRSpec prism spectra drawn from the DAWN archive, extending these representations to redshift recovery, source classification, and galaxy property estimation.
-                        </p>
+                    <p class="res-speaker">Carmen Martinez Harris</p>
 
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Recording</p>
-                            <div class="resource-recording">
-                                <iframe src="https://www.youtube.com/embed/Zx2PmBUcTqE?si=r56CDaKXMaR1dV47"
-                                    title="SpecML: A Foundational Transformer-Based Model for Interpreting Galaxy Spectra — QUASAR seminar recording"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-                                    loading="lazy"></iframe>
-                            </div>
-                        </div>
+                    <p class="res-excerpt" hidden>
+                        In this talk, Carmen Martinez Harris presents SpecML, a self-supervised foundation model that learns general representations of galaxy spectra from unlabelled data and transfers them to tasks where labels are scarce. The model adapts the OmniSpectra architecture for use with JWST NIRSpec prism spectra drawn from the DAWN archive, extending these representations to redshift recovery, source classification, and galaxy property estimation.
+                    </p>
+
+                    <div class="res-actions">
+                        <button type="button" class="res-details-link js-open-resource">Abstract &amp; video</button>
                     </div>
-                </details>
-
-                <details id="2026-05-11-astrophysics-queensland"
-                    class="resource-card resource-collapse js-resource-entry glass-panel rounded-2xl shadow-md">
-                    <summary class="resource-collapse-summary">
-                        <div class="resource-collapse-heading">
-                            <div class="min-w-0">
-                                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-2">Astrophysics Research in
-                                    Queensland</h3>
-                                <div
-                                    class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs resource-meta-muted">
-                                    <span class="resource-chip">Seminar</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>Via Zoom</span>
-                                    <span aria-hidden="true">·</span>
-                                    <time datetime="2026-05-11">May 11, 2026</time>
-                                </div>
-                            </div>
-                            <svg class="resource-collapse-chevron w-5 h-5" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9" />
-                            </svg>
-                        </div>
-                    </summary>
-
-                    <div class="resource-collapse-body space-y-4 pt-4">
-                        <p class="text-sm font-medium text-indigo-600">QUT, UniSQ, UQ</p>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            Overview presentations from each partner university on astrophysics research across
-                            South-East Queensland.
-                        </p>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Materials</p>
-                            <div class="resource-materials-grid is-wide">
-                                <a href="../assets/Slides/UQAstro_Presentation.pdf" target="_blank"
-                                    rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path
-                                            d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                    </svg>
-                                    UQ slides (PDF)
-                                </a>
-                                <a href="../assets/Slides/QARG_Presentation.pdf" target="_blank"
-                                    rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path
-                                            d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                    </svg>
-                                    QUT slides (PDF)
-                                </a>
-                                <a href="../assets/Slides/CA_Presentation.pdf" target="_blank"
-                                    rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path
-                                            d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                    </svg>
-                                    UniSQ slides (PDF)
-                                </a>
-                            </div>
-                        </div>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Recording</p>
-                            <div class="resource-recording">
-                                <iframe src="https://www.youtube.com/embed/1xc_xB8Kt-I"
-                                    title="Astrophysics Research in Queensland — QUASAR seminar recording"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-                                    loading="lazy"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-            </section>
-
-            <!-- Workshops -->
-            <section id="workshops" data-resource-category="workshops"
-                class="resource-section js-resource-section scroll-mt-28 space-y-4"
-                aria-labelledby="workshops-heading">
-                <div>
-                    <h2 id="workshops-heading" class="text-2xl font-display font-bold text-slate-800">Workshops</h2>
-                    <p class="text-sm text-slate-600 mt-1">Interactive sessions, tutorials, and hands-on materials.</p>
                 </div>
+            </article>
 
-                <details id="2026-07-13-bayes-sics-workshop"
-                    class="resource-card resource-collapse js-resource-entry glass-panel rounded-2xl shadow-md">
-                    <summary class="resource-collapse-summary">
-                        <div class="resource-collapse-heading">
-                            <div class="min-w-0">
-                                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-2">The Bayes-Sics: A Workshop
-                                    on Bayesian Stats + Methods for Astrophysics</h3>
-                                <div
-                                    class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs resource-meta-muted">
-                                    <span class="resource-chip">Workshop</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>Via Zoom</span>
-                                    <span aria-hidden="true">·</span>
-                                    <time datetime="2026-07-13">July 13, 2026</time>
-                                </div>
-                            </div>
-                            <svg class="resource-collapse-chevron w-5 h-5" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9" />
-                            </svg>
-                        </div>
-                    </summary>
+            <!-- 3. The Bayes-Sics Workshop -->
+            <article id="2026-07-13-bayes-sics-workshop"
+                class="res-card js-resource-entry glass-panel"
+                data-resource-category="workshops"
+                data-video-id="_00kJT4_WLo"
+                data-video-query="?si=-MR2kx1gNP6maYVt"
+                data-video-title="The Bayes-Sics: A Workshop on Bayesian Stats + Methods for Astrophysics, QUASAR workshop recording">
+                <button type="button" class="res-thumb js-open-resource"
+                    aria-label="Watch The Bayes-Sics workshop recording">
+                    <img src="https://i.ytimg.com/vi/_00kJT4_WLo/hqdefault.jpg"
+                        alt="The Bayes-Sics workshop video thumbnail" loading="lazy">
+                    <span class="res-thumb-scrim" aria-hidden="true"></span>
+                    <span class="res-play-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                    </span>
+                </button>
 
-                    <div class="resource-collapse-body space-y-4 pt-4">
-                        <p class="text-sm font-medium text-indigo-600">Hugh McDougall</p>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            An introductory workshop on Bayesian statistics and their application to astrophysics,
-                            covering priors, likelihoods, and practical methods such as MCMC and nested sampling. For
-                            more of Hugh's talks, slides, and resources, visit
-                            <a href="https://hughmcdougall.github.io/talks/Bayes-Sics_AstroMeeting_2026/page.html"
-                                target="_blank" rel="noopener noreferrer"
-                                class="font-semibold text-indigo-600 hover:text-indigo-800 underline-offset-2 hover:underline">his
-                                website</a>.
-                        </p>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Recording</p>
-                            <div class="resource-recording">
-                                <iframe src="https://www.youtube.com/embed/_00kJT4_WLo?si=-MR2kx1gNP6maYVt"
-                                    title="The Bayes-Sics: A Workshop on Bayesian Stats + Methods for Astrophysics, QUASAR workshop recording"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-                                    loading="lazy"></iframe>
-                            </div>
-                        </div>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Materials</p>
-                            <div class="resource-materials-grid is-wide">
-                                <a href="https://hughmcdougall.github.io/talks/Bayes-Sics_AstroMeeting_2026/page.html"
-                                    target="_blank" rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                        <polyline points="15 3 21 3 21 9" />
-                                        <line x1="10" y1="14" x2="21" y2="3" />
-                                    </svg>
-                                    Slides &amp; materials (Hugh's site)
-                                </a>
-                            </div>
-                        </div>
+                <div class="res-body">
+                    <div class="res-kicker">
+                        <span class="res-badge res-badge--workshop">Workshop</span>
+                        <time class="res-date-pill" datetime="2026-07-13">Jul 13, 2026</time>
+                        <span class="res-dot" aria-hidden="true">&middot;</span>
+                        <span class="res-venue">Via Zoom</span>
                     </div>
-                </details>
 
-                <details id="2026-04-13-website-workshop"
-                    class="resource-card resource-collapse js-resource-entry glass-panel rounded-2xl shadow-md">
-                    <summary class="resource-collapse-summary">
-                        <div class="resource-collapse-heading">
-                            <div class="min-w-0">
-                                <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-2">How to Create a Website
-                                    for Astrophysicists</h3>
-                                <div
-                                    class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs resource-meta-muted">
-                                    <span class="resource-chip">Workshop</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>Via Zoom</span>
-                                    <span aria-hidden="true">·</span>
-                                    <time datetime="2026-04-13">April 13, 2026</time>
-                                </div>
-                            </div>
-                            <svg class="resource-collapse-chevron w-5 h-5" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    <h2 class="res-title">
+                        <button type="button" class="res-title-btn js-open-resource">The Bayes-Sics: A Workshop on Bayesian Stats + Methods for Astrophysics</button>
+                    </h2>
+
+                    <p class="res-speaker">Hugh McDougall</p>
+
+                    <p class="res-excerpt" hidden>
+                        An introductory workshop on Bayesian statistics and their application to astrophysics, covering priors, likelihoods, and practical methods such as MCMC and nested sampling. For more of Hugh&rsquo;s talks, slides, and resources, visit <a href="https://hughmcdougall.github.io/talks/Bayes-Sics_AstroMeeting_2026/page.html" target="_blank" rel="noopener noreferrer" class="res-inline-link">his website</a>.
+                    </p>
+
+                    <div class="res-actions">
+                        <a href="https://hughmcdougall.github.io/talks/Bayes-Sics_AstroMeeting_2026/page.html"
+                            target="_blank" rel="noopener noreferrer" class="res-action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9" />
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
                             </svg>
-                        </div>
-                    </summary>
-
-                    <div class="resource-collapse-body space-y-4 pt-4">
-                        <p class="text-sm font-medium text-indigo-600">Mitchell Hooymans</p>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            Web design overview for academic portfolios, with templates to get started using modern,
-                            low-maintenance tools.
-                        </p>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Materials</p>
-                            <div class="resource-materials-grid is-wide">
-                                <a href="../assets/workshop_content/HowToWebsite/HowToMakeAWebsite_Workshop_QUASARMeeting.pdf"
-                                    target="_blank" rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path
-                                            d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                    </svg>
-                                    Workshop slides (PDF)
-                                </a>
-                                <a href="../assets/workshop_content/HowToWebsite/Templates.zip" download="Templates.zip"
-                                    target="_blank" rel="noopener noreferrer" class="resource-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                        <polyline points="7 10 12 15 17 10" />
-                                        <line x1="12" y1="15" x2="12" y2="3" />
-                                    </svg>
-                                    Templates (zip)
-                                </a>
-                            </div>
-                        </div>
-
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Recording</p>
-                            <div class="resource-recording">
-                                <iframe src="https://www.youtube.com/embed/N6PCI_y3pcc"
-                                    title="How to Create a Website for Astrophysicists — QUASAR workshop recording"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-                                    loading="lazy"></iframe>
-                            </div>
-                        </div>
+                            Materials
+                        </a>
+                        <button type="button" class="res-details-link js-open-resource">Abstract &amp; video</button>
                     </div>
-                </details>
-            </section>
+                </div>
+            </article>
 
+            <!-- 4. Astrophysics Research in Queensland -->
+            <article id="2026-05-11-astrophysics-queensland"
+                class="res-card js-resource-entry glass-panel"
+                data-resource-category="seminars"
+                data-video-id="1xc_xB8Kt-I"
+                data-video-query=""
+                data-video-title="Astrophysics Research in Queensland — QUASAR seminar recording">
+                <button type="button" class="res-thumb js-open-resource"
+                    aria-label="Watch Astrophysics Research in Queensland recording">
+                    <img src="https://i.ytimg.com/vi/1xc_xB8Kt-I/hqdefault.jpg"
+                        alt="Astrophysics Research in Queensland seminar video thumbnail" loading="lazy">
+                    <span class="res-thumb-scrim" aria-hidden="true"></span>
+                    <span class="res-play-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                    </span>
+                </button>
+
+                <div class="res-body">
+                    <div class="res-kicker">
+                        <span class="res-badge res-badge--seminar">Seminar</span>
+                        <time class="res-date-pill" datetime="2026-05-11">May 11, 2026</time>
+                        <span class="res-dot" aria-hidden="true">&middot;</span>
+                        <span class="res-venue">Via Zoom</span>
+                    </div>
+
+                    <h2 class="res-title">
+                        <button type="button" class="res-title-btn js-open-resource">Astrophysics Research in Queensland</button>
+                    </h2>
+
+                    <p class="res-speaker">QUT, UniSQ &amp; UQ</p>
+
+                    <p class="res-excerpt" hidden>
+                        Overview presentations from each partner university on astrophysics research across South-East Queensland.
+                    </p>
+
+                    <div class="res-actions">
+                        <span class="res-slides-group">
+                            <span class="res-slides-label">Slides:</span>
+                            <a href="../assets/Slides/UQAstro_Presentation.pdf" target="_blank"
+                                rel="noopener noreferrer" class="res-action-btn">UQ</a>
+                            <a href="../assets/Slides/QARG_Presentation.pdf" target="_blank"
+                                rel="noopener noreferrer" class="res-action-btn">QUT</a>
+                            <a href="../assets/Slides/CA_Presentation.pdf" target="_blank"
+                                rel="noopener noreferrer" class="res-action-btn">UniSQ</a>
+                        </span>
+                        <button type="button" class="res-details-link js-open-resource">Abstract &amp; video</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. How to Create a Website for Astrophysicists -->
+            <article id="2026-04-13-website-workshop"
+                class="res-card js-resource-entry glass-panel"
+                data-resource-category="workshops"
+                data-video-id="N6PCI_y3pcc"
+                data-video-query=""
+                data-video-title="How to Create a Website for Astrophysicists — QUASAR workshop recording">
+                <button type="button" class="res-thumb js-open-resource"
+                    aria-label="Watch How to Create a Website for Astrophysicists workshop recording">
+                    <img src="https://i.ytimg.com/vi/N6PCI_y3pcc/hqdefault.jpg"
+                        alt="How to Create a Website for Astrophysicists workshop video thumbnail" loading="lazy">
+                    <span class="res-thumb-scrim" aria-hidden="true"></span>
+                    <span class="res-play-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                    </span>
+                </button>
+
+                <div class="res-body">
+                    <div class="res-kicker">
+                        <span class="res-badge res-badge--workshop">Workshop</span>
+                        <time class="res-date-pill" datetime="2026-04-13">Apr 13, 2026</time>
+                        <span class="res-dot" aria-hidden="true">&middot;</span>
+                        <span class="res-venue">Via Zoom</span>
+                    </div>
+
+                    <h2 class="res-title">
+                        <button type="button" class="res-title-btn js-open-resource">How to Create a Website for Astrophysicists</button>
+                    </h2>
+
+                    <p class="res-speaker">Mitchell Hooymans</p>
+
+                    <p class="res-excerpt" hidden>
+                        Web design overview for academic portfolios, with templates to get started using modern, low-maintenance tools.
+                    </p>
+
+                    <div class="res-actions">
+                        <a href="../assets/workshop_content/HowToWebsite/HowToMakeAWebsite_Workshop_QUASARMeeting.pdf"
+                            target="_blank" rel="noopener noreferrer" class="res-action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg>
+                            Slides
+                        </a>
+                        <a href="../assets/workshop_content/HowToWebsite/Templates.zip" download="Templates.zip"
+                            target="_blank" rel="noopener noreferrer" class="res-action-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Templates
+                        </a>
+                        <button type="button" class="res-details-link js-open-resource">Abstract &amp; video</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Empty search state -->
+        <div id="resources-empty" class="res-empty glass-panel" hidden>
+            <p class="res-empty-title">No matching resources</p>
+            <p class="res-empty-sub">Try a different keyword or switch back to all categories.</p>
+            <button type="button" id="resources-reset-btn" class="res-action-btn res-action-btn--primary">Reset filters</button>
         </div>
     </main>
+
+    <!-- Video & Details Lightbox Modal -->
+    <div id="resource-modal" class="res-modal" role="dialog" aria-modal="true" aria-labelledby="res-modal-title" hidden>
+        <div class="res-modal-backdrop" data-modal-close></div>
+        <div class="res-modal-dialog glass-panel">
+            <button type="button" class="res-modal-close" data-modal-close aria-label="Close resource viewer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+
+            <div class="res-modal-video-wrap" id="res-modal-video-wrap">
+                <iframe id="res-modal-iframe" src="" title=""
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="res-modal-content">
+                <div class="res-modal-meta">
+                    <span id="res-modal-badge" class="res-badge"></span>
+                    <span id="res-modal-date" class="res-modal-meta-item"></span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span id="res-modal-venue" class="res-modal-meta-item"></span>
+                </div>
+                <h2 id="res-modal-title" class="res-modal-title"></h2>
+                <p id="res-modal-speaker" class="res-modal-speaker"></p>
+                <p id="res-modal-desc" class="res-modal-desc"></p>
+                <div id="res-modal-actions" class="res-modal-actions"></div>
+            </div>
+        </div>
+    </div>
 
     <layout-footer custom-classes="mt-auto"></layout-footer>
 </body>

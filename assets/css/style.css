@@ -1017,11 +1017,20 @@ body {
     }
 }
 
-/* Curated spark stars — same animation timing so they all flash together. */
+/* Jewel Box (κ Crucis) open cluster micro-stars */
+.hero-star--jewel {
+    background: var(--star-color, #fff);
+    box-shadow: 0 0 4px 1px var(--star-color, rgba(255, 255, 255, 0.55));
+}
+
+/* Curated spark stars — spectral tints + organic staggered shimmer. */
 .hero-star--spark {
+    --spark-core: #ffffff;
+    --spark-glow: rgba(199, 210, 254, 0.65);
+    --spark-halo: rgba(167, 139, 250, 0.38);
     z-index: 2;
-    background: #fff;
-    opacity: 0.9;
+    background: var(--spark-core);
+    opacity: 0.92;
     clip-path: polygon(50% 0%,
             58% 42%,
             100% 50%,
@@ -1030,11 +1039,42 @@ body {
             42% 58%,
             0% 50%,
             42% 42%);
-    animation: hero-spark-sync 2.6s ease-in-out infinite;
+    animation: hero-spark-sync 3.6s ease-in-out var(--delay, 0s) infinite;
     will-change: opacity, transform, box-shadow;
     box-shadow:
-        0 0 4px 1px rgba(255, 255, 255, 0.65),
-        0 0 10px 2px rgba(199, 210, 254, 0.35);
+        0 0 4px 1px var(--spark-core),
+        0 0 11px 2px var(--spark-glow);
+}
+
+/* Spectral type tints (real Southern Sky star colours) */
+.hero-star--spec-b {
+    --spark-core: #f0f9ff;
+    --spark-glow: rgba(147, 197, 253, 0.72);
+    --spark-halo: rgba(96, 165, 250, 0.42);
+}
+
+.hero-star--spec-a {
+    --spark-core: #ffffff;
+    --spark-glow: rgba(224, 231, 255, 0.72);
+    --spark-halo: rgba(165, 180, 252, 0.4);
+}
+
+.hero-star--spec-g {
+    --spark-core: #fef9c3;
+    --spark-glow: rgba(253, 224, 71, 0.68);
+    --spark-halo: rgba(251, 191, 36, 0.36);
+}
+
+.hero-star--spec-k {
+    --spark-core: #ffedd5;
+    --spark-glow: rgba(253, 186, 116, 0.72);
+    --spark-halo: rgba(249, 115, 22, 0.38);
+}
+
+.hero-star--spec-m {
+    --spark-core: #fed7aa;
+    --spark-glow: rgba(251, 146, 60, 0.78);
+    --spark-halo: rgba(234, 88, 12, 0.42);
 }
 
 @keyframes hero-spark-sync {
@@ -1043,57 +1083,81 @@ body {
         opacity: 0.88;
         transform: translate(-50%, -50%) scale(1.35) rotate(0deg);
         box-shadow:
-            0 0 4px 1px rgba(255, 255, 255, 0.7),
-            0 0 11px 2px rgba(199, 210, 254, 0.4);
+            0 0 4px 1px var(--spark-core),
+            0 0 11px 2px var(--spark-glow);
     }
 
-    18% {
+    24% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(3.4) rotate(8deg);
+        transform: translate(-50%, -50%) scale(2.85) rotate(10deg);
         box-shadow:
-            0 0 7px 2px rgba(255, 255, 255, 1),
-            0 0 18px 5px rgba(199, 210, 254, 0.7),
-            0 0 30px 8px rgba(167, 139, 250, 0.4);
+            0 0 6px 2px var(--spark-core),
+            0 0 16px 4px var(--spark-glow),
+            0 0 28px 7px var(--spark-halo);
     }
 
-    36% {
+    52% {
         opacity: 0.92;
-        transform: translate(-50%, -50%) scale(1.5) rotate(12deg);
+        transform: translate(-50%, -50%) scale(1.5) rotate(15deg);
         box-shadow:
-            0 0 5px 1px rgba(255, 255, 255, 0.8),
-            0 0 12px 3px rgba(199, 210, 254, 0.45);
+            0 0 5px 1px var(--spark-core),
+            0 0 12px 3px var(--spark-glow);
     }
 
-    54% {
+    76% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(3) rotate(16deg);
+        transform: translate(-50%, -50%) scale(2.45) rotate(22deg);
         box-shadow:
-            0 0 6px 2px rgba(255, 255, 255, 0.95),
-            0 0 16px 4px rgba(196, 181, 253, 0.6);
+            0 0 6px 2px var(--spark-core),
+            0 0 14px 4px var(--spark-glow);
     }
+}
 
-    72%,
-    100% {
-        opacity: 0.88;
-        transform: translate(-50%, -50%) scale(1.35) rotate(20deg);
-        box-shadow:
-            0 0 4px 1px rgba(255, 255, 255, 0.7),
-            0 0 11px 2px rgba(199, 210, 254, 0.4);
-    }
+.hero-star--spark.is-hovered:not(.is-picked) {
+    z-index: 3;
+    opacity: 1;
+    box-shadow:
+        0 0 7px 2px var(--spark-core),
+        0 0 18px 5px var(--spark-glow),
+        0 0 28px 8px var(--spark-halo);
 }
 
 /* Found spark stars — clearly brighter/glowier than the idle spark baseline. */
 .hero-star--spark.is-picked {
-    z-index: 3;
+    z-index: 4;
     opacity: 1 !important;
-    transform: translate(-50%, -50%) scale(2.1);
+    transform: translate(-50%, -50%) scale(2.25);
     animation: none !important;
-    background: #fff;
+    background: var(--spark-core);
     box-shadow:
-        0 0 8px 2px rgba(255, 255, 255, 1),
-        0 0 18px 5px rgba(224, 231, 255, 0.85),
-        0 0 28px 8px rgba(167, 139, 250, 0.55);
+        0 0 8px 2px var(--spark-core),
+        0 0 18px 5px var(--spark-glow),
+        0 0 30px 9px var(--spark-halo);
     transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Brief expanding ripple on star click */
+.hero-star-ripple {
+    --spark-glow: rgba(199, 210, 254, 0.8);
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--spark-glow);
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 3;
+    animation: hero-star-ripple-out 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-star-ripple-out {
+    to {
+        transform: translate(-50%, -50%) scale(4.2);
+        opacity: 0;
+    }
 }
 
 /* Reusable orbit widget — a single static elliptical path with a small
@@ -1990,8 +2054,8 @@ body.home-page {
 
 @media (min-width: 900px) {
     .hero-header {
-        grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.85fr);
-        gap: 2rem;
+        grid-template-columns: minmax(0, 1.18fr) minmax(20rem, 1fr);
+        gap: 1.75rem;
     }
 }
 
@@ -2003,13 +2067,13 @@ body.home-page {
     max-width: 48rem;
 }
 
-/* Compact Southern Sky constellation beside the hero title */
+/* Southern Sky celestial atlas beside the hero title (Crux, Centaurus & Musca) */
 .hero-constellation {
     position: relative;
     pointer-events: auto;
     width: 100%;
-    max-width: 23.5rem;
-    aspect-ratio: 12 / 5;
+    max-width: 30.5rem;
+    aspect-ratio: 460 / 215;
     justify-self: end;
     transform: translate3d(calc(var(--mx, 0px) * 0.28), calc(var(--my, 0px) * 0.28), 0);
     transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2019,25 +2083,26 @@ body.home-page {
 .hero-constellation::before {
     content: "";
     position: absolute;
-    inset: -14% -8%;
+    inset: -12% -6%;
     border-radius: 9999px;
     background: radial-gradient(
-        ellipse 66% 58% at 48% 50%,
+        ellipse 68% 60% at 48% 50%,
         rgba(129, 140, 248, 0.14) 0%,
         rgba(56, 189, 248, 0.06) 45%,
         transparent 74%
     );
     pointer-events: none;
-    transition: opacity 0.45s ease;
+    transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-constellation.is-complete::before {
     background: radial-gradient(
-        ellipse 70% 62% at 48% 50%,
-        rgba(167, 139, 250, 0.32) 0%,
-        rgba(125, 211, 252, 0.14) 50%,
-        transparent 76%
+        ellipse 74% 66% at 48% 50%,
+        rgba(167, 139, 250, 0.38) 0%,
+        rgba(125, 211, 252, 0.18) 48%,
+        transparent 78%
     );
+    transform: scale(1.08);
 }
 
 .hero-constellation-lines,
@@ -2049,36 +2114,198 @@ body.home-page {
     pointer-events: none;
 }
 
+.hero-constellation-lines {
+    overflow: visible;
+}
+
+/* Celestial atlas RA/Dec graticule & deep-sky notation */
+.atlas-grid-arc {
+    fill: none;
+    stroke: rgba(199, 210, 254, 0.085);
+    stroke-width: 0.7;
+    stroke-dasharray: 2 4;
+    transition: stroke 0.6s ease;
+}
+
+.hero-constellation.is-complete .atlas-grid-arc {
+    stroke: rgba(199, 210, 254, 0.22);
+}
+
+.atlas-coord-label {
+    fill: rgba(199, 210, 254, 0.24);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+    user-select: none;
+}
+
+.atlas-dso-ring {
+    fill: none;
+    stroke: rgba(199, 210, 254, 0.28);
+    stroke-width: 0.75;
+    stroke-dasharray: 1.8 2.2;
+}
+
+.atlas-dso-label {
+    fill: rgba(199, 210, 254, 0.3);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.2px;
+    letter-spacing: 0.04em;
+    user-select: none;
+}
+
+/* Base subtle star-chart constellation lines */
 .hero-constellation-line {
-    stroke: rgba(199, 210, 254, 0.24);
-    stroke-width: 1.15;
+    stroke: rgba(199, 210, 254, 0.22);
+    stroke-width: 1.05;
     stroke-linecap: round;
-    transition: stroke 0.45s ease, stroke-width 0.45s ease, filter 0.45s ease;
+    transition: stroke 0.45s ease, opacity 0.45s ease;
+}
+
+.hero-constellation-line--secondary {
+    stroke: rgba(199, 210, 254, 0.14);
+    stroke-width: 0.85;
 }
 
 .hero-constellation-line--guide {
-    stroke: rgba(199, 210, 254, 0.14);
-    stroke-width: 1;
-    stroke-dasharray: 3 5;
+    stroke: rgba(199, 210, 254, 0.11);
+    stroke-width: 0.85;
+    stroke-dasharray: 2.5 5;
 }
 
 .hero-constellation-line.is-lit {
-    stroke: rgba(224, 231, 255, 0.9);
-    stroke-width: 1.55;
-    stroke-dasharray: none;
-    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.8));
+    opacity: 0.35;
 }
 
-.hero-constellation.is-complete .hero-constellation-line {
-    stroke: rgba(255, 255, 255, 0.96);
-    stroke-width: 1.75;
-    stroke-dasharray: none;
+/* Animated luminous overlay beam that traces between connected stars */
+.hero-constellation-beam {
+    stroke: rgba(224, 231, 255, 0.92);
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.82));
+    transition:
+        stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        stroke 0.45s ease,
+        stroke-width 0.45s ease;
+}
+
+.hero-constellation-beam--guide {
+    stroke: rgba(196, 181, 253, 0.65);
+    stroke-width: 1.15;
+}
+
+.hero-constellation-beam.is-lit {
+    stroke-dashoffset: 0 !important;
+    opacity: 1;
+}
+
+.hero-constellation.is-complete .hero-constellation-beam {
+    stroke: rgba(255, 255, 255, 0.98);
+    stroke-width: 1.8;
     filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.95));
+}
+
+/* Constellation names (CRUX, CENTAURUS, MUSCA) — revealed as each constellation completes */
+.atlas-constellation-name {
+    fill: rgba(224, 231, 255, 0.9);
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    opacity: 0;
+    user-select: none;
+    transition: opacity 0.55s ease, fill 0.45s ease, filter 0.45s ease;
+}
+
+.atlas-constellation-name.is-lit {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.75));
+}
+
+.hero-constellation.is-complete .atlas-constellation-name {
+    opacity: 1;
+    fill: #ffffff;
+    filter: drop-shadow(0 0 12px rgba(196, 181, 253, 0.95));
+}
+
+/* Delicate magnitude rings around spark stars */
+.atlas-star-ring {
+    fill: none;
+    stroke: rgba(199, 210, 254, 0.16);
+    stroke-width: 0.75;
+    transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+}
+
+.atlas-star-ring.is-hovered {
+    stroke: rgba(224, 231, 255, 0.68);
+    stroke-width: 1.05;
+}
+
+.atlas-star-ring.is-picked {
+    stroke: rgba(196, 181, 253, 0.72);
+    stroke-width: 1;
+}
+
+.hero-constellation.is-complete .atlas-star-ring {
+    stroke: rgba(255, 255, 255, 0.8);
+}
+
+/* Whispered Bayer designations (revealed on hover or discovery) */
+.atlas-star-label {
+    fill: rgba(224, 231, 255, 0.88);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    user-select: none;
+    transition: opacity 0.35s ease, fill 0.35s ease;
+}
+
+.atlas-star-label.is-hovered {
+    opacity: 0.88;
+}
+
+.atlas-star-label.is-picked {
+    opacity: 0.78;
+}
+
+.hero-constellation.is-complete .atlas-star-label {
+    opacity: 0.96;
+    fill: #ffffff;
+}
+
+/* Quiet atlas status readout — hidden until the user clicks their first star */
+.hero-constellation-readout {
+    position: absolute;
+    right: 0.25rem;
+    bottom: -0.2rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: rgba(224, 231, 255, 0.78);
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease, color 0.35s ease;
+    white-space: nowrap;
+}
+
+.hero-constellation-readout.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-constellation-readout.is-complete {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(196, 181, 253, 0.9);
 }
 
 @media (max-width: 899px) {
     .hero-constellation {
-        max-width: 18rem;
+        max-width: 22rem;
         justify-self: start;
         margin-top: -0.25rem;
     }
@@ -2088,6 +2315,10 @@ body.home-page {
     .hero-constellation {
         animation: none !important;
         transform: none !important;
+    }
+
+    .hero-constellation-beam {
+        transition: opacity 0.2s ease !important;
     }
 }
 
@@ -2749,24 +2980,73 @@ html:not(.dark-mode) .hero-subtitle strong {
     color: #0f172a;
 }
 
-/* Light-mode star-atlas aesthetic for ambient stars and Crux constellation */
+/* Light-mode star-atlas aesthetic for ambient stars and Southern Sky atlas */
+html:not(.dark-mode) .hero-constellation {
+    --atlas-mw-core: rgba(99, 102, 241, 0.12);
+    --atlas-mw-mid: rgba(14, 165, 233, 0.06);
+    --atlas-coalsack-core: rgba(15, 23, 42, 0.1);
+    --atlas-coalsack-mid: rgba(15, 23, 42, 0.04);
+    --atlas-dso-core: rgba(79, 70, 229, 0.34);
+    --atlas-dso-mid: rgba(124, 58, 237, 0.14);
+    --atlas-carina-core: rgba(219, 39, 119, 0.12);
+    --atlas-carina-mid: rgba(124, 58, 237, 0.05);
+}
+
 html:not(.dark-mode) .hero-star {
     background: rgba(79, 70, 229, 0.5);
 }
 
+html:not(.dark-mode) .hero-star--jewel {
+    background: var(--star-color, #4f46e5);
+    box-shadow: 0 0 4px 1px rgba(79, 70, 229, 0.25);
+}
+
 html:not(.dark-mode) .hero-star--spark {
-    background: #4f46e5;
-    filter: drop-shadow(0 0 4px rgba(79, 70, 229, 0.48));
+    --spark-core: #4f46e5;
+    --spark-glow: rgba(79, 70, 229, 0.5);
+    --spark-halo: rgba(124, 58, 237, 0.25);
+    background: var(--spark-core);
+    filter: drop-shadow(0 0 4px var(--spark-glow));
     box-shadow:
-        0 0 5px 1px rgba(79, 70, 229, 0.55),
-        0 0 12px 3px rgba(124, 58, 237, 0.25);
+        0 0 5px 1px var(--spark-glow),
+        0 0 12px 3px var(--spark-halo);
+}
+
+html:not(.dark-mode) .hero-star--spec-b {
+    --spark-core: #2563eb;
+    --spark-glow: rgba(37, 99, 235, 0.5);
+    --spark-halo: rgba(59, 130, 246, 0.24);
+}
+
+html:not(.dark-mode) .hero-star--spec-a {
+    --spark-core: #4f46e5;
+    --spark-glow: rgba(79, 70, 229, 0.5);
+    --spark-halo: rgba(124, 58, 237, 0.24);
+}
+
+html:not(.dark-mode) .hero-star--spec-g {
+    --spark-core: #d97706;
+    --spark-glow: rgba(217, 119, 6, 0.52);
+    --spark-halo: rgba(245, 158, 11, 0.24);
+}
+
+html:not(.dark-mode) .hero-star--spec-k {
+    --spark-core: #ea580c;
+    --spark-glow: rgba(234, 88, 12, 0.5);
+    --spark-halo: rgba(249, 115, 22, 0.24);
+}
+
+html:not(.dark-mode) .hero-star--spec-m {
+    --spark-core: #dc2626;
+    --spark-glow: rgba(220, 38, 38, 0.52);
+    --spark-halo: rgba(239, 68, 68, 0.24);
 }
 
 html:not(.dark-mode) .hero-star--spark.is-picked {
-    background: #4338ca;
+    background: var(--spark-core);
     box-shadow:
-        0 0 7px 2px rgba(79, 70, 229, 0.75),
-        0 0 16px 4px rgba(124, 58, 237, 0.42);
+        0 0 7px 2px var(--spark-glow),
+        0 0 16px 4px var(--spark-halo);
 }
 
 html:not(.dark-mode) .hero-constellation::before {
@@ -2778,18 +3058,75 @@ html:not(.dark-mode) .hero-constellation::before {
     );
 }
 
-html:not(.dark-mode) .hero-constellation-line {
-    stroke: rgba(79, 70, 229, 0.34);
+html:not(.dark-mode) .atlas-grid-arc {
+    stroke: rgba(79, 70, 229, 0.16);
 }
 
-html:not(.dark-mode) .hero-constellation-line--guide {
+html:not(.dark-mode) .atlas-coord-label,
+html:not(.dark-mode) .atlas-dso-label {
+    fill: rgba(67, 56, 202, 0.45);
+}
+
+html:not(.dark-mode) .atlas-dso-ring {
+    stroke: rgba(79, 70, 229, 0.36);
+}
+
+html:not(.dark-mode) .hero-constellation-line {
+    stroke: rgba(79, 70, 229, 0.32);
+}
+
+html:not(.dark-mode) .hero-constellation-line--secondary {
     stroke: rgba(79, 70, 229, 0.2);
 }
 
-html:not(.dark-mode) .hero-constellation-line.is-lit,
-html:not(.dark-mode) .hero-constellation.is-complete .hero-constellation-line {
+html:not(.dark-mode) .hero-constellation-line--guide {
+    stroke: rgba(79, 70, 229, 0.18);
+}
+
+html:not(.dark-mode) .hero-constellation-beam {
     stroke: #4f46e5;
     filter: drop-shadow(0 0 6px rgba(79, 70, 229, 0.45));
+}
+
+html:not(.dark-mode) .hero-constellation-beam--guide {
+    stroke: rgba(99, 102, 241, 0.72);
+}
+
+html:not(.dark-mode) .hero-constellation.is-complete .hero-constellation-beam {
+    stroke: #4338ca;
+    filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.55));
+}
+
+html:not(.dark-mode) .atlas-star-ring {
+    stroke: rgba(79, 70, 229, 0.24);
+}
+
+html:not(.dark-mode) .atlas-star-ring.is-hovered,
+html:not(.dark-mode) .atlas-star-ring.is-picked {
+    stroke: rgba(67, 56, 202, 0.72);
+}
+
+html:not(.dark-mode) .atlas-star-label {
+    fill: #312e81;
+}
+
+html:not(.dark-mode) .atlas-constellation-name {
+    fill: #3730a3;
+}
+
+html:not(.dark-mode) .atlas-constellation-name.is-lit,
+html:not(.dark-mode) .hero-constellation.is-complete .atlas-constellation-name {
+    fill: #312e81;
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.35));
+}
+
+html:not(.dark-mode) .hero-constellation-readout {
+    color: #3730a3;
+}
+
+html:not(.dark-mode) .hero-constellation-readout.is-complete {
+    color: #312e81;
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
 }
 
 /* Light-mode Research Group cards with full-color university logos */
@@ -4059,5 +4396,629 @@ html:not(.dark-mode) body.home-page .q-footer-sub {
     .q-objectives-panel,
     .q-contact-inquiries {
         padding: 1.35rem 1.25rem;
+    }
+}
+
+
+/* ===================================================================
+   Resources — Compact Media-Card Library & Lightbox Modal
+   =================================================================== */
+
+.q-page-main--resources {
+    width: min(68rem, calc(100% - 2rem));
+}
+
+.res-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    margin: 0 0 1.65rem;
+}
+
+.res-toolbar .resources-toc {
+    margin: 0;
+    padding: 0;
+    gap: 1.25rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.res-toolbar .resources-toc-btn {
+    padding: 0.35rem 0.1rem;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.res-toolbar .resources-toc-btn:hover {
+    color: var(--text-primary);
+}
+
+.res-toolbar .resources-toc-btn.is-active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-primary);
+}
+
+.res-tab-count {
+    margin-left: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    opacity: 0.75;
+}
+
+.resources-toc-btn.is-active .res-tab-count {
+    color: var(--accent-primary);
+    opacity: 1;
+}
+
+.res-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1 1 15rem;
+    max-width: 21rem;
+    justify-content: flex-end;
+}
+
+.res-toolbar-right .resources-search {
+    width: 100%;
+    margin: 0;
+}
+
+.res-search-status {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.res-search-status:empty {
+    display: none;
+}
+
+/* Clean 2-column grid of compact horizontal cards */
+.res-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 860px) {
+    .res-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+    }
+}
+
+/* Compact Horizontal Media Card */
+.res-card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0.85rem;
+    border-radius: 1rem;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+}
+
+.res-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(129, 140, 248, 0.4);
+    box-shadow: 0 16px 32px -18px rgba(2, 6, 23, 0.55);
+}
+
+html:not(.dark-mode) .res-card:hover {
+    border-color: rgba(79, 70, 229, 0.3);
+    box-shadow: 0 14px 28px -18px rgba(31, 38, 135, 0.16);
+}
+
+/* Small, crisp 16:9 YouTube preview thumbnail */
+.res-thumb {
+    position: relative;
+    flex: 0 0 10.25rem;
+    width: 10.25rem;
+    aspect-ratio: 16 / 10;
+    align-self: center;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 0.65rem;
+    background: #0b1020;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.res-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.res-card:hover .res-thumb img,
+.res-thumb:focus-visible img {
+    transform: scale(1.06);
+}
+
+.res-thumb-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(2, 6, 23, 0.18), rgba(2, 6, 23, 0.48));
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.res-card:hover .res-thumb-scrim {
+    opacity: 0.72;
+}
+
+/* Compact Play Button Overlay */
+.res-play-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transform: translate(-50%, -50%) scale(0.95);
+    transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.res-play-btn svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-left: 1.5px;
+}
+
+.res-card:hover .res-play-btn,
+.res-thumb:focus-visible .res-play-btn {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--accent-primary);
+    border-color: #ffffff;
+}
+
+.res-thumb:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Card Text Column */
+.res-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.3rem;
+}
+
+.res-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.res-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.res-badge--seminar {
+    color: #a5b4fc;
+}
+
+.res-badge--workshop {
+    color: #7dd3fc;
+}
+
+html:not(.dark-mode) .res-badge--seminar {
+    color: #4338ca;
+}
+
+html:not(.dark-mode) .res-badge--workshop {
+    color: #0369a1;
+}
+
+.res-kicker .res-badge::after,
+.res-modal-meta .res-badge::after {
+    content: "\00b7";
+    margin-left: 0.35rem;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.res-date-pill,
+.res-venue {
+    font-weight: 500;
+}
+
+.res-dot {
+    opacity: 0.5;
+}
+
+.res-title {
+    margin: 0.05rem 0 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.res-title-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.2s ease;
+}
+
+.res-title-btn:hover,
+.res-title-btn:focus-visible {
+    color: var(--accent-primary);
+    outline: none;
+}
+
+.res-speaker {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.res-inline-link {
+    color: var(--accent-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Subtle inline text links footer (no pills) */
+.res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.res-slides-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.res-slides-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.res-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    background: transparent;
+    transition: color 0.18s ease;
+}
+
+.res-action-btn svg {
+    width: 0.78rem;
+    height: 0.78rem;
+    flex: none;
+    opacity: 0.78;
+}
+
+.res-action-btn:hover,
+.res-action-btn:focus-visible {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline: none;
+}
+
+.res-action-btn--primary {
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    background: var(--accent-primary);
+    color: #ffffff;
+}
+
+.res-action-btn--primary:hover,
+.res-action-btn--primary:focus-visible {
+    background: var(--accent-hover);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.res-details-link {
+    margin-left: auto;
+    padding: 0.15rem 0;
+    border: 0;
+    background: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.18s ease;
+}
+
+.res-details-link:hover,
+.res-details-link:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    outline: none;
+}
+
+/* Empty State */
+.res-empty {
+    max-width: 26rem;
+    margin: 2rem auto 0;
+    padding: 2rem 1.5rem;
+    border-radius: 1.15rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.res-empty[hidden] {
+    display: none;
+}
+
+.res-empty-title {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.res-empty-sub {
+    margin: 0 0 0.4rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* Video & Details Lightbox Modal */
+body.res-modal-open {
+    overflow: hidden;
+}
+
+.res-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.res-modal[hidden] {
+    display: none;
+}
+
+.res-modal.is-open {
+    opacity: 1;
+}
+
+.res-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.res-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(52rem, 100%);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border-radius: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 32px 72px -18px rgba(2, 6, 23, 0.75);
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.res-modal.is-open .res-modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.res-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.res-modal-close svg {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.res-modal-close:hover,
+.res-modal-close:focus-visible {
+    background: var(--accent-primary);
+    transform: scale(1.06);
+    outline: none;
+}
+
+.res-modal-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #020617;
+}
+
+.res-modal-video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.res-modal-content {
+    padding: 1.4rem 1.65rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.res-modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.res-modal-title {
+    margin: 0.15rem 0 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.24;
+    color: var(--text-primary);
+}
+
+.res-modal-speaker {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+.res-modal-desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: var(--text-secondary);
+}
+
+.res-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-top: 0.65rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.res-modal-actions .res-action-btn {
+    font-size: 0.84rem;
+    color: var(--accent-primary);
+}
+
+.res-modal-actions[hidden] {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .res-card {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .res-thumb {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .res-toolbar-right {
+        max-width: none;
+    }
+
+    .res-modal-content {
+        padding: 1.15rem 1.15rem 1.3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .res-card,
+    .res-thumb img,
+    .res-play-btn,
+    .res-modal,
+    .res-modal-dialog {
+        transition: none !important;
     }
 }
