@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Queensland Skies - QUASAR Collaboration</title>
+    <meta name="description"
+        content="A scientifically accurate Southern Sky star chart and Queensland astrophysics showcase.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://quasarcollaboration.github.io/pages/queensland-skies.html">
+
+    <meta property="og:title" content="Under Queensland Skies - QUASAR Collaboration">
+    <meta property="og:description"
+        content="A scientifically accurate Southern Sky star chart and Queensland astrophysics showcase.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quasarcollaboration.github.io/pages/queensland-skies.html">
+    <meta property="og:site_name" content="QUASAR Collaboration">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark-mode');
+            } else {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+    <script src="../assets/js/components.js" defer></script>
+    <script src="../assets/js/theme-toggle.js" defer></script>
+    <script src="../assets/js/motion.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/tailwind.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .qs-page {
+            width: min(70rem, calc(100% - 2rem));
+            margin: 0 auto;
+            padding: 2.25rem 0 4.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3.25rem;
+        }
+
+        /* Clean Editorial Header */
+        .qs-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            max-width: 46rem;
+        }
+
+        .qs-title {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.25rem, 4.8vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .qs-lead {
+            margin: 0.2rem 0 0;
+            font-size: 1.04rem;
+            line-height: 1.68;
+            color: var(--text-secondary);
+        }
+
+        /* Live Brisbane Astrometry Strip */
+        .qs-telemetry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+            gap: 1rem 1.75rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .qs-stat-k {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .qs-stat-v {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .qs-stat-s {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 0.1rem;
+        }
+
+        /* Museum-Grade Static Southern Milky Way Star Chart */
+        .qs-atlas-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .qs-atlas-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.35rem 1rem;
+        }
+
+        .qs-atlas-title {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .qs-atlas-meta {
+            margin: 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .qs-atlas-frame {
+            position: relative;
+            width: 100%;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            border: 1px solid rgba(165, 180, 252, 0.22);
+            background:
+                radial-gradient(ellipse 75% 65% at 52% 52%, #0d1633 0%, #060b1c 65%, #030612 100%);
+            box-shadow: 0 24px 56px -22px rgba(2, 6, 23, 0.68);
+        }
+
+        .qs-atlas-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .qs-atlas-star-hit {
+            cursor: pointer;
+        }
+
+        .qs-atlas-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .qs-atlas-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem 1.25rem;
+        }
+
+        .qs-atlas-hint {
+            margin: 0;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Rich Selected Object, Real Imaging & Brisbane Viewing Panel */
+        .qs-detail {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem 1.75rem;
+            padding: 1.35rem 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            align-items: start;
+        }
+
+        @media (min-width: 900px) {
+            .qs-detail {
+                grid-template-columns: 12.5rem minmax(0, 1.1fr) minmax(0, 1fr);
+            }
+        }
+
+        .qs-detail-photo {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .qs-detail-photo-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: #050816;
+        }
+
+        .qs-detail-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.25s ease;
+        }
+
+        .qs-detail-credit {
+            font-size: 0.68rem;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        .qs-detail-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .qs-detail-col--brisbane {
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @media (min-width: 900px) {
+            .qs-detail-col--brisbane {
+                padding-top: 0;
+                padding-left: 1.5rem;
+                border-top: 0;
+                border-left: 1px solid var(--glass-border);
+            }
+        }
+
+        @media (max-width: 899px) {
+            .qs-detail-photo-wrap {
+                max-width: 14rem;
+            }
+        }
+
+        .qs-detail-kicker {
+            margin: 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+        }
+
+        .qs-detail-title {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .qs-detail-bayer {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--accent-primary);
+        }
+
+        .qs-detail-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 1.1rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .qs-detail-specs strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .qs-detail-desc {
+            margin: 0.1rem 0 0;
+            font-size: 0.89rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+
+        .qs-bris-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem 1rem;
+            margin: 0.15rem 0 0.25rem;
+        }
+
+        .qs-bris-k {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .qs-bris-v {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 0.1rem;
+        }
+
+        .qs-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .qs-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .qs-swatch {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+
+        /* Queensland Sky Numbers Strip (3 clean editorial highlights) */
+        .qs-facts {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem 2.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        @media (min-width: 760px) {
+            .qs-facts {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .qs-fact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .qs-fact-num {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.75rem, 3vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--accent-primary);
+        }
+
+        .qs-fact h3 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .qs-fact p {
+            margin: 0;
+            font-size: 0.87rem;
+            line-height: 1.62;
+            color: var(--text-secondary);
+        }
+
+        /* Alternating Editorial Showcase (3 Queensland stories, natural photo aspect ratios) */
+        .qs-stories {
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .qs-feature {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem 2.75rem;
+            align-items: center;
+        }
+
+        @media (min-width: 840px) {
+            .qs-feature {
+                grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+            }
+
+            .qs-feature--reverse .qs-feature-media {
+                order: 2;
+            }
+
+            .qs-feature--reverse .qs-feature-copy {
+                order: 1;
+            }
+
+            .qs-feature--portrait {
+                grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+            }
+        }
+
+        .qs-feature-media {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .qs-feature-img-wrap {
+            border-radius: 0.95rem;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: #050816;
+        }
+
+        .qs-feature-img-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .qs-feature--portrait .qs-feature-img-wrap {
+            max-width: 24rem;
+            margin: 0 auto;
+        }
+
+        .qs-feature-caption {
+            font-size: 0.77rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+        }
+
+        .qs-feature-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .qs-feature-kicker {
+            margin: 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+        }
+
+        .qs-feature-copy h2 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.35rem, 2.5vw, 1.68rem);
+            font-weight: 700;
+            line-height: 1.18;
+            color: var(--text-primary);
+        }
+
+        .qs-feature-copy p {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.72;
+            color: var(--text-secondary);
+        }
+
+        .qs-feature-copy strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .qs-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .qs-footer-note {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .qs-back {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        .qs-back:hover,
+        .qs-back:focus-visible {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            outline: none;
+        }
+
+        @media (max-width: 560px) {
+            .qs-page {
+                width: calc(100% - 1.4rem);
+                padding: 1.5rem 0 3.25rem;
+                gap: 2.25rem;
+            }
+
+            .qs-telemetry {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .qs-stories {
+                gap: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+    <layout-header base-path="../" active-page="queensland-skies"></layout-header>
+
+    <main class="relative z-10 flex-grow">
+        <article class="qs-page">
+
+            <!-- Clean Editorial Header -->
+            <header class="qs-header">
+                <h1 class="qs-title">Under Queensland Skies</h1>
+                <p class="qs-lead">
+                    You traced Crux and Triangulum Australe in their true Southern Hemisphere positions. Welcome to a
+                    quiet field guide to the Southern Milky Way and the astrophysics happening across Queensland.
+                </p>
+            </header>
+
+            <!-- Live Brisbane Astrometry Strip -->
+            <section class="qs-telemetry" aria-label="Live Brisbane sky telemetry">
+                <div>
+                    <span class="qs-stat-k">Brisbane Time</span>
+                    <span class="qs-stat-v" id="qs-qld-time">--:--:--</span>
+                    <span class="qs-stat-s" id="qs-qld-date">AEST (UTC+10)</span>
+                </div>
+                <div>
+                    <span class="qs-stat-k">Local Sidereal Time</span>
+                    <span class="qs-stat-v" id="qs-lst">--h --m --s</span>
+                    <span class="qs-stat-s">RA on Brisbane meridian</span>
+                </div>
+                <div>
+                    <span class="qs-stat-k">Acrux (&alpha; Cru)</span>
+                    <span class="qs-stat-v" id="qs-crux-alt">--&deg;</span>
+                    <span class="qs-stat-s" id="qs-crux-note">Circumpolar at 27.5&deg;S</span>
+                </div>
+                <div>
+                    <span class="qs-stat-k">Galactic Centre (Sgr A*)</span>
+                    <span class="qs-stat-v" id="qs-gc-alt">--&deg;</span>
+                    <span class="qs-stat-s" id="qs-gc-note">Culminates 1.5&deg; from zenith</span>
+                </div>
+            </section>
+
+            <!-- Scientifically Accurate Static Southern Milky Way Star Chart -->
+            <section class="qs-atlas-section" aria-labelledby="atlas-heading">
+                <div class="qs-atlas-head">
+                    <h2 id="atlas-heading" class="qs-atlas-title">The Southern Milky Way</h2>
+                    <p class="qs-atlas-meta">J2000 Conformal Stereographic Projection &middot; North up, East left</p>
+                </div>
+
+                <div class="qs-atlas-frame">
+                    <svg id="qs-star-chart" class="qs-atlas-svg" viewBox="0 0 960 460"
+                        role="img" aria-label="Scientifically accurate J2000 Southern Milky Way star chart showing Scorpius, Centaurus, Crux, Triangulum Australe, and the Galactic Centre"></svg>
+                </div>
+
+                <div class="qs-atlas-footer">
+                    <div class="qs-atlas-bar">
+                        <p class="qs-atlas-hint">Click any star or deep-sky landmark on the chart to inspect it.</p>
+                        <div class="qs-legend" aria-label="Spectral class colour key">
+                            <span class="qs-legend-item"><span class="qs-swatch" style="background:#bae6fd"></span>O / B</span>
+                            <span class="qs-legend-item"><span class="qs-swatch" style="background:#f8fafc"></span>A / F</span>
+                            <span class="qs-legend-item"><span class="qs-swatch" style="background:#fef08a"></span>G</span>
+                            <span class="qs-legend-item"><span class="qs-swatch" style="background:#fdba74"></span>K</span>
+                            <span class="qs-legend-item"><span class="qs-swatch" style="background:#fb923c"></span>M</span>
+                        </div>
+                    </div>
+
+                    <div class="qs-detail" id="qs-detail" aria-live="polite">
+                        <figure class="qs-detail-photo">
+                            <div class="qs-detail-photo-wrap">
+                                <img id="qs-d-img" src="../assets/img/queensland-skies/objects/crux-coalsack.jpg"
+                                    alt="Astronomical photograph of Crux and the Coalsack Nebula">
+                            </div>
+                            <figcaption class="qs-detail-credit" id="qs-d-credit">Crux and the Coalsack Nebula (Credit: ESO)</figcaption>
+                        </figure>
+
+                        <div class="qs-detail-col">
+                            <p class="qs-detail-kicker" id="qs-d-constellation">Crux</p>
+                            <h3 class="qs-detail-title">
+                                <span id="qs-d-name">Acrux</span>
+                                <span class="qs-detail-bayer" id="qs-d-bayer">&alpha; Cru</span>
+                            </h3>
+                            <div class="qs-detail-specs">
+                                <span>Distance: <strong id="qs-d-dist">320 ly</strong></span>
+                                <span>Type: <strong id="qs-d-type">B0.5IV triple</strong></span>
+                                <span>Mag: <strong id="qs-d-mag">V 0.76</strong></span>
+                            </div>
+                            <p class="qs-detail-desc" id="qs-d-desc"></p>
+                        </div>
+
+                        <div class="qs-detail-col qs-detail-col--brisbane">
+                            <p class="qs-detail-kicker">Viewing from Brisbane (27.5&deg;S)</p>
+                            <div class="qs-bris-grid">
+                                <div>
+                                    <span class="qs-bris-k">Right Now</span>
+                                    <span class="qs-bris-v" id="qs-b-now">--</span>
+                                </div>
+                                <div>
+                                    <span class="qs-bris-k">Max Altitude</span>
+                                    <span class="qs-bris-v" id="qs-b-max">--</span>
+                                </div>
+                                <div>
+                                    <span class="qs-bris-k">Best Season</span>
+                                    <span class="qs-bris-v" id="qs-b-season">--</span>
+                                </div>
+                                <div>
+                                    <span class="qs-bris-k">Visibility</span>
+                                    <span class="qs-bris-v" id="qs-b-vis">--</span>
+                                </div>
+                            </div>
+                            <p class="qs-detail-desc" id="qs-b-tip"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scientific Highlights Strip -->
+            <section class="qs-facts" aria-label="Queensland southern sky facts">
+                <div class="qs-fact">
+                    <p class="qs-fact-num">27.5&deg;S</p>
+                    <h3>Zenith on the Galactic Core</h3>
+                    <p>
+                        At Brisbane&rsquo;s latitude, Sagittarius A* (Dec &minus;29.0&deg;) passes within 1.5&deg; of
+                        straight overhead on winter nights, offering one of the clearest views into the heart of the
+                        Milky Way from anywhere on Earth.
+                    </p>
+                </div>
+                <div class="qs-fact">
+                    <p class="qs-fact-num">&minus;62.5&deg;</p>
+                    <h3>Brisbane&rsquo;s Circumpolar Limit</h3>
+                    <p>
+                        Any object south of declination &minus;62.5&deg; never sets below Brisbane&rsquo;s horizon.
+                        Acrux (&minus;63.1&deg;), Triangulum Australe (&minus;69.0&deg;), and the Large Magellanic
+                        Cloud (&minus;69.8&deg;) wheel continuously around the South Celestial Pole.
+                    </p>
+                </div>
+                <div class="qs-fact">
+                    <p class="qs-fact-num">4.37 ly</p>
+                    <h3>Nearest Stellar Neighbours</h3>
+                    <p>
+                        Alpha Centauri A, B, and red dwarf Proxima Centauri sit high in Queensland&rsquo;s autumn and
+                        winter sky, anchoring a region of the Milky Way rich in exoplanet hosts, globular clusters, and
+                        massive star-forming nebulae.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Alternating Editorial Showcase: Queensland Research, Mt Kent Observatory, Emu in the Sky -->
+            <section class="qs-stories" aria-label="Queensland astrophysics highlights">
+
+                <!-- 1. Queensland Research -->
+                <article class="qs-feature">
+                    <figure class="qs-feature-media">
+                        <div class="qs-feature-img-wrap">
+                            <img src="../assets/img/news/ASAASM2027/qut dome.jpg"
+                                alt="The QUT rooftop observatory dome in Brisbane glowing with red observing light against the night skyline"
+                                loading="lazy">
+                        </div>
+                        <figcaption class="qs-feature-caption">
+                            QUT&rsquo;s rooftop observatory dome in Brisbane at night.
+                        </figcaption>
+                    </figure>
+
+                    <div class="qs-feature-copy">
+                        <p class="qs-feature-kicker">Queensland Research</p>
+                        <h2>Astrophysics Across South-East Queensland</h2>
+                        <p>
+                            The QUASAR Collaboration connects astronomers across <strong>UQ</strong>, <strong>QUT</strong>,
+                            and <strong>UniSQ</strong>, spanning observational cosmology, dark energy, galaxy evolution,
+                            active galactic nuclei, and exoplanetary science.
+                        </p>
+                        <p>
+                            Queensland teams contribute to major international surveys including the Dark Energy Survey
+                            (DES), OzDES, and the Dark Energy Spectroscopic Instrument (DESI), while developing
+                            statistical and machine-learning tools for next-generation datasets.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 2. Mt Kent Observatory -->
+                <article class="qs-feature qs-feature--reverse">
+                    <figure class="qs-feature-media">
+                        <div class="qs-feature-img-wrap">
+                            <img src="../assets/img/queensland-skies/mt-kent-observatory.jpg"
+                                alt="A 0.7-metre research telescope inside an open dome at UniSQ Mt Kent Observatory under the night sky"
+                                loading="lazy">
+                        </div>
+                        <figcaption class="qs-feature-caption">
+                            A 0.7-metre research telescope inside its open dome at UniSQ&rsquo;s Mt Kent Observatory (Credit: UniSQ).
+                        </figcaption>
+                    </figure>
+
+                    <div class="qs-feature-copy">
+                        <p class="qs-feature-kicker">Darling Downs &middot; Queensland</p>
+                        <h2>Mt Kent Observatory</h2>
+                        <p>
+                            Located on the Darling Downs west of Brisbane, UniSQ&rsquo;s <strong>Mt Kent Observatory</strong>
+                            is Queensland&rsquo;s only professional research observatory.
+                        </p>
+                        <p>
+                            It hosts the <strong>MINERVA-Australis</strong> telescope array, dedicated to radial-velocity
+                            confirmation of exoplanets discovered by NASA&rsquo;s TESS mission, along with the Australian
+                            node of the SONG asteroseismology network.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 3. Emu in the Sky -->
+                <article class="qs-feature qs-feature--portrait">
+                    <figure class="qs-feature-media">
+                        <div class="qs-feature-img-wrap">
+                            <img src="../assets/img/queensland-skies/emu-in-the-sky.jpg"
+                                alt="The Southern Milky Way overlaid with the Emu in the Sky outline and Ku-ring-gai Chase rock engraving"
+                                loading="lazy">
+                        </div>
+                        <figcaption class="qs-feature-caption">
+                            The Emu in the Sky traced over the Southern Milky Way alongside the Ku-ring-gai Chase rock engraving (Credit: B. Norris / ESO).
+                        </figcaption>
+                    </figure>
+
+                    <div class="qs-feature-copy">
+                        <p class="qs-feature-kicker">First Nations Sky Knowledge</p>
+                        <h2>The Emu in the Sky</h2>
+                        <p>
+                            Tucked directly beside Acrux and Mimosa lies the dark <strong>Coalsack Nebula</strong>. Across
+                            many eastern Australian Aboriginal astronomical traditions, the Coalsack forms the head of the
+                            Celestial Emu.
+                        </p>
+                        <p>
+                            Its neck and body trace the dark dust lanes of the Milky Way through Centaurus and Scorpius,
+                            serving as a seasonal sky calendar read in shadow rather than starlight. At 27.5&deg; South,
+                            Queensland looks directly up into this band of the Milky Way each winter.
+                        </p>
+                    </div>
+                </article>
+
+            </section>
+
+            <footer class="qs-footer">
+                <p class="qs-footer-note">Clear skies from UQ, QUT, and UniSQ.</p>
+                <a href="../index.html" class="qs-back">&larr; Return to QUASAR Collaboration</a>
+            </footer>
+
+        </article>
+    </main>
+
+    <layout-footer custom-classes="mt-auto"></layout-footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const DEG2RAD = Math.PI / 180;
+            const RAD2DEG = 180 / Math.PI;
+            const BRIS_LAT = -27.4698;
+            const BRIS_LON = 153.0251;
+
+            // Exact J2000 Hipparcos catalogue for the 4 core Southern Milky Way constellations
+            const STARS = [
+                // Crux (0..4)
+                { id: 'acrux',  con: 'Crux', bayer: 'α Cru', name: 'Acrux',           ra: 12.4433, dec: -63.0991, mag: 0.76,  spec: 'b', dist: '320 ly',  type: 'B0.5IV triple',  season: 'Mar – Aug', vis: 'Naked eye (city)', desc: 'Brightest star of the Southern Cross, a luminous multiple system of hot blue-white stars shining tens of thousands of times brighter than the Sun.', tip: 'Circumpolar from Brisbane, so it never drops below the southern horizon. Look due south in autumn evenings to see Crux standing upright high above the skyline.', label: true, ldx: 10, ldy: 10 },
+                { id: 'mimosa', con: 'Crux', bayer: 'β Cru', name: 'Mimosa',          ra: 12.7954, dec: -59.6888, mag: 1.25,  spec: 'b', dist: '280 ly',  type: 'B0.5III binary', season: 'Mar – Aug', vis: 'Naked eye (city)', desc: 'Eastern arm of Crux and one of the hottest first-magnitude stars in the night sky, sitting directly beside the Jewel Box open cluster.', tip: 'Easy to spot from suburban Brisbane. With binoculars, sweep just southeast of Mimosa to resolve the colourful Jewel Box cluster.' },
+                { id: 'gacrux', con: 'Crux', bayer: 'γ Cru', name: 'Gacrux',          ra: 12.5194, dec: -57.1132, mag: 1.63,  spec: 'm', dist: '88 ly',   type: 'M3.5III giant',  season: 'Mar – Aug', vis: 'Naked eye (city)', desc: 'Top of Crux and the closest red giant star to the Sun, glowing with a distinct warm amber hue.', tip: 'Its orange-red colour stands out clearly against the blue-white stars of Crux even from inner Brisbane.' },
+                { id: 'imai',   con: 'Crux', bayer: 'δ Cru', name: 'Imai',            ra: 12.2524, dec: -58.7489, mag: 2.79,  spec: 'b', dist: '345 ly',  type: 'B2IV subgiant',  season: 'Mar – Aug', vis: 'Naked eye (city)', desc: 'Western arm of Crux, a fast-spinning blue-white subgiant.', tip: 'Clearly visible from Brisbane as the fainter western arm of the Southern Cross.' },
+                { id: 'ginan',  con: 'Crux', bayer: 'ε Cru', name: 'Ginan',           ra: 12.3560, dec: -60.4011, mag: 3.59,  spec: 'k', dist: '230 ly',  type: 'K3III giant',    season: 'Mar – Aug', vis: 'Suburbs / dark sky', desc: 'Fifth star of the Southern Cross, an orange giant tucked inside the lower-west quadrant.', tip: 'Subtle from bright city centres, but stands out cleanly from outer Brisbane, Mt Coot-tha, or the Darling Downs.' },
+
+                // Centaurus (5..14)
+                { id: 'acen',      con: 'Centaurus', bayer: 'α Cen', name: 'Rigil Kentaurus', ra: 14.6601, dec: -60.8339, mag: -0.01, spec: 'g', dist: '4.37 ly', type: 'G2V + K1V triple', season: 'Apr – Sep', vis: 'Naked eye (city)', desc: 'The outer Pointer and closest star system to Earth, consisting of solar-type pair Alpha Centauri A and B orbited by red dwarf Proxima Centauri and its exoplanet Proxima b.', tip: 'One of the brightest stars in the Brisbane sky. A small backyard telescope easily splits the golden binary pair A and B.', label: true, ldx: -10, ldy: 4, lanchor: 'end' },
+                { id: 'hadar',     con: 'Centaurus', bayer: 'β Cen', name: 'Hadar',           ra: 14.0637, dec: -60.3730, mag: 0.61,  spec: 'b', dist: '390 ly',  type: 'B1III triple',     season: 'Apr – Sep', vis: 'Naked eye (city)', desc: 'The inner Pointer, a luminous triple system of massive blue-white giant stars nearly 100 times farther away than neighbouring Alpha Centauri.', tip: 'Draw a line from Rigil Kentaurus through Hadar to point straight at Crux from anywhere in Queensland.' },
+                { id: 'ecen',      con: 'Centaurus', bayer: 'ε Cen', name: 'ε Centauri',      ra: 13.6647, dec: -53.4664, mag: 2.30,  spec: 'b', dist: '430 ly',  type: 'B1III giant',      season: 'Apr – Sep', vis: 'Naked eye (city)', desc: 'Hot blue-white pulsating giant star linking the Pointers into the body of Centaurus.', tip: 'Climbs over 64° high in the Brisbane sky during autumn and winter evenings.' },
+                { id: 'zcen',      con: 'Centaurus', bayer: 'ζ Cen', name: 'ζ Centauri',      ra: 13.9256, dec: -47.2884, mag: 2.55,  spec: 'b', dist: '380 ly',  type: 'B2.5IV binary',    season: 'Apr – Sep', vis: 'Naked eye (city)', desc: 'Close spectroscopic binary of blue-white subgiants near Omega Centauri.', tip: 'Use ζ Centauri as a guidepost when star-hopping toward Omega Centauri from Brisbane.' },
+                { id: 'hcen',      con: 'Centaurus', bayer: 'η Cen', name: 'η Centauri',      ra: 14.5917, dec: -42.1578, mag: 2.31,  spec: 'b', dist: '306 ly',  type: 'B1.5Vne star',     season: 'May – Sep', vis: 'Naked eye (city)', desc: 'Rapidly rotating Be-type star surrounded by a glowing equatorial disk of shed gas.', tip: 'Passes high overhead across Brisbane in late autumn and winter.' },
+                { id: 'kcen',      con: 'Centaurus', bayer: 'κ Cen', name: 'κ Centauri',      ra: 14.9860, dec: -42.1042, mag: 3.13,  spec: 'b', dist: '380 ly',  type: 'B2IV binary',      season: 'May – Sep', vis: 'Suburbs / dark sky', desc: 'Blue-white binary star marking the eastern edge of Centaurus near Lupus.', tip: 'Best seen from suburban or dark-sky South-East Queensland sites in winter.' },
+                { id: 'menkent',   con: 'Centaurus', bayer: 'θ Cen', name: 'Menkent',         ra: 14.1114, dec: -36.3700, mag: 2.06,  spec: 'k', dist: '59 ly',   type: 'K0III giant',      season: 'Apr – Aug', vis: 'Naked eye (city)', desc: 'Relatively nearby orange giant marking the northern shoulder of Centaurus.', tip: 'Culminates over 81° high in Brisbane, almost straight overhead in May and June.' },
+                { id: 'icen',      con: 'Centaurus', bayer: 'ι Cen', name: 'ι Centauri',      ra: 13.3433, dec: -36.7123, mag: 2.75,  spec: 'a', dist: '59 ly',   type: 'A2V star',         season: 'Apr – Aug', vis: 'Naked eye (city)', desc: 'White main-sequence star surrounded by a dusty debris disk.', tip: 'Passes over 80° high in Brisbane during autumn evenings.' },
+                { id: 'muhlifain', con: 'Centaurus', bayer: 'γ Cen', name: 'Muhlifain',       ra: 12.6917, dec: -48.9599, mag: 2.17,  spec: 'a', dist: '130 ly',  type: 'A1IV binary',      season: 'Mar – Aug', vis: 'Naked eye (city)', desc: 'Tightly orbiting binary pair of nearly identical white subgiant stars.', tip: 'Stands high above Crux in Brisbane\u2019s autumn sky.' },
+                { id: 'dcen',      con: 'Centaurus', bayer: 'δ Cen', name: 'δ Centauri',      ra: 12.1394, dec: -50.7224, mag: 2.52,  spec: 'b', dist: '410 ly',  type: 'B2IVne star',      season: 'Mar – Aug', vis: 'Naked eye (city)', desc: 'Variable Be-type star on the western flank of Centaurus.', tip: 'Easily spotted west of Crux on clear Brisbane autumn nights.' },
+
+                // Triangulum Australe (15..17)
+                { id: 'atria', con: 'Triangulum Australe', bayer: 'α TrA', name: 'Atria', ra: 16.8111, dec: -69.0277, mag: 1.91, spec: 'k', dist: '390 ly', type: 'K2IIb giant', season: 'May – Oct', vis: 'Naked eye (city)', desc: 'Brightest star of Triangulum Australe, an orange bright giant with a hot white dwarf companion.', tip: 'Circumpolar from Brisbane (never sets). Look south of Alpha Centauri in winter evenings to pick out its crisp triangle.', label: true, ldx: -10, ldy: 4, lanchor: 'end' },
+                { id: 'btra',  con: 'Triangulum Australe', bayer: 'β TrA', name: 'β TrA', ra: 15.9191, dec: -63.4307, mag: 2.83, spec: 'a', dist: '40 ly',  type: 'F1V star',    season: 'May – Oct', vis: 'Naked eye (city)', desc: 'Nearby yellow-white main-sequence star just 40 light-years from the Sun.', tip: 'Circumpolar from Brisbane and part of the bright southern triangle below the Pointers.' },
+                { id: 'gtra',  con: 'Triangulum Australe', bayer: 'γ TrA', name: 'γ TrA', ra: 15.3152, dec: -68.6793, mag: 2.87, spec: 'a', dist: '184 ly', type: 'A1V star',    season: 'May – Oct', vis: 'Naked eye (city)', desc: 'Fast-spinning white star completing the Triangulum Australe triangle.', tip: 'Circumpolar from Brisbane, best viewed in winter evenings.' },
+
+                // Scorpius (18..30)
+                { id: 'antares',    con: 'Scorpius', bayer: 'α Sco', name: 'Antares',     ra: 16.4901, dec: -26.4320, mag: 0.96, spec: 'm', dist: '550 ly', type: 'M1.5Iab supergiant', season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Heart of Scorpius, a vast red supergiant roughly 680 times wider than the Sun and nearing the end of its evolution.', tip: 'Passes within 1° of Brisbane\u2019s zenith in winter, making it one of the most unmistakable warm-red stars overhead.', label: true, ldx: -11, ldy: 4, lanchor: 'end' },
+                { id: 'acrab',      con: 'Scorpius', bayer: 'β Sco', name: 'Acrab',       ra: 16.0906, dec: -19.8055, mag: 2.62, spec: 'b', dist: '400 ly', type: 'B1V multiple',       season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Multiple star system of at least six components marking the northern claw of Scorpius.', tip: 'A rewarding double star in small backyard telescopes from Brisbane.' },
+                { id: 'dschubba',   con: 'Scorpius', bayer: 'δ Sco', name: 'Dschubba',    ra: 16.0056, dec: -22.6217, mag: 2.29, spec: 'b', dist: '440 ly', type: 'B0.3IV binary',      season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Eccentric binary star that periodically brightens as its companion sweeps past at periastron.', tip: 'Climbs nearly overhead in Brisbane during winter.' },
+                { id: 'fang',       con: 'Scorpius', bayer: 'π Sco', name: 'Fang',        ra: 15.9809, dec: -26.1141, mag: 2.89, spec: 'b', dist: '590 ly', type: 'B1V triple',         season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Hot triple star system completing the forehead arc of Scorpius.', tip: 'Passes within 1.4° of Brisbane\u2019s zenith in June and July.' },
+                { id: 'alniyat',    con: 'Scorpius', bayer: 'σ Sco', name: 'Alniyat',     ra: 16.3532, dec: -25.5928, mag: 2.89, spec: 'b', dist: '700 ly', type: 'B1III multiple',     season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Quadruple star system embedded in the Rho Ophiuchi star-forming cloud complex.', tip: 'Sits right next to Antares and globular cluster M4 in Brisbane winter skies.' },
+                { id: 'paikauhale', con: 'Scorpius', bayer: 'τ Sco', name: 'Paikauhale',  ra: 16.5981, dec: -28.2160, mag: 2.82, spec: 'b', dist: '470 ly', type: 'B0.2V star',         season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Massive magnetic B-type star flanking Antares to the south.', tip: 'Passes less than 1° from Brisbane\u2019s zenith in winter.' },
+                { id: 'larawag',    con: 'Scorpius', bayer: 'ε Sco', name: 'Larawag',     ra: 16.8361, dec: -34.2932, mag: 2.29, spec: 'k', dist: '64 ly',  type: 'K1III giant',        season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Nearby orange giant star along the curving backbone of Scorpius.', tip: 'Shines high overhead in Brisbane winter evenings.' },
+                { id: 'xamidimura', con: 'Scorpius', bayer: 'μ Sco', name: 'Xamidimura',  ra: 16.8648, dec: -38.0474, mag: 3.00, spec: 'b', dist: '500 ly', type: 'B1.5V binary',       season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Close eclipsing binary pair of blue-white stars visible as a tight optical double.', tip: 'Binoculars from Brisbane easily show the paired μ1 and μ2 Scorpii stars.' },
+                { id: 'zsco',       con: 'Scorpius', bayer: 'ζ Sco', name: 'ζ Scorpii',   ra: 16.9000, dec: -42.3622, mag: 3.62, spec: 'k', dist: '135 ly', type: 'K4III giant',        season: 'Jun – Oct', vis: 'Suburbs / dark sky', desc: 'Marks the southern bend of Scorpius right beside open cluster NGC 6231 (the Northern Jewel Box).', tip: 'Point binoculars here from Brisbane or the Scenic Rim to spot the rich star cluster NGC 6231.' },
+                { id: 'hsco',       con: 'Scorpius', bayer: 'η Sco', name: 'η Scorpii',   ra: 17.2025, dec: -43.2391, mag: 3.33, spec: 'a', dist: '73 ly',  type: 'F3III star',         season: 'Jun – Oct', vis: 'Suburbs / dark sky', desc: 'Yellow-white star along the bottom curve of the Scorpius tail.', tip: 'Climbs over 74° high in Brisbane during winter.' },
+                { id: 'sargas',     con: 'Scorpius', bayer: 'θ Sco', name: 'Sargas',      ra: 17.6220, dec: -42.9978, mag: 1.86, spec: 'g', dist: '300 ly', type: 'F0II bright giant',  season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Luminous yellow-white bright giant anchoring the base of the Scorpion\u2019s stinger.', tip: 'Bright and easy to trace from Brisbane even under suburban skyglow.' },
+                { id: 'girtab',     con: 'Scorpius', bayer: 'κ Sco', name: 'Girtab',      ra: 17.7082, dec: -39.0300, mag: 2.39, spec: 'b', dist: '480 ly', type: 'B1.5III binary',     season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Blue-white giant binary curving upward into the stinger of Scorpius.', tip: 'Passes over 78° high in Brisbane on winter evenings.' },
+                { id: 'shaula',     con: 'Scorpius', bayer: 'λ Sco', name: 'Shaula',      ra: 17.5601, dec: -37.1038, mag: 1.62, spec: 'b', dist: '570 ly', type: 'B2IV triple',        season: 'Jun – Oct', vis: 'Naked eye (city)', desc: 'Bright stinger star of Scorpius, a hierarchical triple system of hot B-type stars.', tip: 'Sits right beside the Butterfly Cluster (M6) and Ptolemy\u2019s Cluster (M7), both spectacular in binoculars from Queensland.' }
+            ];
+
+            // Deep-sky landmarks at exact J2000 coordinates
+            const DSOS = [
+                { id: 'sgra',  con: 'Sagittarius', bayer: 'Sgr A*', name: 'Galactic Centre', ra: 17.7611, dec: -29.0078, mag: null, dist: '26,670 ly', type: 'Supermassive black hole', season: 'Jun – Oct', vis: 'Dark sky (dust band)', desc: 'The dynamical heart of the Milky Way, hosting the 4-million-solar-mass supermassive black hole Sagittarius A* behind dense interstellar dust clouds.', tip: 'At Brisbane\u2019s latitude (27.5°S), the Galactic Centre passes within 1.5° of straight overhead in winter. Head out to the Darling Downs or Scenic Rim to see the glowing core arch directly above you.', r: 10, color: '#fde68a', ldx: -15, ldy: 4, lanchor: 'end' },
+                { id: 'omega', con: 'Centaurus',   bayer: 'ω Cen',  name: 'Omega Centauri',  ra: 13.4464, dec: -47.4794, mag: 3.68, dist: '17,000 ly', type: 'Globular cluster (NGC 5139)', season: 'Apr – Aug', vis: 'Naked eye (dark sky)', desc: 'The largest globular cluster in the Milky Way, packing roughly 10 million ancient stars into 150 light-years and widely thought to be the stripped core of an accreted dwarf galaxy.', tip: 'Visible as a soft fuzzy star to the naked eye from dark Queensland sites like Mt Kent, and resolves into thousands of pinpoint stars in a small telescope from Brisbane.', r: 8.5, color: '#e0e7ff', ldx: 13, ldy: 4, lanchor: 'start' },
+                { id: 'jewel', con: 'Crux',        bayer: 'κ Cru',  name: 'Jewel Box',       ra: 12.8933, dec: -60.3667, mag: 4.2,  dist: '6,440 ly',  type: 'Open cluster (NGC 4755)', season: 'Mar – Aug', vis: 'Binoculars / telescope', desc: 'A compact, young open cluster of roughly 100 stars famous for the striking colour contrast between its blue-white supergiants and a central ruby-red supergiant.', tip: 'Found immediately beside Mimosa in Crux. Even small binoculars from Brisbane reveal its tight gem-like core.', r: 5.5, color: '#93c5fd', ldx: 0, ldy: 0, hideLabel: true }
+            ];
+
+            // Strictly separate, physically accurate IAU constellation stick figures
+            const CONSTELLATIONS = [
+                { name: 'CRUX',                pairs: [[0, 2], [1, 3]], lx: 664, ly: 340 },
+                { name: 'CENTAURUS',           pairs: [[5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [8, 11], [11, 12], [12, 13], [13, 7], [13, 14]], lx: 638, ly: 144 },
+                { name: 'TRIANGULUM AUSTRALE', pairs: [[15, 16], [16, 17], [17, 15]], lx: 480, ly: 444 },
+                { name: 'SCORPIUS',            pairs: [[19, 20], [20, 21], [20, 22], [22, 18], [18, 23], [23, 24], [24, 25], [25, 26], [26, 27], [27, 28], [28, 29], [29, 30]], lx: 300, ly: 132 }
+            ];
+
+            const SPEC_COLORS = {
+                b: '#bae6fd',
+                a: '#f8fafc',
+                g: '#fef08a',
+                k: '#fdba74',
+                m: '#fb923c'
+            };
+
+            // Conformal stereographic projection centered at RA 15.0h, Dec -46.5 deg (North up, East left)
+            const RA0 = 15.0 * 15 * DEG2RAD;
+            const DEC0 = -46.5 * DEG2RAD;
+            const PROJ_SCALE = 7.566;
+            const PROJ_CX = -5.252;
+            const PROJ_CY = -0.497;
+
+            function project(raHours, decDeg) {
+                const ra = raHours * 15 * DEG2RAD;
+                const dec = decDeg * DEG2RAD;
+                const k = 2.0 / (1.0 + Math.sin(DEC0) * Math.sin(dec) + Math.cos(DEC0) * Math.cos(dec) * Math.cos(ra - RA0));
+                const xi = k * Math.cos(dec) * Math.sin(ra - RA0) * RAD2DEG;
+                const eta = k * (Math.cos(DEC0) * Math.sin(dec) - Math.sin(DEC0) * Math.cos(dec) * Math.cos(ra - RA0)) * RAD2DEG;
+                return {
+                    x: 480 + (-xi - PROJ_CX) * PROJ_SCALE,
+                    y: 230 + (-eta - PROJ_CY) * PROJ_SCALE
+                };
+            }
+
+            // Convert Galactic (l, b) to J2000 equatorial (RA hours, Dec deg)
+            function galToEq(lDeg, bDeg) {
+                const raGp = 192.85948 * DEG2RAD;
+                const decGp = 27.12825 * DEG2RAD;
+                const lNcp = 122.93192 * DEG2RAD;
+                const l = lDeg * DEG2RAD;
+                const b = bDeg * DEG2RAD;
+                const sinDec = Math.sin(b) * Math.sin(decGp) + Math.cos(b) * Math.cos(decGp) * Math.cos(lNcp - l);
+                const dec = Math.asin(Math.max(-1, Math.min(1, sinDec)));
+                const y = Math.cos(b) * Math.sin(lNcp - l);
+                const x = Math.sin(b) * Math.cos(decGp) - Math.cos(b) * Math.sin(decGp) * Math.cos(lNcp - l);
+                const ra = ((Math.atan2(y, x) + raGp) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+                return { ra: (ra * RAD2DEG) / 15, dec: dec * RAD2DEG };
+            }
+
+            function svgEl(tag, attrs) {
+                const el = document.createElementNS(svgNS, tag);
+                if (attrs) {
+                    Object.keys(attrs).forEach((k) => el.setAttribute(k, String(attrs[k])));
+                }
+                return el;
+            }
+
+            // Spherical astronomy helpers for live Brisbane telemetry
+            function pad2(n) { return String(n).padStart(2, '0'); }
+
+            function localSiderealHours(date) {
+                const jd = date.getTime() / 86400000 + 2440587.5;
+                const d = jd - 2451545.0;
+                const gmstDeg = (280.46061837 + 360.98564736629 * d) % 360;
+                const lstDeg = ((gmstDeg + BRIS_LON) % 360 + 360) % 360;
+                return lstDeg / 15;
+            }
+
+            function altAzBrisbane(raHours, decDeg, lstHours) {
+                const latRad = BRIS_LAT * DEG2RAD;
+                const haRad = (lstHours - raHours) * 15 * DEG2RAD;
+                const decRad = decDeg * DEG2RAD;
+                const sinAlt = Math.sin(decRad) * Math.sin(latRad) +
+                    Math.cos(decRad) * Math.cos(latRad) * Math.cos(haRad);
+                const altRad = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+                const cosAz = (Math.sin(decRad) - Math.sin(altRad) * Math.sin(latRad)) /
+                    Math.max(1e-6, Math.cos(altRad) * Math.cos(latRad));
+                let azDeg = Math.acos(Math.max(-1, Math.min(1, cosAz))) * RAD2DEG;
+                if (Math.sin(haRad) > 0) azDeg = 360 - azDeg;
+                return { alt: altRad * RAD2DEG, az: azDeg };
+            }
+
+            function compassDir(az) {
+                const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+                return dirs[Math.round(((az % 360) / 45)) % 8];
+            }
+
+            // Real telescope & astrophotography imaging matched to each object or constellation
+            const OBJECT_IMAGES = {
+                sgra:  { src: '../assets/img/queensland-skies/objects/sgr-a-star.jpg',      credit: 'Sagittarius A* in polarised light (Credit: EHT / ESO)', pos: 'center center' },
+                omega: { src: '../assets/img/queensland-skies/objects/omega-centauri.jpg',  credit: 'Omega Centauri, NGC 5139 (Credit: ESO)',                pos: 'center center' },
+                jewel: { src: '../assets/img/queensland-skies/objects/jewel-box.jpg',       credit: 'The Jewel Box cluster, NGC 4755 (Credit: ESO VLT)',     pos: 'center center' },
+                Crux:  { src: '../assets/img/queensland-skies/objects/crux-coalsack.jpg',   credit: 'Crux and the Coalsack Nebula (Credit: ESO)',            pos: 'center center' },
+                Centaurus: { src: '../assets/img/queensland-skies/objects/alpha-centauri.jpg', credit: 'Alpha, Beta, and Proxima Centauri (Credit: Skatebiker / Wikimedia Commons)', pos: 'center center' },
+                Scorpius:  { src: '../assets/img/queensland-skies/objects/antares-rho-oph.jpg', credit: 'Antares and Rho Ophiuchi cloud complex (Credit: Adam Block)', pos: 'center 62%' },
+                'Triangulum Australe': { src: '../assets/img/research/cultural.jpg',        credit: 'The Southern Milky Way above the horizon',              pos: 'center 42%' }
+            };
+
+            function imageForObject(obj) {
+                return OBJECT_IMAGES[obj.id] || OBJECT_IMAGES[obj.con] || OBJECT_IMAGES.Crux;
+            }
+
+            // Build the static SVG star chart & rich Brisbane viewing detail panel
+            const svg = document.getElementById('qs-star-chart');
+            const allObjects = STARS.concat(DSOS);
+            const objectsById = {};
+            allObjects.forEach((o) => { objectsById[o.id] = o; });
+            let selectedObject = objectsById.acrux;
+            let selectionRing = null;
+            let hoverRing = null;
+
+            const dImgEl = document.getElementById('qs-d-img');
+            const dCreditEl = document.getElementById('qs-d-credit');
+            const dConEl = document.getElementById('qs-d-constellation');
+            const dNameEl = document.getElementById('qs-d-name');
+            const dBayerEl = document.getElementById('qs-d-bayer');
+            const dDistEl = document.getElementById('qs-d-dist');
+            const dTypeEl = document.getElementById('qs-d-type');
+            const dMagEl = document.getElementById('qs-d-mag');
+            const dDescEl = document.getElementById('qs-d-desc');
+            const bNowEl = document.getElementById('qs-b-now');
+            const bMaxEl = document.getElementById('qs-b-max');
+            const bSeasonEl = document.getElementById('qs-b-season');
+            const bVisEl = document.getElementById('qs-b-vis');
+            const bTipEl = document.getElementById('qs-b-tip');
+
+            function updateDetailPanel(obj) {
+                if (!obj) return;
+                selectedObject = obj;
+                const lst = localSiderealHours(new Date());
+                const pos = altAzBrisbane(obj.ra, obj.dec, lst);
+                const maxAlt = 90 - Math.abs(BRIS_LAT - obj.dec);
+                const isCircumpolar = obj.dec < -(90 + BRIS_LAT);
+                const media = imageForObject(obj);
+
+                if (dImgEl && media) {
+                    dImgEl.src = media.src;
+                    dImgEl.alt = media.credit;
+                    dImgEl.style.objectPosition = media.pos || 'center center';
+                }
+                if (dCreditEl && media) {
+                    dCreditEl.textContent = media.credit;
+                }
+
+                dConEl.textContent = obj.con;
+                dNameEl.textContent = obj.name;
+                dBayerEl.textContent = obj.bayer;
+                dDistEl.textContent = obj.dist;
+                dTypeEl.textContent = obj.type;
+                dMagEl.textContent = obj.mag != null ? 'V ' + obj.mag.toFixed(2) : 'Deep sky';
+                dDescEl.textContent = obj.desc;
+
+                bNowEl.textContent = pos.alt > 0
+                    ? 'Alt ' + pos.alt.toFixed(1) + '° ' + compassDir(pos.az)
+                    : 'Below horizon (' + pos.alt.toFixed(1) + '°)';
+                bMaxEl.textContent = maxAlt.toFixed(1) + '°' + (isCircumpolar ? ' (never sets)' : '');
+                bSeasonEl.textContent = obj.season;
+                bVisEl.textContent = obj.vis;
+                bTipEl.textContent = obj.tip;
+
+                if (selectionRing) {
+                    const p = project(obj.ra, obj.dec);
+                    selectionRing.setAttribute('cx', p.x.toFixed(1));
+                    selectionRing.setAttribute('cy', p.y.toFixed(1));
+                    selectionRing.setAttribute('opacity', '1');
+                }
+            }
+
+            function setHoverRing(obj) {
+                if (!hoverRing) return;
+                if (!obj) {
+                    hoverRing.setAttribute('opacity', '0');
+                    return;
+                }
+                const p = project(obj.ra, obj.dec);
+                hoverRing.setAttribute('cx', p.x.toFixed(1));
+                hoverRing.setAttribute('cy', p.y.toFixed(1));
+                hoverRing.setAttribute('opacity', '0.75');
+            }
+
+            if (svg) {
+                const defs = svgEl('defs');
+
+                const clip = svgEl('clipPath', { id: 'chart-clip' });
+                clip.appendChild(svgEl('rect', { x: '0', y: '0', width: '960', height: '460' }));
+                defs.appendChild(clip);
+
+                const mwBlur = svgEl('filter', { id: 'mw-blur', filterUnits: 'userSpaceOnUse', x: '-260', y: '-260', width: '1480', height: '980' });
+                mwBlur.appendChild(svgEl('feGaussianBlur', { stdDeviation: '30' }));
+                defs.appendChild(mwBlur);
+
+                const starGlow = svgEl('filter', { id: 'star-glow', x: '-80%', y: '-80%', width: '260%', height: '260%' });
+                starGlow.appendChild(svgEl('feGaussianBlur', { stdDeviation: '2.2', result: 'blur' }));
+                const merge = svgEl('feMerge');
+                merge.appendChild(svgEl('feMergeNode', { in: 'blur' }));
+                merge.appendChild(svgEl('feMergeNode', { in: 'SourceGraphic' }));
+                starGlow.appendChild(merge);
+                defs.appendChild(starGlow);
+
+                const coalGrad = svgEl('radialGradient', { id: 'coal-grad', cx: '50%', cy: '50%', r: '50%' });
+                coalGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'rgba(2, 5, 16, 0.85)' }));
+                coalGrad.appendChild(svgEl('stop', { offset: '65%', 'stop-color': 'rgba(2, 5, 16, 0.35)' }));
+                coalGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'rgba(2, 5, 16, 0)' }));
+                defs.appendChild(coalGrad);
+
+                svg.appendChild(defs);
+
+                // Layer 1: Full edge-to-edge Galactic Plane (b = 0 deg, l = 235..405) with zero cutoff
+                const mwPathPts = [];
+                for (let l = 235; l <= 405; l += 3) {
+                    const eq = galToEq(l % 360, 0);
+                    const p = project(eq.ra, eq.dec);
+                    mwPathPts.push(p.x.toFixed(1) + ',' + p.y.toFixed(1));
+                }
+                const mwGroup = svgEl('g', { 'clip-path': 'url(#chart-clip)' });
+                mwGroup.appendChild(svgEl('polyline', {
+                    points: mwPathPts.join(' '),
+                    fill: 'none',
+                    stroke: 'rgba(165, 180, 252, 0.16)',
+                    'stroke-width': '92',
+                    'stroke-linecap': 'round',
+                    filter: 'url(#mw-blur)'
+                }));
+                mwGroup.appendChild(svgEl('polyline', {
+                    points: mwPathPts.join(' '),
+                    fill: 'none',
+                    stroke: 'rgba(224, 231, 255, 0.11)',
+                    'stroke-width': '34',
+                    'stroke-linecap': 'round',
+                    filter: 'url(#mw-blur)'
+                }));
+
+                // Coalsack dark nebula at its exact J2000 position (RA 12h50m, Dec -63.0 deg)
+                const coalPt = project(12.8333, -63.0);
+                mwGroup.appendChild(svgEl('ellipse', {
+                    cx: coalPt.x.toFixed(1),
+                    cy: coalPt.y.toFixed(1),
+                    rx: '21',
+                    ry: '15',
+                    transform: 'rotate(-18 ' + coalPt.x.toFixed(1) + ' ' + coalPt.y.toFixed(1) + ')',
+                    fill: 'url(#coal-grad)'
+                }));
+                svg.appendChild(mwGroup);
+
+                // Layer 2: Deterministic Milky Way background pinpoint stars (subtle, uncluttered)
+                let seed = 20261216;
+                function rng() {
+                    seed |= 0;
+                    seed = (seed + 0x6D2B79F5) | 0;
+                    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                }
+
+                const bgGroup = svgEl('g');
+                for (let i = 0; i < 190; i++) {
+                    const inPlane = rng() < 0.6;
+                    let p;
+                    if (inPlane) {
+                        const l = (240 + rng() * 160) % 360;
+                        const b = (rng() + rng() - 1) * 14;
+                        const eq = galToEq(l, b);
+                        p = project(eq.ra, eq.dec);
+                    } else {
+                        p = { x: rng() * 960, y: rng() * 460 };
+                    }
+                    if (p.x < 8 || p.x > 952 || p.y < 8 || p.y > 452) continue;
+                    if (Math.hypot((p.x - coalPt.x) / 18, (p.y - coalPt.y) / 13) < 1 && rng() < 0.88) continue;
+                    bgGroup.appendChild(svgEl('circle', {
+                        cx: p.x.toFixed(1),
+                        cy: p.y.toFixed(1),
+                        r: (0.5 + rng() * 0.75).toFixed(2),
+                        fill: '#e2e8f0',
+                        opacity: (0.12 + rng() * 0.28).toFixed(2)
+                    }));
+                }
+                svg.appendChild(bgGroup);
+
+                // Layer 3: Subtle Galactic Equator dashed reference line
+                svg.appendChild(svgEl('polyline', {
+                    points: mwPathPts.join(' '),
+                    fill: 'none',
+                    stroke: 'rgba(199, 210, 254, 0.14)',
+                    'stroke-width': '0.9',
+                    'stroke-dasharray': '3 6',
+                    'clip-path': 'url(#chart-clip)'
+                }));
+
+                // Project catalogue stars
+                const starPts = STARS.map((s) => Object.assign({}, s, project(s.ra, s.dec)));
+
+                // Layer 4: Constellation stick figures & clean titles
+                const linesGroup = svgEl('g');
+                const titlesGroup = svgEl('g');
+                CONSTELLATIONS.forEach((con) => {
+                    con.pairs.forEach(([a, b]) => {
+                        const pa = starPts[a];
+                        const pb = starPts[b];
+                        linesGroup.appendChild(svgEl('line', {
+                            x1: pa.x.toFixed(1), y1: pa.y.toFixed(1),
+                            x2: pb.x.toFixed(1), y2: pb.y.toFixed(1),
+                            stroke: 'rgba(199, 210, 254, 0.46)',
+                            'stroke-width': '1.25',
+                            'stroke-linecap': 'round'
+                        }));
+                    });
+                    const title = svgEl('text', {
+                        x: con.lx,
+                        y: con.ly,
+                        'text-anchor': 'middle',
+                        fill: 'rgba(199, 210, 254, 0.68)',
+                        'font-family': 'Outfit, Inter, sans-serif',
+                        'font-size': '11',
+                        'font-weight': '700',
+                        'letter-spacing': '2.6'
+                    });
+                    title.textContent = con.name;
+                    titlesGroup.appendChild(title);
+                });
+                svg.appendChild(linesGroup);
+                svg.appendChild(titlesGroup);
+
+                // Subtle hover ring (visual feedback only; selection happens on click)
+                hoverRing = svgEl('circle', {
+                    cx: '0', cy: '0', r: '10',
+                    fill: 'none',
+                    stroke: 'rgba(224, 231, 255, 0.7)',
+                    'stroke-width': '1.2',
+                    'stroke-dasharray': '2 2',
+                    opacity: '0',
+                    'pointer-events': 'none'
+                });
+                svg.appendChild(hoverRing);
+
+                // Active selection reticle ring
+                selectionRing = svgEl('circle', {
+                    cx: '0', cy: '0', r: '13',
+                    fill: 'none',
+                    stroke: '#818cf8',
+                    'stroke-width': '1.8',
+                    opacity: '0',
+                    'pointer-events': 'none'
+                });
+                svg.appendChild(selectionRing);
+
+                // Layer 5: Deep-sky objects
+                const dsoGroup = svgEl('g');
+                DSOS.forEach((dso) => {
+                    const p = project(dso.ra, dso.dec);
+                    const g = svgEl('g', { class: 'qs-atlas-star-hit' });
+                    g.appendChild(svgEl('circle', {
+                        cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: dso.r,
+                        fill: dso.color, opacity: '0.18'
+                    }));
+                    g.appendChild(svgEl('circle', {
+                        cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: dso.r,
+                        fill: 'none', stroke: dso.color, 'stroke-width': '1.1',
+                        'stroke-dasharray': '2 2.5', opacity: '0.82'
+                    }));
+                    if (!dso.hideLabel) {
+                        const lbl = svgEl('text', {
+                            x: (p.x + dso.ldx).toFixed(1),
+                            y: (p.y + dso.ldy).toFixed(1),
+                            'text-anchor': dso.lanchor || 'start',
+                            fill: dso.color,
+                            'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                            'font-size': '10',
+                            opacity: '0.9'
+                        });
+                        lbl.textContent = dso.bayer;
+                        g.appendChild(lbl);
+                    }
+                    g.appendChild(svgEl('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: '16', fill: 'transparent' }));
+                    g.addEventListener('click', function () { updateDetailPanel(dso); });
+                    g.addEventListener('mouseenter', function () { setHoverRing(dso); });
+                    g.addEventListener('mouseleave', function () { setHoverRing(null); });
+                    dsoGroup.appendChild(g);
+                });
+                svg.appendChild(dsoGroup);
+
+                // Layer 6: Catalogue stars with true spectral colours & magnitude scaling
+                const starsGroup = svgEl('g');
+                starPts.forEach((s) => {
+                    const g = svgEl('g', { class: 'qs-atlas-star-hit' });
+                    const r = Math.max(1.8, 4.9 - s.mag * 0.75);
+                    const color = SPEC_COLORS[s.spec] || '#f8fafc';
+
+                    if (s.mag < 1.3) {
+                        const sp = r * 2.5;
+                        g.appendChild(svgEl('line', {
+                            x1: (s.x - sp).toFixed(1), y1: s.y.toFixed(1),
+                            x2: (s.x + sp).toFixed(1), y2: s.y.toFixed(1),
+                            stroke: color, 'stroke-width': '0.9', opacity: '0.58'
+                        }));
+                        g.appendChild(svgEl('line', {
+                            x1: s.x.toFixed(1), y1: (s.y - sp).toFixed(1),
+                            x2: s.x.toFixed(1), y2: (s.y + sp).toFixed(1),
+                            stroke: color, 'stroke-width': '0.9', opacity: '0.58'
+                        }));
+                    }
+
+                    g.appendChild(svgEl('circle', {
+                        cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: r.toFixed(2),
+                        fill: color, filter: s.mag < 2.2 ? 'url(#star-glow)' : 'none'
+                    }));
+
+                    if (s.label) {
+                        const lbl = svgEl('text', {
+                            x: (s.x + (s.ldx != null ? s.ldx : r + 6)).toFixed(1),
+                            y: (s.y + (s.ldy != null ? s.ldy : 3)).toFixed(1),
+                            'text-anchor': s.lanchor || 'start',
+                            fill: 'rgba(241, 245, 249, 0.88)',
+                            'font-family': 'Inter, sans-serif',
+                            'font-size': '10.5',
+                            'font-weight': '500'
+                        });
+                        lbl.textContent = s.name;
+                        g.appendChild(lbl);
+                    }
+
+                    g.appendChild(svgEl('circle', { cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: '13', fill: 'transparent' }));
+                    g.addEventListener('click', function () { updateDetailPanel(s); });
+                    g.addEventListener('mouseenter', function () { setHoverRing(s); });
+                    g.addEventListener('mouseleave', function () { setHoverRing(null); });
+                    starsGroup.appendChild(g);
+                });
+                svg.appendChild(starsGroup);
+
+                const orient = svgEl('text', {
+                    x: '18', y: '444',
+                    fill: 'rgba(165, 180, 252, 0.45)',
+                    'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                    'font-size': '9.5'
+                });
+                orient.textContent = 'GALACTIC EQUATOR (b = 0°)';
+                svg.appendChild(orient);
+
+                // Initialize detail panel to Acrux
+                updateDetailPanel(selectedObject);
+            }
+
+            // Live Brisbane telemetry updater
+            const qldTimeEl = document.getElementById('qs-qld-time');
+            const qldDateEl = document.getElementById('qs-qld-date');
+            const lstEl = document.getElementById('qs-lst');
+            const cruxAltEl = document.getElementById('qs-crux-alt');
+            const cruxNoteEl = document.getElementById('qs-crux-note');
+            const gcAltEl = document.getElementById('qs-gc-alt');
+            const gcNoteEl = document.getElementById('qs-gc-note');
+
+            function updateTelemetry() {
+                const now = new Date();
+                try {
+                    qldTimeEl.textContent = new Intl.DateTimeFormat('en-AU', {
+                        timeZone: 'Australia/Brisbane',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false
+                    }).format(now);
+                    qldDateEl.textContent = new Intl.DateTimeFormat('en-AU', {
+                        timeZone: 'Australia/Brisbane',
+                        weekday: 'short',
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                    }).format(now) + ' · AEST';
+                } catch (e) {
+                    qldTimeEl.textContent = now.toISOString().slice(11, 19) + ' UTC';
+                }
+
+                const lst = localSiderealHours(now);
+                const lstH = Math.floor(lst);
+                const lstM = Math.floor((lst - lstH) * 60);
+                const lstS = Math.floor(((lst - lstH) * 60 - lstM) * 60);
+                lstEl.textContent = pad2(lstH) + 'h ' + pad2(lstM) + 'm ' + pad2(lstS) + 's';
+
+                const acrux = altAzBrisbane(12.4433, -63.0991, lst);
+                cruxAltEl.textContent = acrux.alt.toFixed(1) + '° ' + compassDir(acrux.az);
+                cruxNoteEl.textContent = acrux.alt > 35
+                    ? 'High in the southern sky'
+                    : acrux.alt > 12
+                        ? 'Clear above southern horizon'
+                        : 'Low near southern horizon';
+
+                const gc = altAzBrisbane(17.7611, -29.0078, lst);
+                gcAltEl.textContent = gc.alt.toFixed(1) + '° ' + compassDir(gc.az);
+                gcNoteEl.textContent = gc.alt > 60
+                    ? 'Near Brisbane zenith'
+                    : gc.alt > 0
+                        ? 'Above the horizon'
+                        : 'Below the horizon';
+
+                if (selectedObject && bNowEl) {
+                    const pos = altAzBrisbane(selectedObject.ra, selectedObject.dec, lst);
+                    bNowEl.textContent = pos.alt > 0
+                        ? 'Alt ' + pos.alt.toFixed(1) + '° ' + compassDir(pos.az)
+                        : 'Below horizon (' + pos.alt.toFixed(1) + '°)';
+                }
+            }
+
+            updateTelemetry();
+            window.setInterval(updateTelemetry, 1000);
+        })();
+    </script>
+</body>
+
+</html>

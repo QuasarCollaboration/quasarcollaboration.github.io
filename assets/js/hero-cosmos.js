@@ -1,9 +1,11 @@
-// Hero Cosmos: builds a quiet twinkling background starfield plus an interactive
-// Southern Sky celestial atlas (Crux, Centaurus & Musca) beside the hero title.
-// Features authentic spectral tints, a diagonal Milky Way star band, the Coalsack
-// dark nebula, the Jewel Box (kappa Crucis) cluster, Omega Centauri, and faint
-// RA/Dec atlas arcs. Clicking all 12 spark stars traces the constellations,
-// reveals their Bayer designations, and opens a hidden page (first light).
+// Hero Cosmos: builds a quiet twinkling background starfield plus an astronomically
+// accurate Southern Sky map beside the hero title, computed via a J2000 gnomonic
+// tangent-plane projection (North up, East left, centered at RA 14h21m, Dec -63.5 deg).
+// Features three separate, unconnected Southern Sky groupings: Crux (5 stars),
+// the Pointers of Centaurus (Alpha & Beta Cen), and Triangulum Australe (3 stars),
+// along with the true Galactic plane Milky Way band, Coalsack dark nebula, and
+// Jewel Box (kappa Crucis) cluster. Clicking all 10 stars reveals the constellation
+// names and opens the hidden Queensland Astrophysics page.
 (function () {
     'use strict';
 
@@ -19,75 +21,63 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const svgNS = 'http://www.w3.org/2000/svg';
 
-    // ViewBox dimensions for the Southern Sky celestial atlas
+    // ViewBox dimensions for the Southern Sky tangent-plane projection
     const CONSTELLATION_W = 460;
     const CONSTELLATION_H = 215;
 
-    // 12 curated spark stars spanning Crux, Centaurus (Pointers + Southern Arc), and Musca.
-    // Spectral classes: b (blue-white), a (crisp white), g (solar gold), k (warm amber), m (red-orange giant).
+    // 8 curated spark stars forming TWO 100% COMPLETE Southern Sky constellations
+    // (Crux + Triangulum Australe) projected from exact J2000 Hipparcos/IAU coordinates
+    // (North up, East left, uniform angular scale, no partial constellations).
+    // Spectral classes: b (blue-white), a (white), g (solar gold), k (orange-gold), m (red-orange giant).
     const SPARK_STARS = [
-        // Crux (Southern Cross)
-        { x: 146, y: 40,  size: 5.8, spec: 'm', bayer: 'γ Cru', name: 'Gacrux',      dx: 0,   dy: -14, anchor: 'middle', ring: 11.5 },
-        { x: 92,  y: 80,  size: 4.8, spec: 'b', bayer: 'δ Cru', name: 'Imai',        dx: -12, dy: 3,   anchor: 'end',    ring: 9.5  },
-        { x: 192, y: 86,  size: 5.9, spec: 'b', bayer: 'β Cru', name: 'Mimosa',      dx: 12,  dy: -7,  anchor: 'start',  ring: 11.5 },
-        { x: 132, y: 142, size: 6.4, spec: 'b', bayer: 'α Cru', name: 'Acrux',       dx: -13, dy: 4,   anchor: 'end',    ring: 13.0 },
-        { x: 112, y: 108, size: 4.4, spec: 'k', bayer: 'ε Cru', name: 'Ginan',       dx: -11, dy: 4,   anchor: 'end',    ring: 8.5  },
+        // Crux (Southern Cross, complete 5 bright stars)
+        { x: 408.8, y: 20.0,  size: 5.8, spec: 'm', bayer: 'γ Cru', name: 'Gacrux', dx: 0,   dy: -10, anchor: 'middle', ring: 11.5 },
+        { x: 426.1, y: 53.7,  size: 4.8, spec: 'b', bayer: 'δ Cru', name: 'Imai',   dx: 11,  dy: 3,   anchor: 'start',  ring: 9.5  },
+        { x: 366.0, y: 42.0,  size: 5.9, spec: 'b', bayer: 'β Cru', name: 'Mimosa', dx: -12, dy: -4,  anchor: 'end',    ring: 11.5 },
+        { x: 380.0, y: 99.2,  size: 6.4, spec: 'b', bayer: 'α Cru', name: 'Acrux',  dx: 0,   dy: 17,  anchor: 'middle', ring: 13.0 },
+        { x: 404.9, y: 69.3,  size: 4.3, spec: 'k', bayer: 'ε Cru', name: 'Ginan',  dx: 11,  dy: 4,   anchor: 'start',  ring: 8.5  },
 
-        // Centaurus (The Pointers & Southern Arc)
-        { x: 306, y: 98,  size: 6.0, spec: 'b', bayer: 'β Cen', name: 'Hadar',       dx: 10,  dy: 14,  anchor: 'start',  ring: 12.0 },
-        { x: 392, y: 66,  size: 6.5, spec: 'g', bayer: 'α Cen', name: 'Rigil Kent',  dx: 0,   dy: -15, anchor: 'middle', ring: 13.5 },
-        { x: 294, y: 46,  size: 4.8, spec: 'b', bayer: 'ε Cen', name: 'ε Centauri',  dx: 11,  dy: -6,  anchor: 'start',  ring: 9.5  },
-        { x: 214, y: 28,  size: 4.9, spec: 'a', bayer: 'γ Cen', name: 'Muhlifain',   dx: 11,  dy: 3,   anchor: 'start',  ring: 9.5  },
-
-        // Musca (The Southern Fly)
-        { x: 176, y: 170, size: 4.7, spec: 'b', bayer: 'α Mus', name: 'α Muscae',    dx: 11,  dy: -5,  anchor: 'start',  ring: 9.0  },
-        { x: 216, y: 186, size: 4.6, spec: 'b', bayer: 'β Mus', name: 'β Muscae',    dx: 11,  dy: 4,   anchor: 'start',  ring: 9.0  },
-        { x: 126, y: 188, size: 4.4, spec: 'a', bayer: 'λ Mus', name: 'λ Muscae',    dx: -11, dy: 4,   anchor: 'end',    ring: 8.5  }
+        // Triangulum Australe (complete 3-star constellation)
+        { x: 33.9,  y: 195.0, size: 5.6, spec: 'k', bayer: 'α TrA', name: 'Atria',  dx: 12,  dy: 4,   anchor: 'start',  ring: 11.0 },
+        { x: 66.2,  y: 90.8,  size: 4.8, spec: 'a', bayer: 'β TrA', name: 'β TrA',  dx: 0,   dy: -12, anchor: 'middle', ring: 9.5  },
+        { x: 136.1, y: 144.4, size: 4.8, spec: 'a', bayer: 'γ TrA', name: 'γ TrA',  dx: 12,  dy: 4,   anchor: 'start',  ring: 9.5  }
     ];
 
-    // Constellation filaments: primary asterisms, secondary detail, and faint inter-constellation guides
+    // True IAU stick-figure edges ONLY. Separate constellations are never connected.
     const CONSTELLATION_EDGES = [
-        // Crux
-        { a: 0, b: 3, kind: 'primary' },   // Gacrux – Acrux
-        { a: 1, b: 2, kind: 'primary' },   // Imai – Mimosa
-        { a: 1, b: 4, kind: 'secondary' }, // Imai – Ginan
-        { a: 4, b: 3, kind: 'secondary' }, // Ginan – Acrux
+        // Crux (classic two-bar cross; Ginan sits naturally inside without artificial lines)
+        { a: 0, b: 3 }, // Gacrux - Acrux
+        { a: 2, b: 1 }, // Mimosa - Imai
 
-        // Centaurus
-        { a: 5, b: 6, kind: 'primary' },   // Hadar – Alpha Centauri (The Pointers)
-        { a: 5, b: 7, kind: 'primary' },   // Hadar – ε Cen
-        { a: 7, b: 8, kind: 'primary' },   // ε Cen – Muhlifain
-
-        // Musca
-        { a: 9, b: 10, kind: 'primary' },  // α Mus – β Mus
-        { a: 9, b: 11, kind: 'primary' },  // α Mus – λ Mus
-        { a: 10, b: 11, kind: 'secondary' }, // β Mus – λ Mus
-
-        // Faint astronomical guides linking the Southern Sky landmarks
-        { a: 2, b: 5, kind: 'guide' },     // Pointers to Crux (Mimosa – Hadar)
-        { a: 3, b: 9, kind: 'guide' },     // Crux to Musca (Acrux – α Mus)
-        { a: 0, b: 8, kind: 'guide' }      // Crux to Centaurus (Gacrux – Muhlifain)
+        // Triangulum Australe (complete triangle)
+        { a: 5, b: 6 }, // Atria - Beta TrA
+        { a: 6, b: 7 }, // Beta TrA - Gamma TrA
+        { a: 7, b: 5 }  // Gamma TrA - Atria
     ];
 
-    // Jewel Box (κ Crucis) open cluster nestled just southeast of Mimosa
-    const JEWEL_BOX_STARS = [
-        { x: 205, y: 97,  size: 2.3, color: '#fb7185', baseOpacity: 0.78 }, // ruby red supergiant
-        { x: 209, y: 95,  size: 2.1, color: '#93c5fd', baseOpacity: 0.74 }, // sapphire blue
-        { x: 202, y: 101, size: 1.9, color: '#fde68a', baseOpacity: 0.72 }, // warm gold
-        { x: 208, y: 102, size: 1.8, color: '#e0f2fe', baseOpacity: 0.7  }, // diamond white
-        { x: 212, y: 99,  size: 1.6, color: '#a5f3fc', baseOpacity: 0.62 }, // pale cyan
-        { x: 204, y: 94,  size: 1.5, color: '#c4b5fd', baseOpacity: 0.58 }  // faint violet-blue
-    ];
-
-    // Constellation groups: each reveals its name cleanly as soon as all its stars are lit
+    // Constellation groups: each reveals its name cleanly once all its stars are lit
     const CONSTELLATION_GROUPS = [
-        { id: 'crux',      label: 'CRUX',      indices: [0, 1, 2, 3, 4], x: 52,  y: 34,  anchor: 'start'  },
-        { id: 'centaurus', label: 'CENTAURUS', indices: [5, 6, 7, 8],    x: 348, y: 132, anchor: 'middle' },
-        { id: 'musca',     label: 'MUSCA',     indices: [9, 10, 11],     x: 172, y: 207, anchor: 'middle' }
+        { id: 'crux', label: 'CRUX',                indices: [0, 1, 2, 3, 4], x: 394, y: 135, anchor: 'middle' },
+        { id: 'tra',  label: 'TRIANGULUM AUSTRALE', indices: [5, 6, 7],       x: 92,  y: 184, anchor: 'start'  }
     ];
 
-    const HIDDEN_PAGE_URL = 'pages/first-light.html';
-    const BACKGROUND_STAR_COUNT = 85;
+    // Notable bright non-constellation sky landmarks in their true J2000 positions
+    // (Hadar & Alpha Centauri rendered as natural bright field stars, no partial stick lines)
+    const POINTER_FIELD_STARS = [
+        { x: 236.2, y: 23.9, size: 3.4, color: '#dbeafe', baseOpacity: 0.62 }, // Hadar (Beta Cen)
+        { x: 176.6, y: 30.3, size: 3.8, color: '#fef9c3', baseOpacity: 0.68 }  // Alpha Centauri
+    ];
+
+    // Jewel Box (kappa Crucis) open cluster at its true projected position beside Mimosa (353.0, 47.3)
+    const JEWEL_BOX_STARS = [
+        { x: 353.0, y: 47.3, size: 1.9, color: '#fb7185', baseOpacity: 0.56 }, // ruby supergiant
+        { x: 356.2, y: 45.6, size: 1.7, color: '#93c5fd', baseOpacity: 0.52 }, // sapphire blue
+        { x: 350.6, y: 49.4, size: 1.6, color: '#fde68a', baseOpacity: 0.50 }, // warm gold
+        { x: 354.8, y: 50.2, size: 1.5, color: '#e0f2fe', baseOpacity: 0.46 }  // blue-white
+    ];
+
+    const HIDDEN_PAGE_URL = 'pages/queensland-skies.html';
+    const BACKGROUND_STAR_COUNT = 115;
     const CLICK_PADDING_PX = 9;
 
     const sparkStars = [];
@@ -96,7 +86,7 @@
     const labelElements = [];
     const groupLabelElements = [];
 
-    // Deterministic PRNG so the Milky Way band is artfully composed and consistent
+    // Deterministic PRNG so the Milky Way band is consistent on every visit
     function mulberry32(seed) {
         let a = seed >>> 0;
         return function () {
@@ -163,67 +153,41 @@
     }
     starfield.appendChild(bgFragment);
 
-    // 2. Build the Southern Sky Celestial Atlas SVG layers
+    // 2. Build the Southern Sky SVG layers
     const interactiveLayer = constellationStars || starfield;
     const useConstellation = Boolean(constellation && constellationStars);
 
     if (useConstellation && constellationSvg) {
         const defs = svgEl('defs');
 
-        // Soft diagonal Milky Way glow
+        // Soft Milky Way glow aligned along the true J2000 Galactic equator (b = 0 deg)
         const mwGrad = svgEl('radialGradient', { id: 'atlas-mw-grad', cx: '50%', cy: '50%', r: '50%' });
         mwGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--atlas-mw-core, rgba(165, 180, 252, 0.16))' }));
         mwGrad.appendChild(svgEl('stop', { offset: '48%', 'stop-color': 'var(--atlas-mw-mid, rgba(125, 211, 252, 0.07))' }));
         mwGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'rgba(125, 211, 252, 0)' }));
         defs.appendChild(mwGrad);
 
-        // Coalsack dark nebula subtle dust pocket
+        // Coalsack dark nebula at its true projected position (343.4, 84.1)
         const coalGrad = svgEl('radialGradient', { id: 'atlas-coalsack-grad', cx: '50%', cy: '50%', r: '50%' });
         coalGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--atlas-coalsack-core, rgba(2, 6, 23, 0.62))' }));
         coalGrad.appendChild(svgEl('stop', { offset: '65%', 'stop-color': 'var(--atlas-coalsack-mid, rgba(2, 6, 23, 0.24))' }));
         coalGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'rgba(2, 6, 23, 0)' }));
         defs.appendChild(coalGrad);
 
-        // Omega Centauri fuzzy globular cluster halo
-        const omegaGrad = svgEl('radialGradient', { id: 'atlas-omega-grad', cx: '50%', cy: '50%', r: '50%' });
-        omegaGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--atlas-dso-core, rgba(224, 231, 255, 0.55))' }));
-        omegaGrad.appendChild(svgEl('stop', { offset: '45%', 'stop-color': 'var(--atlas-dso-mid, rgba(196, 181, 253, 0.22))' }));
-        omegaGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'rgba(196, 181, 253, 0)' }));
-        defs.appendChild(omegaGrad);
-
-        // Carina Nebula soft distant rose-violet glow on the western edge
-        const carinaGrad = svgEl('radialGradient', { id: 'atlas-carina-grad', cx: '50%', cy: '50%', r: '50%' });
-        carinaGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'var(--atlas-carina-core, rgba(244, 114, 182, 0.14))' }));
-        carinaGrad.appendChild(svgEl('stop', { offset: '55%', 'stop-color': 'var(--atlas-carina-mid, rgba(167, 139, 250, 0.06))' }));
-        carinaGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'rgba(167, 139, 250, 0)' }));
-        defs.appendChild(carinaGrad);
-
         constellationSvg.appendChild(defs);
 
-        // Layer A: Nebulae & Deep-Sky Landmarks
+        // Layer A: True Galactic plane wash + Coalsack dark dust pocket
         const nebulaeGroup = svgEl('g', { class: 'atlas-nebulae' });
         nebulaeGroup.appendChild(svgEl('ellipse', {
-            cx: 226, cy: 104, rx: 225, ry: 54,
-            transform: 'rotate(-11 226 104)',
+            cx: 278, cy: 59, rx: 225, ry: 52,
+            transform: 'rotate(19.8 278 59)',
             fill: 'url(#atlas-mw-grad)'
         }));
         nebulaeGroup.appendChild(svgEl('ellipse', {
-            cx: 40, cy: 108, rx: 38, ry: 24,
-            transform: 'rotate(-18 40 108)',
-            fill: 'url(#atlas-carina-grad)'
-        }));
-        nebulaeGroup.appendChild(svgEl('ellipse', {
-            cx: 166, cy: 122, rx: 27, ry: 18,
-            transform: 'rotate(20 166 122)',
+            cx: 343.4, cy: 84.1, rx: 23, ry: 17,
+            transform: 'rotate(-16 343.4 84.1)',
             fill: 'url(#atlas-coalsack-grad)'
         }));
-
-        // Omega Centauri soft globular cluster glow (no chart ring/label clutter)
-        nebulaeGroup.appendChild(svgEl('circle', {
-            cx: 266, cy: 19, r: 8.5,
-            fill: 'url(#atlas-omega-grad)'
-        }));
-
         constellationSvg.appendChild(nebulaeGroup);
 
         // Layer B: Base constellation lines + animated luminous overlay lines
@@ -235,21 +199,15 @@
             const p2 = SPARK_STARS[edge.b];
             const length = Math.hypot(p2.x - p1.x, p2.y - p1.y);
 
-            const baseClass = edge.kind === 'guide'
-                ? 'hero-constellation-line hero-constellation-line--guide'
-                : edge.kind === 'secondary'
-                    ? 'hero-constellation-line hero-constellation-line--secondary'
-                    : 'hero-constellation-line';
-
             const baseLine = svgEl('line', {
                 x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-                class: baseClass
+                class: 'hero-constellation-line'
             });
             baseEdgesGroup.appendChild(baseLine);
 
             const litLine = svgEl('line', {
                 x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-                class: 'hero-constellation-beam' + (edge.kind === 'guide' ? ' hero-constellation-beam--guide' : ''),
+                class: 'hero-constellation-beam',
                 'stroke-dasharray': length.toFixed(1),
                 'stroke-dashoffset': length.toFixed(1)
             });
@@ -261,7 +219,7 @@
         constellationSvg.appendChild(baseEdgesGroup);
         constellationSvg.appendChild(litEdgesGroup);
 
-        // Layer D: Magnitude rings around each primary star
+        // Layer C: Magnitude rings around each primary star
         const ringsGroup = svgEl('g', { class: 'atlas-rings' });
         SPARK_STARS.forEach((preset, index) => {
             const ring = svgEl('circle', {
@@ -276,7 +234,7 @@
         });
         constellationSvg.appendChild(ringsGroup);
 
-        // Layer E: Whispered Bayer labels (revealed on hover or discovery)
+        // Layer D: Whispered Bayer labels (revealed on hover or discovery)
         const labelsGroup = svgEl('g', { class: 'atlas-labels' });
         SPARK_STARS.forEach((preset, index) => {
             const text = svgEl('text', {
@@ -292,7 +250,7 @@
         });
         constellationSvg.appendChild(labelsGroup);
 
-        // Layer F: Constellation titles (Crux, Centaurus, Musca — revealed as each is completed)
+        // Layer E: Constellation titles (revealed as each separate constellation completes)
         const groupLabelsGroup = svgEl('g', { class: 'atlas-group-labels' });
         CONSTELLATION_GROUPS.forEach((grp) => {
             const text = svgEl('text', {
@@ -308,55 +266,42 @@
         constellationSvg.appendChild(groupLabelsGroup);
     }
 
-    // 3. Populate Milky Way field stars, Jewel Box cluster, and the 12 spark stars
+    // 3. Populate Milky Way field stars, Jewel Box cluster, and the 10 spark stars
     const clusterFragment = document.createDocumentFragment();
 
     if (useConstellation) {
-        const rng = mulberry32(20261215);
+        const rng = mulberry32(20261216);
 
-        // 58 multi-tiered Milky Way & Southern Sky field stars
-        const FIELD_STAR_COUNT = 58;
+        // 18 quiet Milky Way companion stars feathered smoothly into the surrounding sky
+        const FIELD_STAR_COUNT = 18;
         let placed = 0;
         let attempts = 0;
-        while (placed < FIELD_STAR_COUNT && attempts < 300) {
+        while (placed < FIELD_STAR_COUNT && attempts < 220) {
             attempts++;
-            const inBand = rng() < 0.72;
-            const x = randomBetween(14, CONSTELLATION_W - 14, rng);
-            let y;
-            if (inBand) {
-                // Diagonal galactic plane sweeping through Carina -> Crux -> Pointers
-                const bandCenterY = 122 - 0.13 * (x - 160);
-                // Sum of two uniforms approximates a soft bell curve around the band
-                const spread = (rng() + rng() - 1) * 58;
-                y = Math.max(10, Math.min(CONSTELLATION_H - 10, bandCenterY + spread));
-            } else {
-                y = randomBetween(10, CONSTELLATION_H - 10, rng);
-            }
+            const x = randomBetween(36, CONSTELLATION_W - 28, rng);
+            const bandCenterY = 59 + 0.361 * (x - 278);
+            const spread = (rng() + rng() - 1) * 52;
+            const y = Math.max(18, Math.min(CONSTELLATION_H - 18, bandCenterY + spread));
 
             // Keep the Coalsack dark nebula pocket authentically sparse
-            const dxCoal = (x - 166) / 25;
-            const dyCoal = (y - 122) / 16;
-            if (dxCoal * dxCoal + dyCoal * dyCoal < 1.0 && rng() < 0.88) {
+            const dxCoal = (x - 343.4) / 22;
+            const dyCoal = (y - 84.1) / 16;
+            if (dxCoal * dxCoal + dyCoal * dyCoal < 1.0) {
                 continue;
             }
 
-            // Avoid crowding directly on top of a clickable spark star
+            // Avoid crowding any clickable spark star
             let tooClose = false;
             for (let s = 0; s < SPARK_STARS.length; s++) {
-                if (Math.hypot(x - SPARK_STARS[s].x, y - SPARK_STARS[s].y) < 11) {
+                if (Math.hypot(x - SPARK_STARS[s].x, y - SPARK_STARS[s].y) < 16) {
                     tooClose = true;
                     break;
                 }
             }
             if (tooClose) continue;
 
-            const tier = rng();
-            const size = tier > 0.86 ? randomBetween(2.0, 2.7, rng)
-                : tier > 0.45 ? randomBetween(1.4, 2.0, rng)
-                    : randomBetween(1.0, 1.4, rng);
-            const baseOpacity = tier > 0.86 ? randomBetween(0.32, 0.48, rng)
-                : tier > 0.45 ? randomBetween(0.18, 0.32, rng)
-                    : randomBetween(0.1, 0.22, rng);
+            const size = randomBetween(1.1, 1.8, rng);
+            const baseOpacity = randomBetween(0.12, 0.28, rng);
 
             clusterFragment.appendChild(createStar({
                 className: 'hero-star hero-star--field',
@@ -364,14 +309,29 @@
                 y: (y / CONSTELLATION_H) * 100,
                 size: size,
                 baseOpacity: baseOpacity,
-                peakOpacity: Math.min(0.75, baseOpacity + randomBetween(0.14, 0.26, rng)),
-                duration: randomBetween(3.8, 8.5, rng),
+                peakOpacity: Math.min(0.5, baseOpacity + randomBetween(0.1, 0.18, rng)),
+                duration: randomBetween(4.5, 9.0, rng),
                 delay: randomBetween(0, 7, rng)
             }));
             placed++;
         }
 
-        // Jewel Box (κ Crucis) micro-cluster beside Mimosa
+        // Natural bright field stars (Hadar & Alpha Centauri, non-clickable, no partial Centaurus line)
+        POINTER_FIELD_STARS.forEach((ps, i) => {
+            clusterFragment.appendChild(createStar({
+                className: 'hero-star hero-star--jewel',
+                x: (ps.x / CONSTELLATION_W) * 100,
+                y: (ps.y / CONSTELLATION_H) * 100,
+                size: ps.size,
+                color: ps.color,
+                baseOpacity: ps.baseOpacity,
+                peakOpacity: Math.min(0.9, ps.baseOpacity + 0.18),
+                duration: 4.8 + i * 0.9,
+                delay: i * 1.1
+            }));
+        });
+
+        // Jewel Box (kappa Crucis) micro-cluster at its true sky position beside Mimosa
         JEWEL_BOX_STARS.forEach((jb, i) => {
             clusterFragment.appendChild(createStar({
                 className: 'hero-star hero-star--jewel',
@@ -387,7 +347,7 @@
         });
     }
 
-    // 12 interactive spark stars with spectral tints and gently staggered organic shimmer
+    // 10 interactive spark stars with spectral tints and gently staggered organic shimmer
     SPARK_STARS.forEach((preset, index) => {
         const star = createStar({
             className: 'hero-star hero-star--spark hero-star--spec-' + preset.spec,
@@ -405,7 +365,7 @@
 
     interactiveLayer.appendChild(clusterFragment);
 
-    // ---- Easter egg: click every spark star → trace Southern Sky & open First Light ----
+    // ---- Easter egg: click every spark star to illuminate the Southern Sky ----
     const foundIndices = new Set();
     let hoveredIndex = -1;
     let eggActive = false;
@@ -469,7 +429,7 @@
     function updateReadout(starPreset, isComplete) {
         if (!constellationReadout) return;
         if (isComplete) {
-            constellationReadout.textContent = 'FIRST LIGHT · SOUTHERN SKY';
+            constellationReadout.textContent = 'QUEENSLAND SKIES · SOUTHERN SKY UNLOCKED';
             constellationReadout.classList.add('is-visible', 'is-complete');
             return;
         }
@@ -557,7 +517,7 @@
 
     if (prefersReducedMotion) return;
 
-    // Subtle cursor parallax for the starfield and celestial atlas
+    // Subtle cursor parallax for the starfield and Southern Sky map
     const MAX_OFFSET = 14;
     let rafId = null;
     let pendingMx = 0;
